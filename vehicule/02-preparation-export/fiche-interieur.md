@@ -36,7 +36,7 @@ La restauration sera effectuée à l'atelier El Hassan Tolerie (Tiznit, Maroc).
 | — | Joint de volet arrière (hayon Break) | 1 | Serie04 | 💭 À identifier |
 | — | Joints de vitres latérales | — | Serie04 | 💭 À identifier |
 
-> ⚠️ Joints de feux arrière (6344 02 CE) déjà commandés le 2026-08-01 — **ne pas recommander**.
+> ⚠️ Joints de feux arrière (6344 02 CE) déjà commandés le 2026-08-01 et reçus — **ne pas recommander**.
 
 ### Colle caoutchouc (à prévoir avec les joints)
 

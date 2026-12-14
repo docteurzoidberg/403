@@ -8,7 +8,7 @@ Géré via le skill `/todo` (code : `export`).
 ### Administratif
 
 - [x] Carte grise reçue ✅
-- [x] Commander les plaques d'immatriculation ⏳ *(en attente retour Maillefauds pour envoi carte grise)*
+- [x] Commander les plaques d'immatriculation — reçues et posées ✅ 2026-08-21
 
 ### Travaux à effectuer en France avant départ
 

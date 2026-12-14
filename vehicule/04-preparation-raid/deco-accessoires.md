@@ -45,7 +45,7 @@ Statuts : 💡 idée | ✅ retenu | ❌ écarté | 🛒 commandé/en cours
 - 💡 **Panneau de switchs déco style course** — 3 switchs + 1 bouton start, ne servent à rien — [AliExpress](https://fr.aliexpress.com/item/1005006888977837.html)
   Libellés suggérés : **BOOST** / **WARP** / **EJECT** + bouton **START**
   ![Panneau switchs déco course](photos/deco/panneau-switchs-course.png){ width="480" style="display:block" }
-- 🛒 **Canard oscillant rétroviseur** — décoration suspendue rétroviseur — 12 € ✅ commandé 2026-07-26
+- ✅ **Canard oscillant rétroviseur** — décoration suspendue rétroviseur — 12 € — commandé 2026-07-26, reçu
   ![Canard oscillant rétroviseur](photos/deco/canard-oscillant-retroviseur.png){ width="480" style="display:block" }
 - ~~💡 **Dé de rétroviseur** — déco rétro~~ — remplacé par le canard oscillant
 - 💡 **Chien à ressort** — tableau de bord

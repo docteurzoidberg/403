@@ -15,14 +15,14 @@ Géré via le skill `/todo` (code : `pieces`).
 - [ ] sangle cinétique de remorquage — VEVOR 76,2 mm × 6,1 m, résistance 36 000 lbs (~16 t), gaines de protection + 2 manilles D-ring 19 mm + sac — [Amazon](https://www.amazon.fr/gp/product/B0FG7QL486/) — 32,90 €
   ![Kit sangle cinétique de remorquage VEVOR](photos/sangle-cinetique-remorquage.png)
 - [ ] crochets de remorquage — à adapter/souder sur le véhicule à l'atelier Maroc — diamètre mini 24.5 mm (compatibles manilles VEVOR 3/4" déjà reçues)
-- [x] support téléphone voiture magnétique Yianerm — ventouse aimant fort, bras télescopique réglable ✅ commandé 2026-07-24, livraison prévue 2026-07-27
-- [x] platine USB encastrable (pour installation habitacle) — [Amazon - Thlevel chargeur USB + voltmètre + interrupteur](https://www.amazon.fr/Thlevel-Chargeur-Voltm%C3%A8tre-Num%C3%A9rique-Interrupteur/dp/B0CCHRS8T3) (prise allume-cigare intégrée) ✅ commandée 2026-07-24, livraison prévue 2026-07-29
+- [x] support téléphone voiture magnétique Yianerm — ventouse aimant fort, bras télescopique réglable ✅ commandé 2026-07-24, reçu (2026-08-21)
+- [x] platine USB encastrable (pour installation habitacle) — [Amazon - Thlevel chargeur USB + voltmètre + interrupteur](https://www.amazon.fr/Thlevel-Chargeur-Voltm%C3%A8tre-Num%C3%A9rique-Interrupteur/dp/B0CCHRS8T3) (prise allume-cigare intégrée) ✅ commandée 2026-07-24, reçue (2026-08-21)
 - [x] clignotant AV manquant — paire de cabochons + platine + cerclage chromé — [LBC Mur-sur-Allier](https://www.leboncoin.fr/ad/equipement_auto/3187769939) ✅ commandés 2026-06-03, montés 2026-06-26
-- [x] joints de feux arrière × 2 — réf. 6344 02 CE Serie04 ✅ commandés 2026-08-01 (en attente réception, Serie04 en congés)
+- [x] joints de feux arrière × 2 — réf. 6344 02 CE Serie04 ✅ commandés 2026-08-01, reçus
 - [x] 1 jante classique fourgonnette **avec fixation enjoliveur**, 5R15 Michelin — pour compléter le jeu de 4 jantes identiques (vendeur LBC) ✅ payée et expédiée 2026-06-01, jeux montés 2026-06-26
 - [x] 4 pneus route provisoires (contrôle technique + roulage en attendant les pneus raid) — **Nankang Econex NA-1 165/80R15 87T** (tourisme été) — 57 €/pièce — [allopneus.com](https://www.allopneus.com/produit/pneu-auto/nankang/tourisme-ete/econex-na-1/165-80r15-87t/0004280184) ✅ commandés 2026-05-29, montés avec chambres à air 2026-06-26
 - [x] 2 pneus tout terrain pour roues de secours — **General Grabber AT3 195/80R15** ✅ commandés 2026-05-29, montés avec chambres à air 2026-06-26
-- [x] 4 pneus tout terrain raid (pour les 4 roues du véhicule) — **General Grabber AT3 195/80R15** ✅ commandés 2026-07-26
+- [x] 4 pneus tout terrain raid (pour les 4 roues du véhicule) — **General Grabber AT3 195/80R15** ✅ commandés 2026-07-26, montés 2026-09-23
 - [ ] jeu de chambres à air (2) — pour les roues raid
 - [x] manilles de remorquage (2) — VEVOR D-ring 3/4" (19 mm), acier allié, résistance à la rupture 28,5 t, axe fileté 22 mm, avec isolateurs + rondelles — [Amazon](https://www.amazon.fr/dp/B0D7VV8HRT) — 13,90 € ✅ reçues
   ![Manilles de remorquage VEVOR 3/4" — lot de 2](photos/manilles-remorquage-vevor.jpg)
