@@ -27,12 +27,13 @@ Deux agents travaillent sur ce dépôt :
 | Agent | Où | Ce qu'il fait |
 |---|---|---|
 | **Claude Code** | sur le PC de DrZoid, dans ce dépôt | travail de fond : site, structure, plans, skills, documents |
-| **Lucien** | agent du village my-ai-village (Hermes), bot Discord « Lucien » dans le salon #crazy-dust, où Zill suit aussi le projet | le quotidien demandé sur Discord : listes, journaux, budget, questions en suspens ; il commite dans son propre clone et publie par `publish-403` |
+| **Lucien** | agent du village my-ai-village (Hermes), bot Discord « Lucien » dans le salon #crazy-dust, où Zill suit aussi le projet | le quotidien demandé sur Discord : listes, journaux, budget, questions en suspens, schémas du faisceau (modifiés seulement à la demande de DrZoid) ; il commite dans son propre clone et publie par `publish-403` ; avec Zill, il ne traite que la Crazy 403 |
 
 - Lucien a remplacé Dusty (agent openclaw, arrêté le 2026-12-14) : voir `plans/history/plan-lucien-handover.md`.
 - Le dépôt peut changer sans Claude Code : faire un `git fetch` et comparer à `origin/main` en début de séance.
 - Les skills `/todo`, `/journal`, `/budget` et `/faisceau` de ce dépôt ont leur copie chez Lucien : quand l'un d'eux change,
-  prévenir une séance du village (dépôt my-ai-village) pour qu'elle la reporte.
+  toujours prévenir une séance du village (dépôt my-ai-village) : elle reporte le changement et le réinstalle (les skills
+  de Lucien sont verrouillés dans son profil, seule une installation depuis le dépôt du village les change).
 - Le dépôt et le site sont publics : aucun identifiant Discord, adresse locale ni jeton dans un fichier versionné.
 
 ## Structure du dossier
