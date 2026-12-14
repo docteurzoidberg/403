@@ -29,4 +29,3 @@ la restauration au Maroc, les démarches d'inscription, et la recherche de spons
 | Agent | Fichier |
 |---|---|
 | Claude Code | [`CLAUDE.md`](CLAUDE.md) |
-| GitHub Copilot | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
