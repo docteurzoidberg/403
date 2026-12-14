@@ -1,0 +1,15 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 1 x 0.75 mm²	0.8	m	W_APC_COIL, W_COIL_GND
+2	Cable, 1 x 10 mm²	1	m	W_DEM_PF
+3	Cable, 1 x 2.5 mm²	0.9	m	W_KLAXON_GND, W_KLAXON_PWR
+4	Cable, 1 x 35 mm²	0.8	m	W_BAT_SECT, W_SECT_DEM
+5	Cable, 1 x 4 mm²	0.8	m	W_PF2_RELAI, W_RELAI_HAB
+6	Cable, 1 x 6 mm²	1.5	m	W_PF1_HAB
+7	Connector, 4 pins	1		PAREFEU
+8	Connector, Barrette masse capot, female, 4 pins	1		MASSE_CAPOT
+9	Connector, Batterie, female, 1 pins	1		BAT_POS
+10	Connector, Démarreur, male, 2 pins	1		DEMARREUR
+11	Connector, Klaxon Ooga, male, 2 pins	1		KLAXON
+12	Connector, Porte-fusible MIDI 2 voies, inline, 3 pins	1		PF_MIDI2
+13	Connector, Relai APC, male, 4 pins	1		RELAI_APC
+14	Connector, Sectionneur, inline, 2 pins	1		SECTIONNEUR
