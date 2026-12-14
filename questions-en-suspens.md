@@ -46,7 +46,7 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 - Modèle exact de batterie autonome EcoFlow (capacité, budget)
 - Compresseur DIY : volume de la cuve (contenance extincteur), pression de consigne, référence compresseur de base, implantation sur le véhicule
 - Faisceau gadgets : emplacement du coupe-circuit batterie, qui fixe les longueurs des câbles batterie → busbar → porte-fusible → coupe-circuit (à déterminer)
-- Barre LED du toit : modèle retenu ? Les notes de Volt citent une RIGIDON 63 cm, 162 W (13,5 A, fusible 15 A), mais le schéma `toit.yml` est resté à 220 W (18,3 A, fusible 20 A)
+- Barre LED du toit : 220 W, fusible 20 A (confirmé 2026-12-14) — modèle / référence exacte de la barre 220 W ?
 
 ## Inscription Crazy Dust 2027
 

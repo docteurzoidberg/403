@@ -71,8 +71,8 @@ Les 3 fichiers de travail actifs :
 - Type connecteur de passage CAR_SIDE/ROOF_SIDE : **À définir ensemble après validation câblage** — étape ultérieure
 ## Dimensionnement fusibles équipements (base 12V AUX)
 - Sirène      : 100W → 8.3A  → fusible **10A**  — section **1.5mm²**
-- Ledbar      : **162W** → 13.5A → fusible **15A** — section **2.5mm²**
-  - Référence : RIGIDON 63cm — <https://www.amazon.fr/RIGIDON-Lumineuse-Straight-V%C3%A9hicules-antibrouillard/dp/B0C3HDWYMH> — 70€
+- Ledbar      : **220W** → 18.3A → fusible **20A** — section **2.5mm²** (confirmé par DrZoid le 2026-12-14, comme dans toit.yml)
+  - Modèle 220 W : référence TBD — l'ancienne référence RIGIDON 63cm (162W) n'est plus retenue : <https://www.amazon.fr/RIGIDON-Lumineuse-Straight-V%C3%A9hicules-antibrouillard/dp/B0C3HDWYMH>
 - Compresseur : ~190W → 15.8A → fusible **20A** — section **2.5mm²**
 - Trompettes  : solénoïde 0.45A × 2 = **0.9A total** → fusible **2A** — section **1mm²** ✓ (déjà dans toit.yml)
 - AMP         : puissance TBD — fusible ACC à dimensionner selon modèle AMP
