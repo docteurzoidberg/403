@@ -38,6 +38,8 @@ Batterie (+)
            └─ F7 — TPMS ────────────────────────── Module TPMS
 ```
 
+Schémas de câblage détaillés (WireViz) : [habitacle](../../04-preparation-raid/electricite/gadgets-habitacle.md), [faisceau amovible voiture ↔ toit](../../04-preparation-raid/electricite/gadgets-car-to-roof.md) et [toit](../../04-preparation-raid/electricite/gadgets-toit.md).
+
 ## Emplacement boîte à fusibles
 
 - [ ] À définir — habitacle ou coffre / galerie ?

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regenerate the WireViz harness diagrams of the 403.
 # Sources: electricite/<group>/*.yml (images in electricite/img/).
-# Outputs (PNG, SVG, BOM as TSV): vehicule/04-preparation-raid/electricite/schemas/.
+# Outputs (PNG, SVG, BOM as TSV): vehicule/04-preparation-raid/electricite/schemas/,
+# then the site pages of vehicule/04-preparation-raid/electricite/ (build_pages.py).
 # Usage: electricite/generate.sh            # all diagrams
 #        electricite/generate.sh capot      # only the named diagrams (output names)
 set -euo pipefail
@@ -39,4 +40,5 @@ for entry in "${diagrams[@]}"; do
     echo "FAILED $name ($src)" >&2; status=1
   fi
 done
+[ "$status" -eq 0 ] && "$venv/bin/python" "$here/build_pages.py" || status=1
 exit $status

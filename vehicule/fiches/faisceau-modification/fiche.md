@@ -49,6 +49,8 @@ Batterie (+)
                                                    └─ Voie 4 — réserve
 ```
 
+Schémas de câblage détaillés (WireViz) : [capot](../../04-preparation-raid/electricite/capot.md), [habitacle](../../04-preparation-raid/electricite/habitacle.md) et [référentiel des câbles](../../04-preparation-raid/electricite/cables.md).
+
 ## À faire
 
 ### Baie moteur

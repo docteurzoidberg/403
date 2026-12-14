@@ -107,6 +107,14 @@ nav:
       - Journal: vehicule/04-preparation-raid/suivi.md
       - À faire: vehicule/04-preparation-raid/taches.md
       - Déco & Gadgets: vehicule/04-preparation-raid/deco-accessoires.md
+      - Électricité:
+        - Vue d'ensemble: vehicule/04-preparation-raid/electricite/index.md
+        - Capot: vehicule/04-preparation-raid/electricite/capot.md
+        - Habitacle: vehicule/04-preparation-raid/electricite/habitacle.md
+        - Câbles (fabrication): vehicule/04-preparation-raid/electricite/cables.md
+        - Gadgets — habitacle: vehicule/04-preparation-raid/electricite/gadgets-habitacle.md
+        - Gadgets — voiture ↔ toit: vehicule/04-preparation-raid/electricite/gadgets-car-to-roof.md
+        - Gadgets — toit: vehicule/04-preparation-raid/electricite/gadgets-toit.md
       - Galerie: galeries/04-preparation-raid.md
     - Fiches techniques:
       - Dynamo → Alternateur: vehicule/fiches/dynamo-alternateur/fiche.md
@@ -118,10 +126,6 @@ nav:
       - Galerie tableau de bord: vehicule/fiches/galerie-tableau-de-bord/fiche.md
       - Compresseur 12V DIY: vehicule/fiches/compresseur-12v/fiche.md
       - Éclairage — Références ampoules: vehicule/fiches/eclairage/fiche.md
-      - Schémas faisceau:
-        - Vue d'ensemble: vehicule/fiches/faisceau-schemas/index.md
-        - Capot: vehicule/fiches/faisceau-schemas/capot.md
-        - Habitacle: vehicule/fiches/faisceau-schemas/habitacle.md
   - Budget: budget.md
   - Raid:
     - Inscription:
