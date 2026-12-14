@@ -1,0 +1,27 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 1 x 0.75 mm²	1.5	m	W_COIL_GND_CAP, W_COIL_GND_HAB, W_PF1_SWITCH, W_SWITCH_COIL, W_USB_GND
+2	Cable, 1 x 1.5 mm²	0.3	m	W_USB_BLOC
+3	Cable, 1 x 10 mm²	1	m	W_DEM_PF
+4	Cable, 1 x 2.5 mm²	0.4	m	W_KLAXON_GND
+5	Cable, 1 x 35 mm²	0.8	m	W_BAT_SECT, W_SECT_DEM
+6	Cable, 1 x 4 mm²	0.6	m	W_PF2_RELAI, W_PF2_RELAI_HAB
+7	Connector, Cosse Faston 6.3mm, 0.75mm²	5		
+8	Connector, Cosse Faston 6.3mm, 1.5mm²	1		
+9	Connector, Cosse Faston 6.3mm, 2.5mm²	3		
+10	Connector, Cosse Faston 6.3mm, 4mm²	3		
+11	Connector, Cosse œil M10, 10mm²	1		
+12	Connector, Cosse œil M10, 35mm²	4		
+13	Connector, Cosse œil M3, 0.75mm²	1		
+14	Connector, Cosse œil M3, 1.5mm²	1		
+15	Connector, Cosse œil M3, 4mm²	1		
+16	Connector, Cosse œil M5, 10mm²	1		
+17	Connector, Cosse œil M5, 4mm²	2		
+18	Connector, Cosse œil M5, 6mm²	1		
+19	Connector, Cosse œil M6, 0.75mm²	3		
+20	Connector, Cosse œil M6, 2.5mm²	1		
+21	Connector, Cosse œil — TBD terrain, 0.75mm²	1		
+22	Connector, Cosse œil — TBD terrain, 6mm²	1		
+23	Connector, Ferrule / embout de câblage, 0.75mm²	2		
+24	Wire, GN	2	m	W_PAREFEU
+25	Wire, OG	4	m	W_PAREFEU
+26	Wire, RD	2	m	W_PAREFEU

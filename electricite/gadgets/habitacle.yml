@@ -1,0 +1,405 @@
+metadata:
+  title: Gadgets — Habitacle
+  description: Alimentation batterie principale + contrôle équipements toit
+  notes: "Zone: habitacle / baie moteur. Se termine sur CAR_SIDE (connecteur de passage vers toit)."
+
+options:
+  bgcolor: WH
+  color_mode: SHORT
+  fontname: arial
+
+connectors:
+
+  # --- Batterie principale ---
+
+  BAT:
+    type: Batterie principale 12V
+    subtype: cosse M8
+    pincount: 2
+    pinlabels: ["+", "-"]
+    notes: Batterie principale véhicule
+    image:
+      src: ../img/bat.png
+      caption: Batterie 12V véhicule
+
+  BAT_BUS_PLUS:
+    type: Busbar 4 voies M8
+    pincount: 4
+    pinlabels: [BAT_IN, FUSE_OUT, spare3, spare4]
+    bgcolor: BG
+    notes: Distribution + batterie principale
+    image:
+      src: ../img/busbar_red.png
+      caption: Busbar + principal
+
+  BAT_BUS_MINUS:
+    type: Busbar 4 voies M8
+    pincount: 4
+    pinlabels: [BAT_IN, ORION_OUT, spare3, spare4]
+    notes: Distribution - batterie principale
+    image:
+      src: ../img/busbar_black.png
+      caption: Busbar - principal
+
+  BAT_FUSE:
+    type: Porte-fusible Mega
+    subtype: M8
+    pincount: 2
+    pinlabels: [IN, OUT]
+    notes: |
+      Fusible principal batterie — valeur TBD selon section câble
+      IN  ← BAT_BUS_PLUS (busbar +)
+      OUT → BAT_SWITCH[IN] (coupe-circuit)
+    image:
+      src: ../img/megafuse.png
+      caption: Porte-fusible Mega
+
+  BAT_SWITCH:
+    type: Coupe-circuit batterie
+    subtype: M8
+    pincount: 2
+    pinlabels: [IN, OUT]
+    notes: Coupe-circuit principal — accessible depuis habitacle
+    image:
+      src: ../img/batswitch.png
+      caption: Coupe-circuit batterie
+
+  # --- Contrôle relais toit ---
+  # Principe : switching côté masse (ground-side switching)
+  # COIL+ : batterie non-isolée via harness pin 15 (COIL_BUS_PLUS) → RELAY[COIL+] toit
+  # Ici : SWITCH[GND] → masse châssis / SWITCH[CTRL] → fil harness → RELAY[COIL-] toit
+
+  MASSE_HABITACLE:
+    style: simple
+    type: Point de masse châssis
+    color: BK
+    notes: "Retour commun bobines relais toit. Masse châssis voiture."
+
+  SWITCH_SIRENE: &template_switch
+    type: Interrupteur panneau
+    pincount: 2
+    pinlabels: [GND, CTRL]
+    notes: "GND = masse châssis locale. CTRL = signal vers COIL- du relais toit."
+    image:
+      src: ../img/switch.png
+      caption: Interrupteur panneau
+
+  SWITCH_LEDBAR:
+    <<: *template_switch
+
+  SWITCH_COMPRESSOR:
+    <<: *template_switch
+
+  SWITCH_TRUMPET:
+    <<: *template_switch
+
+  # --- Alimentation ACC (contact clé) ---
+
+  ACC:
+    style: simple
+    type: Source ACC (contact clé)
+    color: RD
+    notes: "+12V après contact — alim AMP. Se coupe avec le moteur."
+
+  COIL_BUS_FUSE:
+    type: Porte-fusible
+    pincount: 2
+    pinlabels: [IN, OUT]
+    notes: |
+      Fusible bobines relais — 1A temporisé (slow-blow)
+      IN  ← BAT_SWITCH[OUT] (batterie non-isolée)
+      OUT → CAR_SIDE[COIL_BUS_PLUS] → ROOF_SIDE → RELAY×4[COIL+]
+    image:
+      src: ../img/fuses.png
+      caption: Porte-fusible 1A slow-blow
+
+  AMP_FUSE:
+    type: Porte-fusible
+    pincount: 2
+    pinlabels: [IN, OUT]
+    notes: |
+      Fusible AMP provisoire 15A — à réviser selon modèle AMP (2×30W HP)
+      IN  ← ACC (contact clé)
+      OUT → AMP[VCC]
+    image:
+      src: ../img/fuses.png
+      caption: Porte-fusible AMP
+
+  # --- Audio ---
+
+  SIRENE_MIC:
+    type: Microphone PTT
+    pincount: 4
+    pinlabels: [GND, VOICE, BTNS, PTT]
+    notes: Microphone avec bouton push-to-talk — côté habitacle
+    image:
+      src: ../img/sirenemic.png
+      caption: Microphone PTT sirène
+
+  AMP:
+    type: Amplificateur audio Bluetooth 12V
+    pincount: 6
+    pinlabels: [VCC, GND, LHP+, LHP-, RHP+, RHP-]
+    notes: "Alim ACC 15A (provisoire). Sorties vers HP1/HP2 sur le toit."
+    image:
+      src: ../img/amp.png
+      caption: Ampli Bluetooth 12V
+
+  # --- Connecteur de passage (point de frontière habitacle ↔ harness) ---
+
+  CAR_SIDE:
+    type: Connecteur signaux — côté voiture
+    subtype: "Deutsch DT 12-way (DT06-12S socket)"
+    pincount: 9
+    pinlabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT,
+                CTRL_SIRENE, CTRL_LEDBAR, CTRL_COMPRESSOR, CTRL_TRUMPET,
+                COIL_BUS_PLUS]
+    notes: "Signaux MIC + CTRL + COIL_BUS. Harness CAR_TO_ROOF SIG se branche ici."
+    image:
+      src: ../img/connector_dt16.png
+      caption: Deutsch DT 12-way (9 pins utilisés)
+
+  CAR_SIDE_AUD:
+    type: Connecteur audio HP — côté voiture
+    subtype: "Deutsch DT 4-way (DT06-4S socket)"
+    pincount: 4
+    pinlabels: [LHP_PLUS, LHP_MINUS, RHP_PLUS, RHP_MINUS]
+    notes: "Audio HP gauche + droit. Harness CAR_TO_ROOF AUD se branche ici."
+
+  CAR_SIDE_PWR:
+    type: Connecteur puissance — côté voiture
+    subtype: Anderson SB50 — support panneau (femelle)
+    pincount: 2
+    pinlabels: [ORION_IN_PLUS, ORION_IN_MINUS]
+    notes: "Alimentation ORION DC/DC — 16mm². Deutsch DTP IP67."
+    image:
+      src: ../img/connector_anderson_sb50.png
+      caption: Anderson SB50 + support panneau
+
+cables:
+
+  W_BAT_PLUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+    notes: Batterie + vers busbar principal
+
+  W_BAT_MINUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [BK]
+    show_name: false
+    notes: Batterie - vers busbar principal
+
+  W_BUS_TO_FUSE:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+    notes: Busbar + batterie vers porte-fusible
+
+  W_FUSE_TO_SWITCH:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+    notes: "Porte-fusible batterie vers coupe-circuit — longueur TBD selon emplacement coupe-circuit"
+
+  W_GND_CTRL_SIRENE: &template_gnd_ctrl
+    wirecount: 1
+    gauge: 0.5 mm2
+    colors: [BK]
+    show_name: false
+    notes: Masse locale switch → masse châssis
+
+  W_GND_CTRL_LEDBAR:
+    <<: *template_gnd_ctrl
+
+  W_GND_CTRL_COMPRESSOR:
+    <<: *template_gnd_ctrl
+
+  W_GND_CTRL_TRUMPET:
+    <<: *template_gnd_ctrl
+
+  W_PANEL_CTRL:
+    category: bundle
+    wirecount: 4
+    colors: [BU, BU, BU, BU]
+    wirelabels: [CTRL_SIRENE, CTRL_LEDBAR, CTRL_COMPRESSOR, CTRL_TRUMPET]
+    show_name: false
+    notes: "Bundle panneau switches → CAR_SIDE — 4 signaux CTRL, basse intensité (bobines ~150mA)"
+
+  W_MIC:
+    category: bundle
+    wirecount: 4
+    gauge: 0.5 mm2
+    colors: [BK, WH, BN, PK]
+    wirelabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT]
+    show_name: false
+    notes: Micro PTT vers connecteur de passage
+
+  W_AMP_LHP:
+    wirecount: 2
+    gauge: 1 mm2
+    colors: [WH, BK]
+    wirelabels: [LHP+, LHP-]
+    show_name: false
+    notes: "AMP → HP gauche toit — 30W/4Ω → ~2.7A → 1mm²"
+
+  W_AMP_RHP:
+    wirecount: 2
+    gauge: 1 mm2
+    colors: [YE, BK]
+    wirelabels: [RHP+, RHP-]
+    show_name: false
+    notes: "AMP → HP droit toit — 30W/4Ω → ~2.7A → 1mm²"
+
+  W_GND_AMP:
+    wirecount: 1
+    gauge: 1.5 mm2
+    colors: [BK]
+    show_name: false
+    notes: AMP GND → masse châssis
+
+  W_ACC_TO_FUSE:
+    wirecount: 1
+    gauge: 1.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: ACC → fusible AMP
+
+  W_FUSE_TO_AMP:
+    wirecount: 1
+    gauge: 1.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: Fusible → AMP alimentation
+
+  W_ORION_IN:
+    wirecount: 2
+    gauge: 16 mm2
+    colors: [RD, BK]
+    wirelabels: [ORION_IN+, ORION_IN-]
+    show_name: false
+    notes: "Alimentation ORION DC/DC (sur toit) — 16mm² car puissance de charge"
+
+  W_COIL_BUS_IN:
+    wirecount: 1
+    gauge: 0.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: "BAT_SWITCH[OUT] → fusible 1A → COIL_BUS_FUSE"
+
+  W_COIL_BUS:
+    wirecount: 1
+    gauge: 0.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: "COIL_BUS_FUSE[OUT] → COIL_BUS_PLUS harness → alim COIL+ relais toit"
+
+connections:
+
+  # Batterie principale → busbars
+  -
+    - BAT: [+]
+    - W_BAT_PLUS: [1]
+    - BAT_BUS_PLUS: [BAT_IN]
+  -
+    - BAT: [-]
+    - W_BAT_MINUS: [1]
+    - BAT_BUS_MINUS: [BAT_IN]
+
+  # Busbar+ → fusible → coupe-circuit
+  -
+    - BAT_BUS_PLUS: [FUSE_OUT]
+    - W_BUS_TO_FUSE: [1]
+    - BAT_FUSE: [IN]
+  -
+    - BAT_FUSE: [OUT]
+    - W_FUSE_TO_SWITCH: [1]
+    - BAT_SWITCH: [IN]
+
+  # Coupe-circuit → connecteur PWR/DTP (ORION) + connecteur SIG (bobines relais)
+  -
+    - BAT_SWITCH: [OUT]
+    - W_ORION_IN: [1]
+    - CAR_SIDE_PWR: [ORION_IN_PLUS]
+  -
+    - BAT_BUS_MINUS: [ORION_OUT]
+    - W_ORION_IN: [2]
+    - CAR_SIDE_PWR: [ORION_IN_MINUS]
+  -
+    - BAT_SWITCH: [OUT]
+    - W_COIL_BUS_IN: [1]
+    - COIL_BUS_FUSE: [IN]
+  -
+    - COIL_BUS_FUSE: [OUT]
+    - W_COIL_BUS: [1]
+    - CAR_SIDE: [COIL_BUS_PLUS]
+
+  # Switches → masse châssis (retour bobines)
+  -
+    - SWITCH_SIRENE: [GND]
+    - W_GND_CTRL_SIRENE: [1]
+    - MASSE_HABITACLE
+  -
+    - SWITCH_LEDBAR: [GND]
+    - W_GND_CTRL_LEDBAR: [1]
+    - MASSE_HABITACLE
+  -
+    - SWITCH_COMPRESSOR: [GND]
+    - W_GND_CTRL_COMPRESSOR: [1]
+    - MASSE_HABITACLE
+  -
+    - SWITCH_TRUMPET: [GND]
+    - W_GND_CTRL_TRUMPET: [1]
+    - MASSE_HABITACLE
+
+  # Switches → connecteur passage (bundle CTRL depuis panneau)
+  -
+    - SWITCH_SIRENE: [CTRL]
+    - W_PANEL_CTRL: [1]
+    - CAR_SIDE: [CTRL_SIRENE]
+  -
+    - SWITCH_LEDBAR: [CTRL]
+    - W_PANEL_CTRL: [2]
+    - CAR_SIDE: [CTRL_LEDBAR]
+  -
+    - SWITCH_COMPRESSOR: [CTRL]
+    - W_PANEL_CTRL: [3]
+    - CAR_SIDE: [CTRL_COMPRESSOR]
+  -
+    - SWITCH_TRUMPET: [CTRL]
+    - W_PANEL_CTRL: [4]
+    - CAR_SIDE: [CTRL_TRUMPET]
+
+  # Micro PTT → connecteur passage
+  -
+    - SIRENE_MIC: [GND, VOICE, BTNS, PTT]
+    - W_MIC: [1,2,3,4]
+    - CAR_SIDE: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT]
+
+  # ACC → fusible → AMP alimentation
+  -
+    - ACC
+    - W_ACC_TO_FUSE: [1]
+    - AMP_FUSE: [IN]
+  -
+    - AMP_FUSE: [OUT]
+    - W_FUSE_TO_AMP: [1]
+    - AMP: [VCC]
+  -
+    - AMP: [GND]
+    - W_GND_AMP: [1]
+    - MASSE_HABITACLE
+
+  # AMP → connecteur audio dédié
+  -
+    - AMP: [LHP+, LHP-]
+    - W_AMP_LHP: [1,2]
+    - CAR_SIDE_AUD: [LHP_PLUS, LHP_MINUS]
+  -
+    - AMP: [RHP+, RHP-]
+    - W_AMP_RHP: [1,2]
+    - CAR_SIDE_AUD: [RHP_PLUS, RHP_MINUS]

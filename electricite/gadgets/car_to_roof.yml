@@ -1,0 +1,120 @@
+metadata:
+  title: Gadgets — Faisceau CAR_TO_ROOF
+  description: Harness amovible entre habitacle et boîtier électrique toit
+  notes: |
+    Faisceau AMOVIBLE — connecteurs aux deux extrémités.
+    Connecteur A (CAR_PLUG) : côté voiture, se branche sur CAR_SIDE (habitacle.yml)
+    Connecteur B (ROOF_PLUG) : côté toit, se branche sur ROOF_SIDE (toit.yml)
+    3 connecteurs distincts :
+      SIG (Deutsch DT 12-way) : MIC×4 + CTRL×4 + COIL_BUS_PLUS = 9 fils → 0.5mm²
+      AUD (Deutsch DT 4-way)  : LHP×2 + RHP×2 = 4 fils → 1mm²
+      PWR (Anderson SB50)     : ORION_IN_PLUS + ORION_IN_MINUS = 2 fils 16mm²
+
+options:
+  bgcolor: WH
+  color_mode: SHORT
+  fontname: arial
+
+connectors:
+
+  CAR_PLUG:
+    type: Fiche harness SIG — côté voiture
+    subtype: "Deutsch DT 12-way (DT04-12P plug)"
+    pincount: 9
+    pinlabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT,
+                CTRL_SIRENE, CTRL_LEDBAR, CTRL_COMPRESSOR, CTRL_TRUMPET,
+                COIL_BUS_PLUS]
+    notes: Se branche sur CAR_SIDE (habitacle.yml) — signaux MIC + CTRL + COIL_BUS
+    image:
+      src: ../img/connector_dt16.png
+      caption: Deutsch DT 12-way (9 pins utilisés)
+
+  CAR_PLUG_AUD:
+    type: Fiche harness AUD — côté voiture
+    subtype: "Deutsch DT 4-way (DT04-4P plug)"
+    pincount: 4
+    pinlabels: [LHP_PLUS, LHP_MINUS, RHP_PLUS, RHP_MINUS]
+    notes: Se branche sur CAR_SIDE_AUD (habitacle.yml) — audio HP
+
+  CAR_PLUG_PWR:
+    type: Fiche harness PWR — côté voiture
+    subtype: Anderson SB50 — support panneau (mâle)
+    pincount: 2
+    pinlabels: [ORION_IN_PLUS, ORION_IN_MINUS]
+    notes: Se branche sur CAR_SIDE_PWR (habitacle.yml) — puissance ORION 16mm²
+    image:
+      src: ../img/connector_anderson_sb50.png
+      caption: Anderson SB50 + support panneau
+
+  ROOF_PLUG:
+    type: Fiche harness SIG — côté toit
+    subtype: "Deutsch DT 12-way (DT04-12P plug)"
+    pincount: 9
+    pinlabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT,
+                CTRL_SIRENE, CTRL_LEDBAR, CTRL_COMPRESSOR, CTRL_TRUMPET,
+                COIL_BUS_PLUS]
+    notes: Se branche sur ROOF_SIDE (toit.yml) — signaux MIC + CTRL + COIL_BUS
+    image:
+      src: ../img/connector_dt16.png
+      caption: Deutsch DT 12-way (9 pins utilisés)
+
+  ROOF_PLUG_AUD:
+    type: Fiche harness AUD — côté toit
+    subtype: "Deutsch DT 4-way (DT04-4P plug)"
+    pincount: 4
+    pinlabels: [LHP_PLUS, LHP_MINUS, RHP_PLUS, RHP_MINUS]
+    notes: Se branche sur ROOF_SIDE_AUD (toit.yml) — audio HP
+
+  ROOF_PLUG_PWR:
+    type: Fiche harness PWR — côté toit
+    subtype: Anderson SB50 — support panneau (mâle)
+    pincount: 2
+    pinlabels: [ORION_IN_PLUS, ORION_IN_MINUS]
+    notes: Se branche sur ROOF_SIDE_PWR (toit.yml) — puissance ORION 16mm²
+    image:
+      src: ../img/connector_anderson_sb50.png
+      caption: Anderson SB50 + support panneau
+
+cables:
+
+  CAR_TO_ROOF_SIG:
+    category: bundle
+    gauge: 0.5 mm2
+    wirecount: 9
+    colors: [BK, WH, BN, PK, BU, BU, BU, BU, RD]
+    wirelabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT,
+                 CTRL_SIRENE, CTRL_LEDBAR, CTRL_COMPRESSOR, CTRL_TRUMPET,
+                 COIL_BUS_PLUS]
+    notes: "Signal + contrôle — 0.5mm²"
+
+  CAR_TO_ROOF_AUD:
+    category: bundle
+    gauge: 1 mm2
+    wirecount: 4
+    colors: [WH, BK, YE, BK]
+    wirelabels: [LHP_PLUS, LHP_MINUS, RHP_PLUS, RHP_MINUS]
+    notes: "Audio HP — 1mm²"
+
+  CAR_TO_ROOF_PWR:
+    wirecount: 2
+    gauge: 16 mm2
+    colors: [RD, BK]
+    wirelabels: [ORION_IN_PLUS, ORION_IN_MINUS]
+    notes: "Alimentation ORION DC/DC — 16mm²"
+
+connections:
+  # Signaux + contrôle (connecteur SIG — DT 12-way)
+  -
+    - CAR_PLUG: [1,2,3,4,5,6,7,8,9]
+    - CAR_TO_ROOF_SIG: [1,2,3,4,5,6,7,8,9]
+    - ROOF_PLUG: [1,2,3,4,5,6,7,8,9]
+  # Audio HP (connecteur AUD — DT 4-way)
+  -
+    - CAR_PLUG_AUD: [1,2,3,4]
+    - CAR_TO_ROOF_AUD: [1,2,3,4]
+    - ROOF_PLUG_AUD: [1,2,3,4]
+  # Puissance ORION (connecteur PWR — Anderson SB50)
+  -
+    - CAR_PLUG_PWR: [1,2]
+    - CAR_TO_ROOF_PWR: [1,2]
+    - ROOF_PLUG_PWR: [1,2]

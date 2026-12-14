@@ -23,3 +23,4 @@ web/build/
 
 # Electrical harness: local archive of Volt's work (openclaw), never versioned
 /electricite/archive/
+/electricite/.venv/

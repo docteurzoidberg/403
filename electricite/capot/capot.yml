@@ -1,0 +1,236 @@
+# HARNESS-403 — Côté CAPOT
+# ⚠️ LONGUEURS : estimatives — aucune mesure terrain effectuée à ce stade
+# Batterie → Sectionneur → Démarreur → PF MIDI 2 voies → Relai APC → Pare-feu
+
+connectors:
+  BAT_POS:
+    type: Batterie
+    subtype: female
+    bgcolor_title: "#cce5ff"
+    pincount: 1
+    pins: ["+12V"]
+    notes: "Borne + batterie — cosse M10"
+    image:
+      src: ../img/batterie.png
+      width: 100
+      caption: "Batterie"
+
+  SECTIONNEUR:
+    type: Sectionneur
+    subtype: inline
+    bgcolor_title: "#cce5ff"
+    pincount: 2
+    pins: ["IN", "OUT"]
+    notes: |
+      Sectionneur 12V/100A
+      Cosses trou M10
+    image:
+      src: ../img/sectionneur.png
+      width: 100
+      caption: "Sectionneur batterie"
+
+  DEMARREUR:
+    type: Démarreur
+    subtype: male
+    bgcolor_title: "#cce5ff"
+    pincount: 2
+    pins: ["+BAT", "+PF"]
+    notes: |
+      Goujon M10 commun
+      2 cosses sur même boulon
+    image:
+      src: ../img/demarreur.png
+      width: 100
+      caption: "Démarreur"
+
+  PF_MIDI2:
+    type: Porte-fusible MIDI 2 voies
+    subtype: inline
+    bgcolor_title: "#cce5ff"
+    pincount: 3
+    pins: ["IN", "F1-OUT", "F2-OUT"]
+    notes: |
+      Fusible MIDI 30A voie 1 + 30A voie 2
+      Vis M5 sur toutes bornes IN/OUT
+    image:
+      src: ../img/porte_fusible_midi2.png
+      width: 120
+      caption: "PF MIDI 2×30A"
+
+  RELAI_APC:
+    type: Relai APC
+    subtype: male
+    bgcolor_title: "#cce5ff"
+    pincount: 4
+    pins: ["85-COIL+", "30-ALIM", "87-OUT", "86-COIL-"]
+    notes: |
+      Relai 12V/30A — commuté par +APC habitacle — alimente PF ATO4
+      Faston 6.3mm sur toutes broches (85/86/30/87)
+    image:
+      src: ../img/relai.png
+      width: 90
+      caption: "Relai APC"
+
+  KLAXON:
+    type: Klaxon Ooga
+    subtype: male
+    bgcolor_title: "#cce5ff"
+    pincount: 2
+    pins: ["+", "-"]
+    notes: |
+      Klaxon ooga 12V — baie moteur
+      Faston 6.3mm sur + et -
+    image:
+      src: ../img/klaxon_ooga.png
+      width: 100
+      caption: "Klaxon Ooga"
+
+  MASSE_CAPOT:
+    type: Barrette masse capot
+    subtype: female
+    bgcolor_title: "#cce5ff"
+    pincount: 4
+    pins: ["M1", "M2", "M3", "M4"]
+    notes: |
+      Point de masse commun côté capot — fixé châssis
+      Cosses œil M6 ⚠️ diamètre à confirmer terrain
+    image:
+      src: ../img/masse_barrette.png
+      width: 110
+      caption: "Masse capot"
+
+  # Connecteur pare-feu — en DERNIER, point d'arrivée côté capot
+  # Synchronisé avec habitacle.yml : 4 broches
+  PAREFEU:
+    bgcolor: "#ffe0b2"
+    pincount: 4
+    pins: ["+PERM", "APC_IN", "APC_OUT", "KLAXON+"]
+
+cables:
+  W_BAT_SECT:
+    gauge: 35 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+
+  W_SECT_DEM:
+    gauge: 35 mm²
+    length: 0.5
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+
+  W_DEM_PF:
+    gauge: 10 mm²
+    length: 1.0
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: |
+      Cosse M5 sur borne IN PF_MIDI2
+      ⚠️ SECTION À VALIDER : dépend charge totale accessoires future
+      Longueur estimée ~1m
+
+  # Câbles vers/depuis habitacle — en DERNIER
+  W_PF1_HAB:
+    gauge: 6 mm²
+    length: 1.5
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: |
+      +PERM PF MIDI voie 1 → PAREFEU +PERM
+      Cosse M5 sur borne F1-OUT PF_MIDI2
+      ⚠️ SECTION À VALIDER : câble d'origine 403, section à relever terrain
+
+  W_APC_COIL:
+    gauge: 0.75 mm²
+    length: 0.5
+    color_code: DIN
+    wirecount: 1
+    colors: [GN]
+    notes: "+APC habitacle → COIL+ relai APC"
+
+  W_PF2_RELAI:
+    gauge: 4 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: "PF MIDI F2-OUT → 30-ALIM relai APC — cosse M5 sur borne F2-OUT PF_MIDI2"
+
+  W_RELAI_HAB:
+    gauge: 4 mm²
+    length: 0.5
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: "Relai APC 87-OUT → PAREFEU APC_OUT (alim PF ATO4 habitacle)"
+
+  W_KLAXON_PWR:
+    gauge: 2.5 mm²
+    length: 0.5
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: |
+      Relai klaxon 87-OUT (habitacle) → klaxon + (capot)
+      18A max, 2.5mm² suffisant
+
+  W_KLAXON_GND:
+    gauge: 2.5 mm²
+    length: 0.4
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "Klaxon - → masse capot — 18A max, 2.5mm² suffisant"
+
+  W_COIL_GND:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "COIL- relai APC → masse capot"
+
+connections:
+  - - MASSE_CAPOT: ["M1"]
+    - W_COIL_GND: [1]
+    - RELAI_APC: ["86-COIL-"]
+
+  - - MASSE_CAPOT: ["M2"]
+    - W_KLAXON_GND: [1]
+    - KLAXON: ["-"]
+
+  - - BAT_POS: ["+12V"]
+    - W_BAT_SECT: [1]
+    - SECTIONNEUR: ["IN"]
+
+  - - SECTIONNEUR: ["OUT"]
+    - W_SECT_DEM: [1]
+    - DEMARREUR: ["+BAT"]
+
+  - - DEMARREUR: ["+PF"]
+    - W_DEM_PF: [1]
+    - PF_MIDI2: ["IN"]
+
+  - - PF_MIDI2: ["F2-OUT"]
+    - W_PF2_RELAI: [1]
+    - RELAI_APC: ["30-ALIM"]
+
+  - - RELAI_APC: ["85-COIL+"]
+    - W_APC_COIL: [1]
+    - PAREFEU: ["APC_IN"]
+
+  - - RELAI_APC: ["87-OUT"]
+    - W_RELAI_HAB: [1]
+    - PAREFEU: ["APC_OUT"]
+
+  - - PF_MIDI2: ["F1-OUT"]
+    - W_PF1_HAB: [1]
+    - PAREFEU: ["+PERM"]
+
+  - - KLAXON: ["+"]
+    - W_KLAXON_PWR: [1]
+    - PAREFEU: ["KLAXON+"]

@@ -1,0 +1,14 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 1 x 0.75 mm²	1.5	m	W_APC_IN, W_COIL_GND, W_PF1_SWITCH, W_SWITCH_COIL, W_USB_GND
+2	Cable, 1 x 1.5 mm²	0.3	m	W_USB_BLOC
+3	Cable, 1 x 2.5 mm²	0.5	m	W_RELAI_KLAXON
+4	Cable, 1 x 4 mm²	0.6	m	W_APC_OUT, W_PF2_RELAI
+5	Cable, 1 x 6 mm²	1	m	W_PERM
+6	Connector, +APC origine véhicule, female, 1 pins	1		APC_ORIG
+7	Connector, 4 pins	1		PAREFEU
+8	Connector, Distribution 12V origine, female, 1 pins	1		DISTRIB_ORIG
+9	Connector, Interrupteur klaxon, inline, 2 pins	1		INTERRUPTEUR
+10	Connector, Masse châssis habitacle, female, 2 pins	1		MASSE_HAB
+11	Connector, Platine USB / allume-cigare, inline, 2 pins	1		PLATINE_USB
+12	Connector, Porte-fusible ATO 4 voies, inline, 5 pins	1		PF_ATO4
+13	Connector, Relai klaxon, male, 4 pins	1		RELAI_KLAXON

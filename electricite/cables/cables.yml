@@ -1,0 +1,478 @@
+# HARNESS-403 — Référentiel câbles fabrication
+# Fichier autonome : câbles + cosses uniquement — PAS les équipements
+# Source : capot.yml + habitacle.yml (harness-403)
+# ⚠️ À maintenir en parallèle lors de toute modification capot.yml ou habitacle.yml
+# ⚠️ Tout ajout ou suppression de câble dans capot.yml ou habitacle.yml doit être répercuté ici
+# ⚠️ Les cosses TBD terrain sont à compléter une fois les diamètres relevés sur le véhicule
+# ⚠️ LONGUEURS : estimatives — aucune mesure terrain effectuée
+
+metadata:
+  title: "Harness-403 — Référentiel câbles"
+  description: "Cosses et câbles pour fabrication — capot + habitacle"
+  notes: "Un connecteur = une cosse réelle. Pas d'équipements représentés."
+
+options:
+  bgcolor: WH
+  color_mode: SHORT
+  fontname: arial
+
+# ============================================================
+# TEMPLATES COSSES (bloc x- ignoré par WireViz, ancres YAML)
+# ============================================================
+x-templates:
+  - &M10_35
+    type: "Cosse œil M10"
+    subtype: "35mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M10_35.png
+      caption: "Cosse pleine M10 — 35mm²"
+  - &M10_10
+    type: "Cosse œil M10"
+    subtype: "10mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M10_10.png
+      caption: "Cosse pleine M10 — 10mm²"
+  - &M5_10
+    type: "Cosse œil M5"
+    subtype: "10mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M5_jaune.png
+      caption: "Cosse œil M5 — 10mm² (jaune)"
+  - &M5_6
+    type: "Cosse œil M5"
+    subtype: "6mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M5_jaune.png
+      caption: "Cosse œil M5 — 6mm² (jaune)"
+  - &M5_4
+    type: "Cosse œil M5"
+    subtype: "4mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M5_jaune.png
+      caption: "Cosse œil M5 — 4mm² (jaune)"
+  - &M6_075
+    type: "Cosse œil M6"
+    subtype: "0.75mm²"
+    style: simple
+  - &M6_25
+    type: "Cosse œil M6"
+    subtype: "2.5mm²"
+    style: simple
+  - &M3_075
+    type: "Cosse œil M3"
+    subtype: "0.75mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M3_075-15.png
+      caption: "Cosse œil M3 — 0.75mm² (rouge)"
+  - &M3_15
+    type: "Cosse œil M3"
+    subtype: "1.5mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M3_bleu.png
+      caption: "Cosse œil M3 — 1.5mm² (bleu)"
+  - &M3_4
+    type: "Cosse œil M3"
+    subtype: "4mm²"
+    style: simple
+    image:
+      src: ../img/cosse_oeil_M3_jaune.png
+      caption: "Cosse œil M3 — 4mm² (jaune)"
+  - &TBD_6
+    type: "Cosse œil — TBD terrain"
+    subtype: "6mm²"
+    style: simple
+  - &TBD_075
+    type: "Cosse œil — TBD terrain"
+    subtype: "0.75mm²"
+    style: simple
+  - &F63_4
+    type: "Cosse Faston 6.3mm"
+    subtype: "4mm²"
+    style: simple
+    image:
+      src: ../img/faston_63_jaune.png
+      caption: "Faston 6.3mm — 4mm² (jaune)"
+  - &F63_25
+    type: "Cosse Faston 6.3mm"
+    subtype: "2.5mm²"
+    style: simple
+    image:
+      src: ../img/faston_63_bleu.png
+      caption: "Faston 6.3mm — 2.5mm² (bleu)"
+  - &F63_15
+    type: "Cosse Faston 6.3mm"
+    subtype: "1.5mm²"
+    style: simple
+    image:
+      src: ../img/faston_63_bleu.png
+      caption: "Faston 6.3mm — 1.5mm² (bleu)"
+  - &F63_075
+    type: "Cosse Faston 6.3mm"
+    subtype: "0.75mm²"
+    style: simple
+    image:
+      src: ../img/faston_63_rouge.png
+      caption: "Faston 6.3mm — 0.75mm² (rouge)"
+  - &FERRULE_075
+    type: "Ferrule / embout de câblage"
+    subtype: "0.75mm²"
+    style: simple
+    image:
+      src: ../img/ferrule_075.png
+      caption: "Ferrule 0.75mm² (rouge)"
+# _cosse_oeil_M3_15:  œil M3  1.5mm²
+# _cosse_oeil_M6_075: œil M6  0.75mm²
+# _cosse_oeil_M6_25:  œil M6  2.5mm²
+# _cosse_faston_4:    Faston 6.3mm 4mm²
+# _cosse_faston_25:   Faston 6.3mm 2.5mm²
+# _cosse_faston_075:  Faston 6.3mm 0.75mm²
+# _cosse_faston_15:   Faston 6.3mm 1.5mm² (platine USB)
+# _cosse_oeil_TBD_6:  œil TBD terrain 6mm²
+# _cosse_oeil_TBD_075:œil TBD terrain 0.75mm²
+
+connectors:
+
+  # ----------------------------------------------------------
+  # CAPOT
+  # ----------------------------------------------------------
+
+  BAT_PLUS_M10:
+    <<: *M10_35
+    notes: "Batterie + — borne principale (goujon M10)"
+
+  SECT_IN_M10:
+    <<: *M10_35
+    notes: "Sectionneur — borne IN (goujon M10)"
+
+  SECT_OUT_M10:
+    <<: *M10_35
+    notes: "Sectionneur — borne OUT (goujon M10)"
+
+  DEM_BAT_M10:
+    <<: *M10_35
+    notes: "Démarreur — borne +BAT (goujon M10)"
+
+  DEM_PF_M10:
+    <<: *M10_10
+    notes: "Démarreur — borne +PF (goujon M10 commun avec PF MIDI2)"
+
+  PFMIDI_IN_M5:
+    <<: *M5_10
+    notes: "PF MIDI2 — borne IN (vis M5)"
+
+  PFMIDI_F1_M5:
+    <<: *M5_6
+    notes: "PF MIDI2 — borne F1-OUT (vis M5) — fil +PERM faisceau pare-feu"
+
+  PFMIDI_F2_M5:
+    <<: *M5_4
+    notes: "PF MIDI2 — borne F2-OUT (vis M5) — fil APC_OUT faisceau pare-feu"
+
+  RELAI_CAP_30_F63:
+    <<: *F63_4
+    notes: "Relai APC capot — broche 30 (alim)"
+
+  RELAI_CAP_87_F63:
+    <<: *F63_4
+    notes: "Relai APC capot — broche 87 (sortie) — fil APC_OUT faisceau pare-feu"
+
+  RELAI_CAP_COILP_F63:
+    <<: *F63_075
+    notes: "Relai APC capot — broche 85 COIL+ — fil APC_IN faisceau pare-feu"
+
+  RELAI_CAP_COILM_F63:
+    <<: *F63_075
+    notes: "Relai APC capot — broche 86 COIL-"
+
+  MASSE_CAP_M6_1:
+    <<: *M6_075
+    notes: "Masse capot — W_COIL_GND_CAP ⚠️ diamètre à confirmer terrain"
+
+  KLAXON_PLUS_F63:
+    <<: *F63_25
+    notes: "Klaxon — borne + — fil KLAXON+ faisceau pare-feu"
+
+  KLAXON_MINUS_F63:
+    <<: *F63_25
+    notes: "Klaxon — borne -"
+
+  MASSE_CAP_M6_2:
+    <<: *M6_25
+    notes: "Masse capot — W_KLAXON_GND ⚠️ diamètre à confirmer terrain"
+
+  # ----------------------------------------------------------
+  # PARE-FEU — côté habitacle (droite du bundle)
+  # ----------------------------------------------------------
+
+  DISTRIB_ORIG_OEIL:
+    <<: *TBD_6
+    notes: "Distribution 12V origine 403 — borne à vis (⚠️ diamètre à relever sur véhicule)"
+
+  PFATO4_IN_M5:
+    <<: *M5_4
+    notes: "PF ATO4 — borne IN (vis M5) — fil APC_OUT faisceau pare-feu"
+
+  APC_ORIG_OEIL:
+    <<: *TBD_075
+    notes: "+APC origine 403 — borne à vis (⚠️ diamètre à relever sur véhicule)"
+
+  RELAI_KLX_87_F63:
+    <<: *F63_25
+    notes: "Relai klaxon habitacle — broche 87 (sortie) — fil KLAXON+ faisceau pare-feu"
+
+  # ----------------------------------------------------------
+  # HABITACLE
+  # ----------------------------------------------------------
+
+  PFATO4_F1_M3:
+    <<: *M3_075
+    notes: "PF ATO4 — borne F1-OUT (vis M3) — alimentation interrupteur klaxon"
+
+  INTER_IN_FERRULE:
+    <<: *FERRULE_075
+    notes: "Interrupteur klaxon — borne IN (ferrule 0.75mm²)"
+
+  INTER_OUT_FERRULE:
+    <<: *FERRULE_075
+    notes: "Interrupteur klaxon — borne OUT (ferrule 0.75mm²)"
+
+  RELAI_KLX_COILP_F63:
+    <<: *F63_075
+    notes: "Relai klaxon habitacle — broche 85 COIL+"
+
+  PFATO4_F2_M3:
+    <<: *M3_4
+    notes: "PF ATO4 — borne F2-OUT (vis M3) — alimentation relai klaxon"
+
+  RELAI_KLX_30_F63:
+    <<: *F63_4
+    notes: "Relai klaxon habitacle — broche 30 (alim)"
+
+  RELAI_KLX_COILM_F63:
+    <<: *F63_075
+    notes: "Relai klaxon habitacle — broche 86 COIL-"
+
+  MASSE_HAB_M6_1:
+    <<: *M6_075
+    notes: "Masse habitacle — W_COIL_GND_HAB ⚠️ diamètre à confirmer terrain"
+
+  PFATO4_F3_M3:
+    <<: *M3_15
+    notes: "PF ATO4 — borne F3-OUT (vis M3) — alimentation platine USB"
+
+  USB_IN_F63:
+    <<: *F63_15
+    notes: "Platine USB — borne IN (alimentation)"
+
+  USB_GND_F63:
+    <<: *F63_075
+    notes: "Platine USB — borne GND"
+
+  MASSE_HAB_M6_2:
+    <<: *M6_075
+    notes: "Masse habitacle — W_USB_GND ⚠️ diamètre à confirmer terrain"
+
+# ============================================================
+# CÂBLES
+# ============================================================
+
+cables:
+
+  # --- HABITACLE — câbles individuels ---
+
+  W_PF1_SWITCH:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BU]
+    notes: "PF ATO4 F1 → Interrupteur klaxon IN"
+
+  W_SWITCH_COIL:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BU]
+    notes: "Interrupteur OUT → Relai klaxon COIL+"
+
+  W_PF2_RELAI_HAB:
+    gauge: 4 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: "PF ATO4 F2 → Relai klaxon 30-ALIM"
+
+  W_COIL_GND_HAB:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "Relai klaxon COIL- → Masse habitacle"
+
+  W_USB_BLOC:
+    gauge: 1.5 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: "PF ATO4 F3 → Platine USB IN — 10A max"
+
+  W_USB_GND:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "Platine USB GND → Masse habitacle"
+
+  # --- FAISCEAU PARE-FEU — tronçon unique baie moteur → tableau de bord ---
+  # Fil 1 : +PERM   — 6mm²    RD — PF MIDI2 F1      → Distribution origine 403
+  # Fil 2 : APC_OUT — 4mm²    OG — Relai APC 87-OUT  → PF ATO4 IN
+  # Fil 3 : APC_IN  — 0.75mm² GN — +APC origine      → Relai APC COIL+
+  # Fil 4 : KLAXON+ — 2.5mm²  OG — Relai klaxon 87   → Klaxon +
+  # ⚠️ longueur estimée 2m — à mesurer sur véhicule
+
+  W_PAREFEU:
+    category: bundle
+    length: 2.0
+    color_code: DIN
+    wirecount: 4
+    colors: [RD, OG, GN, OG]
+    wirelabels: ["+PERM", "APC_OUT", "APC_IN", "KLAXON+"]
+    notes: "Faisceau pare-feu — 4 fils — ⚠️ longueur estimée 2m, à mesurer sur véhicule"
+
+  # --- CAPOT — câbles individuels ---
+
+  W_BAT_SECT:
+    gauge: 35 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: "Batterie + → Sectionneur IN"
+
+  W_SECT_DEM:
+    gauge: 35 mm²
+    length: 0.5
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: "Sectionneur OUT → Démarreur +BAT"
+
+  W_DEM_PF:
+    gauge: 10 mm²
+    length: 1.0
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: "Démarreur +PF → PF MIDI2 IN — ⚠️ section à valider selon charge future"
+
+  W_PF2_RELAI:
+    gauge: 4 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: "PF MIDI2 F2 → Relai APC 30-ALIM"
+
+  W_COIL_GND_CAP:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "Relai APC COIL- → Masse capot"
+
+  W_KLAXON_GND:
+    gauge: 2.5 mm²
+    length: 0.4
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "Klaxon - → Masse capot — 18A max"
+
+# ============================================================
+# CONNEXIONS
+# ============================================================
+
+connections:
+
+  # --- HABITACLE ---
+
+  - - PFATO4_F1_M3
+    - W_PF1_SWITCH: [1]
+    - INTER_IN_FERRULE
+
+  - - INTER_OUT_FERRULE
+    - W_SWITCH_COIL: [1]
+    - RELAI_KLX_COILP_F63
+
+  - - PFATO4_F2_M3
+    - W_PF2_RELAI_HAB: [1]
+    - RELAI_KLX_30_F63
+
+  - - RELAI_KLX_COILM_F63
+    - W_COIL_GND_HAB: [1]
+    - MASSE_HAB_M6_1
+
+  - - PFATO4_F3_M3
+    - W_USB_BLOC: [1]
+    - USB_IN_F63
+
+  - - USB_GND_F63
+    - W_USB_GND: [1]
+    - MASSE_HAB_M6_2
+
+  # --- FAISCEAU PARE-FEU (capot à gauche, habitacle à droite) ---
+
+  - - PFMIDI_F1_M5
+    - W_PAREFEU: [1]
+    - DISTRIB_ORIG_OEIL
+
+  - - RELAI_CAP_87_F63
+    - W_PAREFEU: [2]
+    - PFATO4_IN_M5
+
+  - - RELAI_CAP_COILP_F63
+    - W_PAREFEU: [3]
+    - APC_ORIG_OEIL
+
+  - - KLAXON_PLUS_F63
+    - W_PAREFEU: [4]
+    - RELAI_KLX_87_F63
+
+  # --- CAPOT ---
+
+  - - BAT_PLUS_M10
+    - W_BAT_SECT: [1]
+    - SECT_IN_M10
+
+  - - SECT_OUT_M10
+    - W_SECT_DEM: [1]
+    - DEM_BAT_M10
+
+  - - DEM_PF_M10
+    - W_DEM_PF: [1]
+    - PFMIDI_IN_M5
+
+  - - PFMIDI_F2_M5
+    - W_PF2_RELAI: [1]
+    - RELAI_CAP_30_F63
+
+  - - RELAI_CAP_COILM_F63
+    - W_COIL_GND_CAP: [1]
+    - MASSE_CAP_M6_1
+
+  - - KLAXON_MINUS_F63
+    - W_KLAXON_GND: [1]
+    - MASSE_CAP_M6_2

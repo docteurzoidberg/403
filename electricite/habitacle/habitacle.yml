@@ -1,0 +1,231 @@
+# HARNESS-403 — Côté HABITACLE
+# ⚠️ LONGUEURS : estimatives — aucune mesure terrain effectuée à ce stade
+# Distribution +PERM, +APC commutation relai capot, commande klaxon, relai klaxon
+
+connectors:
+  # Connecteur pare-feu — en PREMIER, point de départ côté habitacle
+  # Synchronisé avec capot.yml : 4 broches
+  PAREFEU:
+    bgcolor: "#ffe0b2"
+    pincount: 4
+    pins: ["+PERM", "APC_IN", "APC_OUT", "KLAXON+"]
+
+  INTERRUPTEUR:
+    type: Interrupteur klaxon
+    subtype: inline
+    bgcolor_title: "#cce5ff"
+    pincount: 2
+    pins: ["IN", "OUT"]
+    notes: |
+      Tableau de bord — coupe/rétablit +12V vers COIL+ relai
+      Connexions par ferrules 0.75mm²
+    image:
+      src: ../img/interrupteur.png
+      width: 80
+      caption: "Switch klaxon"
+
+  PF_ATO4:
+    type: Porte-fusible ATO 4 voies
+    subtype: inline
+    bgcolor_title: "#cce5ff"
+    pincount: 5
+    pins: ["IN", "F1-OUT", "F2-OUT", "F3-OUT", "F4-OUT"]
+    notes: |
+      +APC puissance commuté par relai APC (capot) — alimentation après contact haute intensité
+      F1 switch klaxon (5A) / F2 relai klaxon (15A) / F3 platine USB (10A) / F4 libre
+      Borne IN : cosse œil M5 — bornes F1/F2/F3-OUT : cosses œil M3
+    image:
+      src: ../img/porte_fusible_ato4.png
+      width: 140
+      caption: "PF ATO 4 voies"
+
+  PLATINE_USB:
+    type: Platine USB / allume-cigare
+    subtype: inline
+    bgcolor_title: "#cce5ff"
+    pincount: 2
+    pins: ["IN", "GND"]
+    notes: |
+      108W max (9A) — interrupteur général intégré à la platine
+      Connexions par cosses Faston 6.3mm
+      Câblage interne (USB, allume-cigare, switch) non représenté.
+    image:
+      src: ../img/platine_usb.png
+      width: 120
+      caption: "Platine USB / allume-cigare"
+
+  RELAI_KLAXON:
+    type: Relai klaxon
+    subtype: male
+    bgcolor_title: "#cce5ff"
+    pincount: 4
+    pins: ["85-COIL+", "86-COIL-", "30-ALIM", "87-OUT"]
+    notes: |
+      Relai 12V/30A — côté habitacle, tableau de bord
+      Faston 6.3mm sur toutes broches (85/86/30/87)
+    image:
+      src: ../img/relai.png
+      width: 90
+      caption: "Relai 30A"
+
+  MASSE_HAB:
+    type: Masse châssis habitacle
+    subtype: female
+    bgcolor_title: "#cce5ff"
+    pincount: 2
+    pins: ["M1", "M2"]
+    notes: |
+      Point de masse — caisse côté tableau de bord
+      Cosses œil M6 ⚠️ diamètre à confirmer terrain
+    image:
+      src: ../img/masse_barrette.png
+      width: 110
+      caption: "Masse habitacle"
+
+  DISTRIB_ORIG:
+    type: Distribution 12V origine
+    subtype: female
+    bgcolor_title: "#cce5ff"
+    pincount: 1
+    pins: ["+PERM"]
+    notes: |
+      Alimentation générale 12V véhicule — porte-fusibles origine
+      Cosse œil ⚠️ diamètre à relever terrain
+
+  APC_ORIG:
+    type: +APC origine véhicule
+    subtype: female
+    bgcolor_title: "#cce5ff"
+    pincount: 1
+    pins: ["APC"]
+    notes: |
+      +APC d'origine 403 — commuté par le contact
+      Alimente relai APC côté capot
+      Cosse œil ⚠️ diamètre à relever terrain
+
+cables:
+  W_PERM:
+    gauge: 6 mm²
+    length: 1.0
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: |
+      +PERM depuis pare-feu → distribution 12V origine véhicule
+      Câble d'origine 403, section à relever sur véhicule
+      Longueur estimée ~1m
+
+  W_APC_IN:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [GN]
+    notes: "+APC origine → PAREFEU APC_IN (commande relai APC capot)"
+
+  W_APC_OUT:
+    gauge: 4 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: "PAREFEU APC_OUT → PF ATO4 IN (alim commutée par contact)"
+
+  W_PF1_SWITCH:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BU]
+    notes: "PF ATO4 F1-OUT → interrupteur klaxon IN"
+
+  W_SWITCH_COIL:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BU]
+    notes: "Interrupteur OUT → COIL+ relai klaxon"
+
+  W_PF2_RELAI:
+    gauge: 4 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: "PF ATO4 F2-OUT → 30-ALIM relai klaxon"
+
+  W_RELAI_KLAXON:
+    gauge: 2.5 mm²
+    length: 0.5
+    color_code: DIN
+    wirecount: 1
+    colors: [OG]
+    notes: |
+      Relai klaxon 87-OUT → PAREFEU KLAXON+
+      Puissance vers klaxon capot — 18A max, 2.5mm² suffisant
+
+  W_COIL_GND:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "COIL- relai klaxon → masse habitacle"
+
+  W_USB_BLOC:
+    gauge: 1.5 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [RD]
+    notes: "PF ATO4 F3-OUT → platine USB IN — 10A (108W max)"
+
+  W_USB_GND:
+    gauge: 0.75 mm²
+    length: 0.3
+    color_code: DIN
+    wirecount: 1
+    colors: [BK]
+    notes: "Masse platine USB → masse habitacle"
+
+connections:
+  - - PAREFEU: ["+PERM"]
+    - W_PERM: [1]
+    - DISTRIB_ORIG: ["+PERM"]
+
+  - - PAREFEU: ["APC_IN"]
+    - W_APC_IN: [1]
+    - APC_ORIG: ["APC"]
+
+  - - PAREFEU: ["APC_OUT"]
+    - W_APC_OUT: [1]
+    - PF_ATO4: ["IN"]
+
+  - - PAREFEU: ["KLAXON+"]
+    - W_RELAI_KLAXON: [1]
+    - RELAI_KLAXON: ["87-OUT"]
+
+  - - PF_ATO4: ["F1-OUT"]
+    - W_PF1_SWITCH: [1]
+    - INTERRUPTEUR: ["IN"]
+
+  - - INTERRUPTEUR: ["OUT"]
+    - W_SWITCH_COIL: [1]
+    - RELAI_KLAXON: ["85-COIL+"]
+
+  - - PF_ATO4: ["F2-OUT"]
+    - W_PF2_RELAI: [1]
+    - RELAI_KLAXON: ["30-ALIM"]
+
+  - - RELAI_KLAXON: ["86-COIL-"]
+    - W_COIL_GND: [1]
+    - MASSE_HAB: ["M1"]
+
+  - - PF_ATO4: ["F3-OUT"]
+    - W_USB_BLOC: [1]
+    - PLATINE_USB: ["IN"]
+
+  - - PLATINE_USB: ["GND"]
+    - W_USB_GND: [1]
+    - MASSE_HAB: ["M2"]

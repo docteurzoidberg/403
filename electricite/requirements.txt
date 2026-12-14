@@ -1,0 +1,7 @@
+# WireViz and its dependencies, pinned: these versions reproduce Volt's outputs byte for byte (2026-12-14).
+# System dependency, outside pip: Graphviz (the dot command), sudo apt install graphviz.
+click==8.5.1
+graphviz==0.21
+pillow==13.0.0
+PyYAML==6.0.4
+wireviz==0.4.1

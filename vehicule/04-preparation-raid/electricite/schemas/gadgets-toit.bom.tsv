@@ -1,0 +1,29 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 1 x 0.5 mm²	0	m	
+2	Cable, 1 x 1 mm²	0	m	
+3	Cable, 1 x 1.5 mm²	0	m	
+4	Cable, 1 x 16 mm²	0	m	
+5	Cable, 1 x 2.5 mm²	0	m	
+6	Cable, 2 x 1 mm²	0	m	
+7	Cable, 2 x 16 mm²	0	m	
+8	Connector, Barre LED, 2 pins	1		LEDBAR
+9	Connector, Batterie LiFePO4 auxiliaire, 2 pins	1		AUX
+10	Connector, Bloc distribution 4 voies fusionné, 10 pins	1		FUSES_EQUIPMENTS
+11	Connector, Busbar 4 voies M8, 4 pins	2		AUX_BUSBAR_MINUS, AUX_BUSBAR_PLUS
+12	Connector, Compresseur 12V, 2 pins	1		COMPRESSOR
+13	Connector, Connecteur audio HP — côté toit, Deutsch DT 4-way (DT06-4S socket), 4 pins	1		ROOF_SIDE_AUD
+14	Connector, Connecteur puissance — côté toit, Anderson SB50 — support panneau (femelle), 2 pins	1		ROOF_SIDE_PWR
+15	Connector, Connecteur signaux — côté toit, Deutsch DT 12-way (DT06-12S socket), 9 pins	1		ROOF_SIDE
+16	Connector, Coupe-circuit AUX, M8, 2 pins	1		AUX_SWITCH
+17	Connector, Haut-parleur horn, 2 pins	2		HP1, HP2
+18	Connector, Porte-fusible Mega 50A, 2 pins	1		AUX_FUSE
+19	Connector, Relais 12V, 4 pins	4		RELAY_COMPRESSOR, RELAY_LEDBAR, RELAY_SIRENE, RELAY_TRUMPET
+20	Connector, Sirène, 6 pins	1		SIRENE
+21	Connector, Splice +trompettes, RD	1		
+22	Connector, Splice -trompettes, BK	1		
+23	Connector, Trompette (bloc 2 pavillons), 2 pins	2		TRUMPETS_1, TRUMPETS_2
+24	Connector, Victron Orion DC/DC isolé, 4 pins	1		ORION
+25	Wire, BK	0	m	
+26	Wire, BN	0	m	
+27	Wire, PK	0	m	
+28	Wire, WH	0	m	

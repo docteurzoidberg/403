@@ -1,0 +1,597 @@
+metadata:
+  title: Gadgets — Toit
+  description: Boîtier électrique toit — alimentation AUX isolée + équipements
+  notes: |
+    Zone: boîtier étanche sur le toit.
+    Système AUX ISOLÉ via ORION DC/DC — masse toit ≠ masse châssis voiture.
+    Alimentation bobines relais : batterie non-isolée via harness pin 15 (COIL_BUS_PLUS) → RELAY[COIL+].
+
+options:
+  bgcolor: WH
+  color_mode: SHORT
+  fontname: arial
+
+connectors:
+
+  # --- Connecteur de passage (point de frontière harness ↔ toit) ---
+
+  ROOF_SIDE:
+    type: Connecteur signaux — côté toit
+    subtype: "Deutsch DT 12-way (DT06-12S socket)"
+    pincount: 9
+    pinlabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT,
+                CTRL_SIRENE, CTRL_LEDBAR, CTRL_COMPRESSOR, CTRL_TRUMPET,
+                COIL_BUS_PLUS]
+    notes: "Connecteur FIXE côté toit. Harness SIG (signaux MIC + CTRL + COIL_BUS) se branche ici."
+    image:
+      src: ../img/connector_dt16.png
+      caption: Deutsch DT 12-way (9 pins utilisés)
+
+  ROOF_SIDE_AUD:
+    type: Connecteur audio HP — côté toit
+    subtype: "Deutsch DT 4-way (DT06-4S socket)"
+    pincount: 4
+    pinlabels: [LHP_PLUS, LHP_MINUS, RHP_PLUS, RHP_MINUS]
+    notes: "Connecteur FIXE côté toit. Harness AUD (HP gauche + droit) se branche ici."
+
+  ROOF_SIDE_PWR:
+    type: Connecteur puissance — côté toit
+    subtype: Anderson SB50 — support panneau (femelle)
+    pincount: 2
+    pinlabels: [ORION_IN_PLUS, ORION_IN_MINUS]
+    notes: "Alimentation ORION DC/DC — 16mm². Deutsch DTP IP67."
+    image:
+      src: ../img/connector_anderson_sb50.png
+      caption: Anderson SB50 + support panneau
+
+  # --- ORION DC/DC isolé ---
+
+  ORION:
+    type: Victron Orion DC/DC isolé
+    pincount: 4
+    pinlabels: [IN+, IN-, OUT+, OUT-]
+    bgcolor: BG
+    notes: |
+      Chargeur DC/DC ISOLÉ — IMPORTANT.
+      Masses IN et OUT complètement isolées.
+      IN : 12V batterie principale (via harness CAR_TO_ROOF)
+      OUT : charge batterie AUX LiFePO4
+    image:
+      src: ../img/orion.png
+      caption: Victron Orion-Tr Smart 12/12-18A
+
+  # --- Batterie AUX et distribution ---
+
+  AUX:
+    type: Batterie LiFePO4 auxiliaire
+    pincount: 2
+    pinlabels: ["+", "-"]
+    notes: Batterie auxiliaire — rechargée par ORION
+    image:
+      src: ../img/aux.png
+      caption: Batterie AUX LiFePO4
+
+  AUX_FUSE:
+    type: Porte-fusible Mega 50A
+    pincount: 2
+    pinlabels: [IN, OUT]
+    notes: Protection batterie AUX
+    image:
+      src: ../img/megafuse.png
+      caption: Porte-fusible Mega 50A
+
+  AUX_SWITCH:
+    type: Coupe-circuit AUX
+    subtype: M8
+    pincount: 2
+    pinlabels: [IN, OUT]
+    notes: Isolation batterie AUX
+    image:
+      src: ../img/batswitch.png
+      caption: Coupe-circuit AUX
+
+  AUX_BUSBAR_PLUS:
+    type: Busbar 4 voies M8
+    pincount: 4
+    pinlabels: [ORION_IN, AUX_IN, DIST_FUSES, spare4]
+    bgcolor: BG
+    notes: Distribution + AUX isolé.
+    image:
+      src: ../img/busbar_red.png
+      caption: Busbar AUX+
+
+  AUX_BUSBAR_MINUS:
+    type: Busbar 4 voies M8
+    pincount: 4
+    pinlabels: [ORION_IN, AUX_IN, DIST_FUSES, spare]
+    notes: Distribution - AUX isolé
+    image:
+      src: ../img/busbar_black.png
+      caption: Busbar AUX-
+
+  FUSES_EQUIPMENTS:
+    type: Bloc distribution 4 voies fusionné
+    pincount: 10
+    pinlabels: [PWR_IN, GND_IN, p1_SIRENE, p2_LEDBAR, p3_COMPRESSOR, p4_TRUMPET, m1_SIRENE, m2_LEDBAR, m3_COMPRESSOR, m4_TRUMPET]
+    notes: "Fusibles : SIRENE=10A / LEDBAR=20A / COMPRESSOR=20A / TRUMPET=2A"
+    image:
+      src: ../img/fuses.png
+      caption: Bloc distribution 4 voies
+
+  # --- Relais (switching côté masse, bobines alimentées par AUX+) ---
+
+  RELAY_SIRENE: &template_relay
+    type: Relais 12V
+    pincount: 4
+    pinlabels: [COIL+, COIL-, PWR_IN, PWR_OUT]
+    notes: |
+      COIL+ : batterie non-isolée via harness COIL_BUS_PLUS (pin 15)
+      COIL- : via harness → SWITCH habitacle → masse châssis voiture
+    image:
+      src: ../img/relay.png
+      caption: Relais 12V 20A
+
+  RELAY_LEDBAR:
+    <<: *template_relay
+
+  RELAY_COMPRESSOR:
+    <<: *template_relay
+
+  RELAY_TRUMPET:
+    <<: *template_relay
+
+  # --- Équipements toit ---
+
+  SIRENE:
+    type: Sirène
+    pincount: 6
+    pinlabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT, PWR+, PWR-]
+    image:
+      src: ../img/siren.png
+      caption: Sirène toit
+
+  LEDBAR:
+    type: Barre LED
+    pincount: 2
+    pinlabels: [PWR+, PWR-]
+    image:
+      src: ../img/ledbar.png
+      caption: Barre LED toit
+
+  TRUMPETS_1: &template_trumpet
+    type: Trompette (bloc 2 pavillons)
+    pincount: 2
+    pinlabels: [TRIG+, TRIG-]
+    image:
+      src: ../img/trumpets.png
+      caption: Trompettes (bloc 2 pavillons)
+
+  TRUMPETS_2:
+    <<: *template_trumpet
+
+  SPLICE_TRUMPET_PLUS:
+    style: simple
+    type: Splice +trompettes
+    color: RD
+    notes: Point de dérivation Y — 1 fil relais → 2 trompettes
+
+  SPLICE_TRUMPET_MINUS:
+    style: simple
+    type: Splice -trompettes
+    color: BK
+    notes: Point de dérivation Y — retour GND 2 trompettes
+
+  HP1: &template_hp
+    type: Haut-parleur horn
+    pincount: 2
+    pinlabels: [HP+, HP-]
+    image:
+      src: ../img/hornspeaker.png
+      caption: HP horn toit
+
+  HP2:
+    <<: *template_hp
+
+  COMPRESSOR:
+    type: Compresseur 12V
+    pincount: 2
+    pinlabels: [PWR+, PWR-]
+    image:
+      src: ../img/compressor.png
+      caption: Compresseur 12V
+
+cables:
+
+  # ORION ← harness
+  W_ORION_IN:
+    wirecount: 2
+    gauge: 16 mm2
+    colors: [RD, BK]
+    wirelabels: [IN+, IN-]
+    show_name: false
+
+  # ORION → AUX busbars
+  W_ORION_AUX_PLUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+    notes: ORION OUT+ → busbar AUX+
+
+  W_ORION_AUX_MINUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [BK]
+    show_name: false
+    notes: ORION OUT- → busbar AUX-
+
+  # AUX batterie
+  W_AUX_PLUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+
+  W_AUX_MINUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [BK]
+    show_name: false
+
+  W_AUX_FUSE_TO_SWITCH:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+
+  W_AUX_SWITCH_TO_BUSBAR:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+    notes: AUX_SWITCH OUT → busbar AUX+ (chemin positif)
+
+  # Distribution busbars → FUSES_EQUIPMENTS
+  W_DIST_PLUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [RD]
+    show_name: false
+
+  W_DIST_MINUS:
+    wirecount: 1
+    gauge: 16 mm2
+    colors: [BK]
+    show_name: false
+
+  # Bobines relais — AUX+ local
+  W_COIL_PLUS: &template_coil_plus
+    wirecount: 1
+    gauge: 0.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: COIL_BUS_PLUS harness → COIL+ relais (batterie non-isolée, basse intensité)
+
+  W_COIL_PLUS_SIRENE:
+    <<: *template_coil_plus
+
+  W_COIL_PLUS_LEDBAR:
+    <<: *template_coil_plus
+
+  W_COIL_PLUS_COMPRESSOR:
+    <<: *template_coil_plus
+
+  W_COIL_PLUS_TRUMPET:
+    <<: *template_coil_plus
+
+  # Bobines relais — COIL- depuis harness (→ habitacle → masse châssis)
+  W_COIL_MINUS: &template_coil_minus
+    wirecount: 1
+    gauge: 0.5 mm2
+    colors: [BU]
+    show_name: false
+    notes: COIL- relais → harness → switch habitacle → masse châssis
+
+  W_COIL_MINUS_SIRENE:
+    <<: *template_coil_minus
+
+  W_COIL_MINUS_LEDBAR:
+    <<: *template_coil_minus
+
+  W_COIL_MINUS_COMPRESSOR:
+    <<: *template_coil_minus
+
+  W_COIL_MINUS_TRUMPET:
+    <<: *template_coil_minus
+
+  # Relais → équipements (puissance AUX)
+  # Sirène 10A — 1.5mm²
+  W_FUSE_SIRENE:
+    wirecount: 1
+    gauge: 1.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: "10A — 8.3A charge"
+  W_PWR_SIRENE:
+    wirecount: 1
+    gauge: 1.5 mm2
+    colors: [RD]
+    show_name: false
+  W_GND_SIRENE:
+    wirecount: 1
+    gauge: 1.5 mm2
+    colors: [BK]
+    show_name: false
+
+  # Ledbar 20A — 2.5mm²
+  W_FUSE_LEDBAR:
+    wirecount: 1
+    gauge: 2.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: "20A — 18.3A charge"
+  W_PWR_LEDBAR:
+    wirecount: 1
+    gauge: 2.5 mm2
+    colors: [RD]
+    show_name: false
+  W_GND_LEDBAR:
+    wirecount: 1
+    gauge: 2.5 mm2
+    colors: [BK]
+    show_name: false
+
+  # Compresseur 20A — 2.5mm²
+  W_FUSE_COMPRESSOR:
+    wirecount: 1
+    gauge: 2.5 mm2
+    colors: [RD]
+    show_name: false
+    notes: "20A — 15.8A charge"
+  W_PWR_COMPRESSOR:
+    wirecount: 1
+    gauge: 2.5 mm2
+    colors: [RD]
+    show_name: false
+  W_GND_COMPRESSOR:
+    wirecount: 1
+    gauge: 2.5 mm2
+    colors: [BK]
+    show_name: false
+
+  # Trompettes 2A — 1mm² (0.9A total, solénoïdes)
+  W_FUSE_TRUMPET:
+    wirecount: 1
+    gauge: 1 mm2
+    colors: [RD]
+    show_name: false
+    notes: "2A — 0.9A charge (2×0.45A solénoïde)"
+
+  # Trompettes (dérivation Y via splices)
+  W_TRUMPET_PLUS_IN:
+    wirecount: 1
+    gauge: 1 mm2
+    colors: [RD]
+    show_name: false
+    notes: Relais → splice+ trompettes
+  W_TRUMPET_MINUS_IN:
+    wirecount: 1
+    gauge: 1 mm2
+    colors: [BK]
+    show_name: false
+    notes: Fuse block GND → splice- trompettes
+
+  W_TRUMPET1_PLUS:
+    wirecount: 1
+    gauge: 1 mm2
+    colors: [RD]
+    show_name: false
+  W_TRUMPET2_PLUS:
+    wirecount: 1
+    gauge: 1 mm2
+    colors: [RD]
+    show_name: false
+  W_TRUMPET1_MINUS:
+    wirecount: 1
+    gauge: 1 mm2
+    colors: [BK]
+    show_name: false
+  W_TRUMPET2_MINUS:
+    wirecount: 1
+    gauge: 1 mm2
+    colors: [BK]
+    show_name: false
+
+  # Audio HP — 30W/4Ω → ~2.7A → 1mm²
+  W_HP1:
+    wirecount: 2
+    gauge: 1 mm2
+    colors: [WH, BK]
+    wirelabels: [HP1+, HP1-]
+    show_name: false
+    notes: HP gauche 30W/4Ω
+  W_HP2:
+    wirecount: 2
+    gauge: 1 mm2
+    colors: [YE, BK]
+    wirelabels: [HP2+, HP2-]
+    show_name: false
+    notes: HP droit 30W/4Ω
+
+  # Micro PTT → sirène
+  W_MIC_TO_SIRENE:
+    category: bundle
+    wirecount: 4
+    colors: [BK, WH, BN, PK]
+    wirelabels: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT]
+    show_name: false
+
+connections:
+
+  # Harness PWR (Deutsch DTP) → ORION IN
+  -
+    - ROOF_SIDE_PWR: [ORION_IN_PLUS, ORION_IN_MINUS]
+    - W_ORION_IN: [1,2]
+    - ORION: [IN+, IN-]
+
+  # ORION OUT → busbars AUX
+  -
+    - ORION: [OUT+]
+    - W_ORION_AUX_PLUS: [1]
+    - AUX_BUSBAR_PLUS: [ORION_IN]
+  -
+    - ORION: [OUT-]
+    - W_ORION_AUX_MINUS: [1]
+    - AUX_BUSBAR_MINUS: [ORION_IN]
+
+  # Batterie AUX → fusible → switch → busbar AUX+
+  -
+    - AUX: [+]
+    - W_AUX_PLUS: [1]
+    - AUX_FUSE: [IN]
+  -
+    - AUX_FUSE: [OUT]
+    - W_AUX_FUSE_TO_SWITCH: [1]
+    - AUX_SWITCH: [IN]
+  -
+    - AUX_SWITCH: [OUT]
+    - W_AUX_SWITCH_TO_BUSBAR: [1]
+    - AUX_BUSBAR_PLUS: [AUX_IN]
+  -
+    - AUX: [-]
+    - W_AUX_MINUS: [1]
+    - AUX_BUSBAR_MINUS: [AUX_IN]
+
+  # Busbars AUX → FUSES_EQUIPMENTS
+  -
+    - AUX_BUSBAR_PLUS: [DIST_FUSES]
+    - W_DIST_PLUS: [1]
+    - FUSES_EQUIPMENTS: [PWR_IN]
+  -
+    - AUX_BUSBAR_MINUS: [DIST_FUSES]
+    - W_DIST_MINUS: [1]
+    - FUSES_EQUIPMENTS: [GND_IN]
+
+  # AUX+ local → bobines relais (COIL+)
+  -
+    - ROOF_SIDE: [COIL_BUS_PLUS]
+    - W_COIL_PLUS_SIRENE: [1]
+    - RELAY_SIRENE: [COIL+]
+  -
+    - ROOF_SIDE: [COIL_BUS_PLUS]
+    - W_COIL_PLUS_LEDBAR: [1]
+    - RELAY_LEDBAR: [COIL+]
+  -
+    - ROOF_SIDE: [COIL_BUS_PLUS]
+    - W_COIL_PLUS_COMPRESSOR: [1]
+    - RELAY_COMPRESSOR: [COIL+]
+  -
+    - ROOF_SIDE: [COIL_BUS_PLUS]
+    - W_COIL_PLUS_TRUMPET: [1]
+    - RELAY_TRUMPET: [COIL+]
+
+  # Harness CTRL → bobines relais (COIL-)
+  -
+    - ROOF_SIDE: [CTRL_SIRENE]
+    - W_COIL_MINUS_SIRENE: [1]
+    - RELAY_SIRENE: [COIL-]
+  -
+    - ROOF_SIDE: [CTRL_LEDBAR]
+    - W_COIL_MINUS_LEDBAR: [1]
+    - RELAY_LEDBAR: [COIL-]
+  -
+    - ROOF_SIDE: [CTRL_COMPRESSOR]
+    - W_COIL_MINUS_COMPRESSOR: [1]
+    - RELAY_COMPRESSOR: [COIL-]
+  -
+    - ROOF_SIDE: [CTRL_TRUMPET]
+    - W_COIL_MINUS_TRUMPET: [1]
+    - RELAY_TRUMPET: [COIL-]
+
+  # FUSES_EQUIPMENTS → relais (puissance)
+  -
+    - FUSES_EQUIPMENTS: [p1_SIRENE]
+    - W_FUSE_SIRENE: [1]
+    - RELAY_SIRENE: [PWR_IN]
+  -
+    - FUSES_EQUIPMENTS: [p2_LEDBAR]
+    - W_FUSE_LEDBAR: [1]
+    - RELAY_LEDBAR: [PWR_IN]
+  -
+    - FUSES_EQUIPMENTS: [p3_COMPRESSOR]
+    - W_FUSE_COMPRESSOR: [1]
+    - RELAY_COMPRESSOR: [PWR_IN]
+  -
+    - FUSES_EQUIPMENTS: [p4_TRUMPET]
+    - W_FUSE_TRUMPET: [1]
+    - RELAY_TRUMPET: [PWR_IN]
+
+  # Relais → équipements
+  -
+    - RELAY_SIRENE: [PWR_OUT]
+    - W_PWR_SIRENE: [1]
+    - SIRENE: [PWR+]
+  -
+    - RELAY_LEDBAR: [PWR_OUT]
+    - W_PWR_LEDBAR: [1]
+    - LEDBAR: [PWR+]
+  -
+    - RELAY_COMPRESSOR: [PWR_OUT]
+    - W_PWR_COMPRESSOR: [1]
+    - COMPRESSOR: [PWR+]
+
+  # GND équipements
+  -
+    - FUSES_EQUIPMENTS: [m1_SIRENE]
+    - W_GND_SIRENE: [1]
+    - SIRENE: [PWR-]
+  -
+    - FUSES_EQUIPMENTS: [m2_LEDBAR]
+    - W_GND_LEDBAR: [1]
+    - LEDBAR: [PWR-]
+  -
+    - FUSES_EQUIPMENTS: [m3_COMPRESSOR]
+    - W_GND_COMPRESSOR: [1]
+    - COMPRESSOR: [PWR-]
+
+  # Trompettes — dérivation Y via splices
+  -
+    - RELAY_TRUMPET: [PWR_OUT]
+    - W_TRUMPET_PLUS_IN: [1]
+    - SPLICE_TRUMPET_PLUS
+  -
+    - FUSES_EQUIPMENTS: [m4_TRUMPET]
+    - W_TRUMPET_MINUS_IN: [1]
+    - SPLICE_TRUMPET_MINUS
+  -
+    - SPLICE_TRUMPET_PLUS
+    - W_TRUMPET1_PLUS: [1]
+    - TRUMPETS_1: [TRIG+]
+  -
+    - SPLICE_TRUMPET_PLUS
+    - W_TRUMPET2_PLUS: [1]
+    - TRUMPETS_2: [TRIG+]
+  -
+    - SPLICE_TRUMPET_MINUS
+    - W_TRUMPET1_MINUS: [1]
+    - TRUMPETS_1: [TRIG-]
+  -
+    - SPLICE_TRUMPET_MINUS
+    - W_TRUMPET2_MINUS: [1]
+    - TRUMPETS_2: [TRIG-]
+
+  # Audio HP (connecteur AUD dédié)
+  -
+    - ROOF_SIDE_AUD: [LHP_PLUS, LHP_MINUS]
+    - W_HP1: [1,2]
+    - HP1: [HP+, HP-]
+  -
+    - ROOF_SIDE_AUD: [RHP_PLUS, RHP_MINUS]
+    - W_HP2: [1,2]
+    - HP2: [HP+, HP-]
+
+  # Micro PTT → sirène
+  -
+    - ROOF_SIDE: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT]
+    - W_MIC_TO_SIRENE: [1,2,3,4]
+    - SIRENE: [MIC_GND, MIC_VOICE, MIC_BTNS, MIC_PTT]
