@@ -80,7 +80,9 @@ Les décisions non encore prises, informations manquantes ou points à clarifier
 
 → [`questions-en-suspens.md`](questions-en-suspens.md)
 
-Une question résolue est retirée de la liste. Ne pas ajouter de question sans instruction explicite de DrZoid.
+La liste se tient à jour en temps réel, sans attendre de demande : toute question, décision non tranchée ou
+information manquante qui apparaît dans une conversation y est ajoutée aussitôt, dans la section de sa phase ; une
+question résolue est retirée de la liste (pas de case à cocher). Décision de DrZoid du 2026-12-14.
 
 ## Site web
 

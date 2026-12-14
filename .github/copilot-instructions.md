@@ -42,7 +42,8 @@ prompts/
   0_MKDOCS_PLAN.md             → brief d'implémentation MkDocs phase 1
   1_MKDOCS_HOMEPAGE_PLAN.md    → plan homepage hero page (implémenté)
 
-questions-en-suspens.md         → décisions en attente, infos manquantes
+questions-en-suspens.md         → décisions en attente, infos manquantes (tenue à jour en temps réel :
+                                  ajout dès qu'une question apparaît, retrait quand elle est résolue)
 
 Journaux de suivi (`suivi.md`) :
 
