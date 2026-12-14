@@ -14,7 +14,7 @@ Géré via le skill `/todo` (code : `export`).
 
 - [ ] [Modification faisceau électrique](../fiches/faisceau-modification/fiche.md) — coupe-circuit, redistribution circuits, ajouts accessoires
 
-- [ ] Conception console centrale — à fabriquer avant départ (sera garnie par le sellier au Maroc)
+- [x] Conception console centrale — à fabriquer avant départ (sera garnie par le sellier au Maroc)
 - [x] Fabrication support pour platine USB ✅ — à tester
   ![Support platine USB v1](photos/support-platine-usb-v1.png)
 - [ ] Installation platine USB dans l'habitacle — voir [Modification faisceau](../fiches/faisceau-modification/fiche.md) (voie 3 ATO, fusible 20 A)
