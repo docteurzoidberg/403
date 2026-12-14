@@ -130,10 +130,11 @@ Plan homepage hero page (implémenté) : [`prompts/1_MKDOCS_HOMEPAGE_PLAN.md`](p
 - Fichier source : **`budget.md`** (racine du repo)
 - `web/docs/budget.md` est un **symlink** vers `budget.md` — ne jamais l'éditer directement
 - Après chaque modification, **recalculer obligatoirement** :
-  - Les sous-totaux de la phase concernée (réel payé / réel commandé / prévisionnel)
+  - Les sous-totaux de la phase concernée (réel payé / prévisionnel)
   - Le récapitulatif global en bas de fichier (toutes phases + ligne TOTAL)
 - Format montants : séparateur milliers = espace (`3 000`), décimales = point (`230.80`), inconnu = `—`
-- Statuts : ✅ Payé · 🛒 Commandé · 💭 À renseigner
+- Statuts : ✅ Payé · 💭 À renseigner — pas de statut « Commandé » : DrZoid paie toujours à la commande, une
+  pièce commandée est donc ✅ Payé (décision du 2026-12-14)
 - Après édition : rebuild MkDocs (`cd web && .venv/bin/mkdocs build`) puis commit + push
 
 Gestion via le skill `/budget` (cf. [`.claude/skills/budget/SKILL.md`](.claude/skills/budget/SKILL.md)) : ajouter un élément, mettre à jour, consulter — recalcul automatique des sous-totaux et du récap global.

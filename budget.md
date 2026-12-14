@@ -35,7 +35,7 @@ Suivi des dépenses par phase.
 | 2026-06-26 | Balais d'essuie-glace - offerts par le vendeur (Claude) | 0 | Réel | ✅ Offert |
 | 2026-06-05 | Paire de rétroviseurs (eBay) | 88 | Réel | ✅ Payé |
 | 2026-06 | Commande Serie04 — joint plaque ×1 (6341 08 CE), joints phare ×2 (6228 01), durite sup ×1 (1343 38), durite inf ×1 (1350 13), roulements roue AV ×2 (3748 01 SNR), joints spi ×2 (3724 07 CE) + manutention | 98.39 | Réel | ✅ Payé |
-| 2026-08-01 | Commande Serie04 — joint cloche filtre ×2 (1115 09), joint cuivre ×2 (1117 14), filtre à huile ×2 (1109 14 HIFI), joints feux arrière ×2 (6344 02 CE) + expédition | 71.28 | Réel | ✅ Commandé |
+| 2026-08-01 | Commande Serie04 — joint cloche filtre ×2 (1115 09), joint cuivre ×2 (1117 14), filtre à huile ×2 (1109 14 HIFI), joints feux arrière ×2 (6344 02 CE) + expédition | 71.28 | Réel | ✅ Payé |
 
 **Sous-total réel payé** : 4 582.07 €
 **Prévisionnel restant** : 0 € *(véhicule intégralement payé)*
@@ -46,11 +46,11 @@ Suivi des dépenses par phase.
 
 | Date | Description | Montant (€) | Type | Statut |
 |---|---|---|---|---|
-| 2026-07-26 | 4 × General Grabber AT3 195/80R15 (pneus raid) | 456 | Réel | ✅ Commandé |
+| 2026-07-26 | 4 × General Grabber AT3 195/80R15 (pneus raid) | 456 | Réel | ✅ Payé |
 | 2026-07-18 | 2 manilles en D VEVOR 3/4" — anneaux remorquage AV+AR | 16.90 | Réel | ✅ Reçu |
-| 2026-07-24 | Support téléphone magnétique Yianerm — ventouse, bras télescopique (Amazon) | 15.99 | Réel | ✅ Commandé ⏳ livraison 2026-07-27 |
-| 2026-07-24 | Platine USB Thlevel 12V — double chargeur PD 45W + QC3.0 18W + voltmètre LED + interrupteur (Amazon B0CCHRS8T3) | 18.99 | Réel | ✅ Commandé ⏳ livraison 2026-07-29 |
-| 2026-08-01 | Store Gradulux — baie arrière | 121.77 | Réel | ✅ Commandé |
+| 2026-07-24 | Support téléphone magnétique Yianerm — ventouse, bras télescopique (Amazon) | 15.99 | Réel | ✅ Payé |
+| 2026-07-24 | Platine USB Thlevel 12V — double chargeur PD 45W + QC3.0 18W + voltmètre LED + interrupteur (Amazon B0CCHRS8T3) | 18.99 | Réel | ✅ Payé |
+| 2026-08-01 | Store Gradulux — baie arrière | 121.77 | Réel | ✅ Payé |
 | - | 2 jerricans acier 20L LEADZM + verseurs (Amazon B0BYV78NFL) | 72.99 | Réel | ✅ Reçu |
 | - | Phares LED rétromod (AliExpress) | - | Prévisionnel | 💭 À renseigner |
 | - | Séparateur cyclonique | - | Prévisionnel | 💭 À renseigner |
@@ -58,7 +58,7 @@ Suivi des dépenses par phase.
 | - | Stickers (Gulf, Camel, Goodyear...) | - | Prévisionnel | 💭 À renseigner |
 | - | Ferry aller (Algésiras → Tanger Med) | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel engagé** : 702.64 €
+**Sous-total réel payé** : 702.64 €
 **Prévisionnel** : *(reste à compléter)*
 
 ---
@@ -76,7 +76,7 @@ Suivi des dépenses par phase.
 | - | Remplacement dynamo → alternateur (si retenu) | - | Prévisionnel | 💭 À renseigner |
 | - | Hébergement pendant atelier | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel engagé** : -
+**Sous-total réel payé** : -
 **Prévisionnel** : *(à renseigner)*
 
 ---
@@ -88,7 +88,7 @@ Suivi des dépenses par phase.
 | - | Extincteur (obligatoire raid) | - | Prévisionnel | 💭 À renseigner |
 | - | Plaques de désensablage | - | Prévisionnel | 💭 À renseigner |
 | - | Compresseur 12V DIY (kit KEUPOK + composants) | - | Prévisionnel | 💭 À renseigner |
-| 2026-07-26 | Canard oscillant rétroviseur — décoration suspendue intérieur | 12 | Réel | ✅ Commandé |
+| 2026-07-26 | Canard oscillant rétroviseur — décoration suspendue intérieur | 12 | Réel | ✅ Payé |
 | - | Éclairage (barre LED, antibrouillards) | - | Prévisionnel | 💭 À renseigner |
 | - | Sono de toit (trompettes, sirène, HP, ampli) | - | Prévisionnel | 💭 À renseigner |
 | - | TPMS | - | Prévisionnel | 💭 À renseigner |
@@ -99,7 +99,7 @@ Suivi des dépenses par phase.
 | - | Sangle cinétique de remorquage VEVOR (Amazon B0FG7QL486) | 32.90 | Prévisionnel | 💭 À acheter |
 | - | GPS / roadbook (si non fourni orga) | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel engagé** : 12 €
+**Sous-total réel payé** : 12 €
 **Prévisionnel partiel** : 94.53 € *(reste à compléter)*
 
 ---
@@ -115,7 +115,7 @@ Suivi des dépenses par phase.
 | - | Repas midi + boissons bar bivouac | - | Prévisionnel | 💭 À renseigner |
 | - | Réparations mécaniques éventuelles | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel engagé** : -
+**Sous-total réel payé** : -
 **Prévisionnel partiel** : 3 000 € *(reste à compléter)*
 
 ---

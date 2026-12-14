@@ -43,9 +43,9 @@ Chaque phase contient une table markdown :
 - `Prévisionnel` — montant à venir (l'utilisateur dit "prévisionnel", "prévu", "estimé", "à venir")
 
 **Statut** :
-- `✅ Payé` — payé (défaut pour Réel si l'utilisateur dit "payé")
-- `✅ Reçu <date>` — commandé et reçu (si l'utilisateur précise une date de réception)
-- `🛒 Commandé` — commandé, pas encore reçu
+- `✅ Payé` — payé (défaut pour Réel, y compris quand l'utilisateur dit "commandé" : il paie toujours à la commande,
+  il n'y a donc pas de statut "Commandé" — décision du 2026-12-14)
+- `✅ Reçu <date>` — payé et reçu (si l'utilisateur précise une date de réception)
 - `💭 À renseigner` — défaut pour Prévisionnel, ou si Réel sans précision de statut
 
 Si l'utilisateur ne précise pas le statut :
@@ -95,13 +95,12 @@ Après chaque modification, recalculer et réécrire les lignes de sous-total de
 **Prévisionnel** : <montant> € [*(partiel)*]
 ```
 
-Si réel = 0 ou inconnu : `**Sous-total réel engagé** : —`
+Si réel = 0 ou inconnu : `**Sous-total réel payé** : —`
 Si prévisionnel = 0 ou inconnu : `**Prévisionnel** : *(à renseigner)*`
 Si prévisionnel partiel connu : `**Prévisionnel partiel** : <montant> € *(reste à compléter)*`
 
-Adapter le libellé selon la phase :
-- Phase 1 : `**Sous-total réel payé**`
-- Phases 2, 3, 4, 5 : `**Sous-total réel engagé**`
+Le libellé est le même pour toutes les phases : `**Sous-total réel payé**` (pas de « réel engagé » : tout ce qui est
+commandé est payé, décision du 2026-12-14).
 
 ## Récapitulatif global
 
