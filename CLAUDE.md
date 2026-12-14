@@ -31,7 +31,7 @@ Deux agents travaillent sur ce dépôt :
 
 - Lucien a remplacé Dusty (agent openclaw, arrêté le 2026-12-14) : voir `plans/history/plan-lucien-handover.md`.
 - Le dépôt peut changer sans Claude Code : faire un `git fetch` et comparer à `origin/main` en début de séance.
-- Les skills `/todo`, `/journal` et `/budget` de ce dépôt ont leur copie chez Lucien : quand l'un d'eux change,
+- Les skills `/todo`, `/journal`, `/budget` et `/faisceau` de ce dépôt ont leur copie chez Lucien : quand l'un d'eux change,
   prévenir une séance du village (dépôt my-ai-village) pour qu'elle la reporte.
 - Le dépôt et le site sont publics : aucun identifiant Discord, adresse locale ni jeton dans un fichier versionné.
 
@@ -47,6 +47,8 @@ vehicule/
     taches.md                     → tâches de restauration
   04-preparation-raid/            → préparation raid côté véhicule
     taches.md                     → tâches prep raid (post-atelier)
+    electricite/                  → GÉNÉRÉ par electricite/generate.sh : pages et schémas/ (PNG, SVG,
+                                    nomenclatures) du faisceau — ne pas éditer à la main
   fiches/                         → fiches techniques par modification/transformation
     <nom-modification>/           → un dossier par fiche
       fiche.md                    → documentation technique (source, pièces, étapes, notes)
@@ -58,6 +60,9 @@ raid/
   02-sponsoring/                  → dossier sponsor (FR + EN)
     taches.md                     → démarches sponsoring (contacts, dossiers, relances)
   03-photos-evenement/            → photos pendant le raid (futur)
+
+electricite/                      → faisceau électrique : sources WireViz (capot, habitacle, cables, gadgets),
+                                    img/, generate.sh ; archive/ locale non versionnée
 
 web/                              → sous-dossier du projet : site MkDocs Material
                                     (config, venv, build, scripts)
@@ -150,6 +155,13 @@ Plan homepage hero page (implémenté) : [`prompts/1_MKDOCS_HOMEPAGE_PLAN.md`](p
 | Remplacement dynamo → alternateur | `vehicule/fiches/dynamo-alternateur/fiche.md` | Complète |
 | Aménagement galerie de toit | `vehicule/fiches/galerie-toit/fiche.md` | Vide — à compléter |
 | Faisceau accessoires / gadgets | `vehicule/fiches/faisceau-accessoires/fiche.md` | Vide — à compléter |
+
+## Faisceau électrique
+
+Les schémas WireViz du faisceau (repris de Volt, l'agent électricien d'openclaw, le 2026-12-14) sont dans
+`electricite/` ; `electricite/generate.sh` régénère les images, nomenclatures et pages du site dans
+`vehicule/04-preparation-raid/electricite/`. Règles de câblage et méthode : skill `/faisceau`
+(cf. [`.claude/skills/faisceau/SKILL.md`](.claude/skills/faisceau/SKILL.md)).
 
 ## Édition du budget
 
