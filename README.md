@@ -15,12 +15,12 @@ la restauration au Maroc, les démarches d'inscription, et la recherche de spons
 
 | Phase | Statut |
 |---|---|
-| Achat | 🔄 En cours |
-| Préparation export | ⏳ À venir |
+| Achat | ✅ Récupéré — à la maison depuis le 2026-07-10 |
+| Préparation export | 🔧 En cours |
 | Restauration Maroc | ⏳ À venir |
 | Préparation raid | ⏳ À venir |
 | Inscription Crazy Dust | ⏳ À venir |
-| Sponsoring | ⏳ À venir |
+| Sponsoring | 🔄 Dossiers rédigés, rien d'envoyé |
 
 ---
 
@@ -29,3 +29,4 @@ la restauration au Maroc, les démarches d'inscription, et la recherche de spons
 | Agent | Fichier |
 |---|---|
 | Claude Code | [`CLAUDE.md`](CLAUDE.md) |
+| Lucien (bot Discord du projet) | suit les mêmes règles, via ses skills dans le village my-ai-village |

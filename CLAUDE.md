@@ -10,10 +10,30 @@ Le projet couvre deux axes parallèles :
 
 Documentation bilingue : français (principal) + anglais (sections sponsoring notamment).
 
+Surnom du projet : **la Crazy 403**.
+
 ## Statut actuel
 
-- Véhicule : récupéré, à la maison depuis le 2026-07-10
-- Raid : aucune démarche engagée pour l'instant
+*Mis à jour le 2026-12-14.*
+
+- Véhicule : récupéré, à la maison depuis le 2026-07-10 ; préparation export en cours (voir son `suivi.md`)
+- Raid : édition 2027 publiée (14 au 21 novembre 2027) ; inscription pas encore faite
+- Sponsoring : dossiers rédigés (générique et Norauto), rien d'envoyé
+
+## Agents du projet
+
+Deux agents travaillent sur ce dépôt :
+
+| Agent | Où | Ce qu'il fait |
+|---|---|---|
+| **Claude Code** | sur le PC de DrZoid, dans ce dépôt | travail de fond : site, structure, plans, skills, documents |
+| **Lucien** | agent du village my-ai-village (Hermes), bot Discord « Lucien » dans le salon #crazy-dust, où Zill suit aussi le projet | le quotidien demandé sur Discord : listes, journaux, budget, questions en suspens ; il commite dans son propre clone et publie par `publish-403` |
+
+- Lucien a remplacé Dusty (agent openclaw, arrêté le 2026-12-14) : voir `plans/history/plan-lucien-handover.md`.
+- Le dépôt peut changer sans Claude Code : faire un `git fetch` et comparer à `origin/main` en début de séance.
+- Les skills `/todo`, `/journal` et `/budget` de ce dépôt ont leur copie chez Lucien : quand l'un d'eux change,
+  prévenir une séance du village (dépôt my-ai-village) pour qu'elle la reporte.
+- Le dépôt et le site sont publics : aucun identifiant Discord, adresse locale ni jeton dans un fichier versionné.
 
 ## Structure du dossier
 
@@ -42,6 +62,9 @@ raid/
 web/                              → sous-dossier du projet : site MkDocs Material
                                     (config, venv, build, scripts)
                                     consomme vehicule/ et raid/ en lecture seule
+
+plans/                            → études et plans de travail (format commun du skill etude-plan),
+                                    journal.md, plans finis dans history/
 ```
 
 ## Listes de travail
