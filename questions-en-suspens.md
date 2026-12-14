@@ -40,7 +40,7 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 ## Préparation raid (véhicule)
 
 - Idée : trouver une poule vivante au Maroc (souk ou paysan) pour l'embarquer comme mascotte pendant le raid — l'offrir après la dernière étape
-- CB radio : fournie par l'orga Crazy Dust ou à la charge du participant ?
+- CB radio : fournie par l'orga Crazy Dust ou à la charge du participant ? (2027 : location VHF en option chez l'orga, 80 € + caution 100 €)
 - Si à notre charge : démarche ANRT (mail autorisation@anrt.ma) — à faire à quelle date ?
 - Plaques de désensablage : fixation sur galerie ou support dédié (décision finale sur place)
 - Modèle exact de batterie autonome EcoFlow (capacité, budget)
@@ -48,13 +48,11 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 
 ## Inscription Crazy Dust 2027
 
-L'édition 2027 n'est pas encore publiée sur crazy-dust.com (au 2026-05-24). Réf. édition 2026 : 19-27 oct 2026, ~2990 €/équipage 2 pers + 1 véhicule, clôture inscriptions au 2026-08-10, "premier inscrit, premier sur la grille".
+L'édition 2027 est publiée sur crazy-dust.com (lu le 2026-12-14) : 14 → 21 novembre 2027, 3 250 € par équipage (3 000 € jusqu'au 31/12/2026, 3 100 € jusqu'au 31/03/2027), clôture des inscriptions le 30/09/2027 — détail dans [`raid/crazy-dust-fiche.md`](raid/crazy-dust-fiche.md).
 
-- Dates exactes du raid 2027 (à surveiller sur crazy-dust.com)
-- Date d'ouverture des inscriptions 2027 (vraisemblablement compétitif sur ordre d'arrivée comme en 2026)
-- Coût d'inscription 2027 (référence 2026 : 2 990 € équipage 2 adultes + véhicule)
 - Composition de l'équipage (co-équipier(s) confirmé(s) ?)
-- Documents complémentaires éventuels exigés par l'orga 2027 (en 2026 : CT + assurance auto — règlement complet à lire pour permis / certif médical / visa)
+- Documents complémentaires éventuels exigés par l'orga 2027 (en 2026 : CT + assurance auto ; le site 2027 n'en dit rien — règlement complet à demander pour permis / certif médical / visa)
+- Acompte et échéancier de paiement 2027 (non publiés sur le site)
 
 ## Sponsoring
 

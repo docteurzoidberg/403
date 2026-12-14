@@ -10,7 +10,7 @@
 ## 1. Le projet
 
 ### Le Crazy Dust
-Raid itinérant 2700 km à travers le Maroc — **19 au 27 octobre 2026**.
+Raid itinérant de près de 2 000 km à travers le Maroc — **14 au 21 novembre 2027** (2e édition).
 Route, piste, désert, action humanitaire. Esprit aventure, déjanté, solidaire.
 Organisé par Pro Raids Organisation — <https://www.crazy-dust.com>
 
@@ -93,7 +93,7 @@ Emplacements disponibles sur la 403 (hors zones réservées organisateur) :
 |---|---|
 | Achat du véhicule | _€_ |
 | Préparation / restauration | _€_ |
-| Inscription Crazy Dust 2026 | ~2 990 € |
+| Inscription Crazy Dust 2027 | 3 000 à 3 250 € (selon la date d'inscription) |
 | Matériel bivouac (tente, duvets…) | _€_ |
 | Équipement obligatoire (GPS, VHF…) | _€_ |
 | Frais annexes (carburant, péages…) | _€_ |

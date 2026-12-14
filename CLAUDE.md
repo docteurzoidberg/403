@@ -148,4 +148,4 @@ Toutes les informations compilées sur le raid (concept, étapes, tarifs, équip
 
 → [`raid/crazy-dust-fiche.md`](raid/crazy-dust-fiche.md)
 
-Source : crazy-dust.com + owaka.com (scraping 2026-05-25). Les sections marquées `⚠️ à compléter` contiennent des placeholders — ne pas inventer de contenu, attendre confirmation de DrZoid ou de l'organisateur.
+Source : crazy-dust.com + owaka.com (édition 2026 relevée le 2026-05-25 ; édition 2027 — 14 au 21 novembre 2027 — relevée le 2026-12-14). Les données de l'édition 2026 restent dans la fiche comme référence. Les sections marquées `⚠️ à compléter` contiennent des placeholders — ne pas inventer de contenu, attendre confirmation de DrZoid ou de l'organisateur.

@@ -72,10 +72,10 @@ Journaux de suivi (`suivi.md`) :
 ## Infos raid Crazy Dust
 
 Toutes les informations disponibles sur le raid sont dans [`raid/crazy-dust-fiche.md`](../raid/crazy-dust-fiche.md) :
-concept, étapes 2026, tarifs, inclus/non inclus, équipements requis, hébergement.
+concept, étapes et tarifs des éditions 2026 et 2027, inclus/non inclus, équipements requis, hébergement.
 
-Source : crazy-dust.com + owaka.com (scraping 2026-05-25).  
-Édition 2027 non encore publiée.
+Source : crazy-dust.com + owaka.com (édition 2026 relevée le 2026-05-25, édition 2027 le 2026-12-14).  
+Édition visée : **2027, du 14 au 21 novembre 2027**.
 
 ---
 

@@ -76,7 +76,7 @@ Un partenariat en nature, simple et lisible, avec en contrepartie une visibilit�
 | Consommables (huiles moteur, boîte, freins…) | Selon préconisations 403 |
 
 ### Option complémentaire
-Participation financière partielle à l'inscription Crazy Dust (2 990 € / équipage) — si Norauto souhaite aller au-delà du partenariat en nature.
+Participation financière partielle à l'inscription Crazy Dust (3 000 à 3 250 € / équipage en 2027, selon la date d'inscription) — si Norauto souhaite aller au-delà du partenariat en nature.
 
 ---
 
