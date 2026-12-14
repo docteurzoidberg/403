@@ -80,6 +80,7 @@ connectors:
     notes: |
       Klaxon ooga 12V — baie moteur
       Faston 6.3mm sur + et -
+      À vérifier au montage
     image:
       src: ../img/klaxon_ooga.png
       width: 100
