@@ -113,7 +113,7 @@ connectors:
     type: Bloc distribution 4 voies fusionné
     pincount: 10
     pinlabels: [PWR_IN, GND_IN, p1_SIRENE, p2_LEDBAR, p3_COMPRESSOR, p4_TRUMPET, m1_SIRENE, m2_LEDBAR, m3_COMPRESSOR, m4_TRUMPET]
-    notes: "Fusibles : SIRENE=10A / LEDBAR=20A / COMPRESSOR=20A / TRUMPET=2A"
+    notes: "Fusibles : SIRENE=10A / LEDBAR=15A / COMPRESSOR=20A / TRUMPET=2A"
     image:
       src: ../img/fuses.png
       caption: Bloc distribution 4 voies
@@ -323,13 +323,13 @@ cables:
     colors: [BK]
     show_name: false
 
-  # Ledbar 20A — 2.5mm²
+  # Ledbar 15A — 2.5mm²
   W_FUSE_LEDBAR:
     wirecount: 1
     gauge: 2.5 mm2
     colors: [RD]
     show_name: false
-    notes: "20A — 18.3A charge"
+    notes: "15A — 13.5A charge"
   W_PWR_LEDBAR:
     wirecount: 1
     gauge: 2.5 mm2
