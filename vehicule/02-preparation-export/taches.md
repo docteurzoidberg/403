@@ -18,7 +18,6 @@ Géré via le skill `/todo` (code : `export`).
 - [x] Console haute
 - [ ] Installation et câblage console centrale et console haute dans le véhicule — voir [Modification faisceau](../fiches/faisceau-modification/fiche.md)
 - [x] Fabrication support pour platine USB ✅ — remplacé par la console haute, validé
-- [ ] Installation de la console haute dans l'habitacle
 
 ### Logistique
 
