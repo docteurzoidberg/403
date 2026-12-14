@@ -54,7 +54,6 @@ web/                              → sous-dossier du projet : site MkDocs Mater
 | `export` | Tâches avant départ Maroc | `vehicule/02-preparation-export/taches.md` |
 | `resto` | Restauration au Maroc | `vehicule/03-restauration-maroc/taches.md` |
 | `prep-raid` | Prep raid côté véhicule | `vehicule/04-preparation-raid/taches.md` |
-| `gadgets` | Gadgets raid (déco, tech, autres) | `vehicule/04-preparation-raid/gadgets.md` |
 | `inscription` | Inscriptions / admin raid | `raid/01-inscription/taches.md` |
 | `sponsoring` | Sponsoring (contacts, dossiers, relances) | `raid/02-sponsoring/taches.md` |
 
@@ -132,8 +131,8 @@ Plan homepage hero page (implémenté) : [`prompts/1_MKDOCS_HOMEPAGE_PLAN.md`](p
 - Après chaque modification, **recalculer obligatoirement** :
   - Les sous-totaux de la phase concernée (réel payé / prévisionnel)
   - Le récapitulatif global en bas de fichier (toutes phases + ligne TOTAL)
-- Format montants : séparateur milliers = espace (`3 000`), décimales = point (`230.80`), inconnu = `—`
-- Statuts : ✅ Payé · 💭 À renseigner — pas de statut « Commandé » : DrZoid paie toujours à la commande, une
+- Format montants : séparateur milliers = espace (`3 000`), décimales = point (`230.80`), inconnu = `-`
+- Statuts : ✅ Payé · ✅ Reçu <date> · ✅ Offert · 💭 À acheter · 💭 À renseigner — pas de statut « Commandé » : DrZoid paie toujours à la commande, une
   pièce commandée est donc ✅ Payé (décision du 2026-12-14)
 - Après édition : rebuild MkDocs (`cd web && .venv/bin/mkdocs build`) puis commit + push
 

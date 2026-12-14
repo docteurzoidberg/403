@@ -2,7 +2,7 @@
 
 Suivi des dépenses par phase.
 **Type** : `Réel` = dépense engagée ou payée / `Prévisionnel` = montant à venir
-**Statut** : ✅ Payé · 💭 À renseigner
+**Statut** : ✅ Payé · ✅ Reçu · ✅ Offert · 💭 À acheter · 💭 À renseigner
 
 ---
 

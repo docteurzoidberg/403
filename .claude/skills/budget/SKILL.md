@@ -32,11 +32,11 @@ Chaque phase contient une table markdown :
 
 ### Valeurs des colonnes
 
-**Date** : `YYYY-MM-DD` si connue, sinon `—`
+**Date** : `YYYY-MM-DD` si connue, sinon `-`
 
 **Montant** :
 - Nombre connu : séparateur milliers = espace (`3 000`), décimales = point (`230.80`)
-- Inconnu : `—`
+- Inconnu : `-`
 
 **Type** :
 - `Réel` — dépense engagée ou payée (l'utilisateur dit "réel", "dépensé", "payé", "commandé", "reçu")
@@ -46,6 +46,8 @@ Chaque phase contient une table markdown :
 - `✅ Payé` — payé (défaut pour Réel, y compris quand l'utilisateur dit "commandé" : il paie toujours à la commande,
   il n'y a donc pas de statut "Commandé" — décision du 2026-12-14)
 - `✅ Reçu <date>` — payé et reçu (si l'utilisateur précise une date de réception)
+- `✅ Offert` — offert (montant 0)
+- `💭 À acheter` — prévu, pas encore acheté
 - `💭 À renseigner` — défaut pour Prévisionnel, ou si Réel sans précision de statut
 
 Si l'utilisateur ne précise pas le statut :
@@ -83,10 +85,10 @@ Après chaque modification, recalculer et réécrire les lignes de sous-total de
 
 ### Calcul
 
-- **Réel** = somme des lignes `Type = Réel` où `Montant ≠ —`
-- **Prévisionnel** = somme des lignes `Type = Prévisionnel` où `Montant ≠ —`
-- Si au moins une ligne Réel a `Montant = —` → ajouter une note `*(+ X à renseigner)*` (X = nb de lignes avec montant inconnu)
-- Si au moins une ligne Prévisionnel a `Montant = —` → ajouter `*(partiel)*` ou `*(reste à compléter)*`
+- **Réel** = somme des lignes `Type = Réel` où `Montant ≠ -`
+- **Prévisionnel** = somme des lignes `Type = Prévisionnel` où `Montant ≠ -`
+- Si au moins une ligne Réel a `Montant = -` → ajouter une note `*(+ X à renseigner)*` (X = nb de lignes avec montant inconnu)
+- Si au moins une ligne Prévisionnel a `Montant = -` → ajouter `*(partiel)*` ou `*(reste à compléter)*`
 
 ### Format des lignes de sous-total (à réécrire après chaque modif)
 
@@ -95,7 +97,7 @@ Après chaque modification, recalculer et réécrire les lignes de sous-total de
 **Prévisionnel** : <montant> € [*(partiel)*]
 ```
 
-Si réel = 0 ou inconnu : `**Sous-total réel payé** : —`
+Si réel = 0 ou inconnu : `**Sous-total réel payé** : -`
 Si prévisionnel = 0 ou inconnu : `**Prévisionnel** : *(à renseigner)*`
 Si prévisionnel partiel connu : `**Prévisionnel partiel** : <montant> € *(reste à compléter)*`
 
@@ -118,7 +120,7 @@ En bas du fichier, réécrire le tableau récapitulatif global après chaque mod
 ```
 
 - Réel payé = somme des Réel connus de la phase (jamais les Prévisionnels)
-- Si réel = 0 : `—`
+- Si réel = 0 : `-`
 - Si partiel (certains Réels inconnus) : `<montant> +`
 - Si prévisionnel partiel : `<montant> +`
 
@@ -142,5 +144,5 @@ git push
 - **Ne jamais éditer `web/docs/budget.md`** — c'est un symlink, toujours éditer `budget.md` racine.
 - **Le total réel n'inclut jamais les montants prévisionnels.**
 - Ne jamais inventer de montant, description ou date.
-- Montants : séparateur milliers = espace, décimales = point, inconnu = `—`.
+- Montants : séparateur milliers = espace, décimales = point, inconnu = `-`.
 - Après chaque modification : recalcul phase + récap global + rebuild + push, sans exception.
