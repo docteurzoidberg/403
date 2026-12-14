@@ -12,6 +12,9 @@ valeur** : une section, une longueur, un diamètre ou un calibre inconnus resten
 terrain », et la question va dans `questions-en-suspens.md`. Sur un véhicule, un court-circuit peut tuer : la
 sécurité passe avant tout.
 
+**Qui peut faire modifier les schémas** : seul DrZoid. Zill (ou toute autre personne) peut les consulter et poser
+des questions, pas les faire modifier (décision de DrZoid du 2026-12-14).
+
 ## Où sont les choses
 
 | Quoi | Où |
