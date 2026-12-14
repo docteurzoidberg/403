@@ -61,10 +61,11 @@ Journaux de suivi (`suivi.md`) :
 ## Règles essentielles
 
 - **Ne jamais inventer** d'étapes, tâches, décisions ou informations techniques
-- `suivi.md` = journal chronologique — toujours **ajouter en bas**, ne jamais réécrire
+- `suivi.md` = journal chronologique — toujours **ajouter en haut** (entrée la plus récente en premier), ne jamais réécrire
 - `taches.md` = liste vivante — items cochés **restent en place**
 - Ne pas écrire dans `suivi.md` automatiquement quand un item est coché
 - Fiches techniques (`vehicule/fiches/`) : contenu issu exclusivement de sources réelles
+- **Messages de commit en français** (`<zone>: <description>`), exception à la règle générale « tout en anglais », décidée le 2026-12-14 ; le code reste en anglais
 - Les sections `⚠️ à compléter` dans les fichiers sont des placeholders — ne pas les remplir sans instruction explicite
 - **Accueil du site = hero page custom** : `web/docs/index.md` est un front matter only (`template: home.html`). Le contenu hero est dans `web/overrides/home.html` (template Jinja). Le header Material est désactivé sur cette page uniquement (blocs `header` + `tabs` surchargés à vide → header custom `.home-403-header` à la place). Les autres pages doc gardent le header Material standard. Pour modifier l'accueil, éditer `home.html` (pas `index.md`).
 

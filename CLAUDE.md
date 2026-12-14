@@ -114,6 +114,10 @@ Plan homepage hero page (implémenté) : [`prompts/1_MKDOCS_HOMEPAGE_PLAN.md`](p
 - Les `taches.md` / `pieces-a-acheter.md` sont des listes vivantes — items cochés restent en place
 - Listes et journaux sont disjoints : ne pas écrire dans `suivi.md` automatiquement quand un item est coché
 - Les photos restent dans le sous-dossier `photos/` de la phase concernée
+- **Messages de commit en français** dans ce dépôt, pour tous les agents (Claude Code, Lucien…), au format
+  `<zone>: <description>` (ex. `listes: console centrale cochée`, `budget: ajout de …`). Exception à la règle
+  générale « tout en anglais » de l'utilisateur, décidée le 2026-12-14 ; le code (scripts, identifiants) reste en
+  anglais.
 - Les fiches techniques (`vehicule/fiches/<nom>/fiche.md`) documentent les modifications significatives : source, pièces, étapes, notes. Chaque fiche a son propre dossier avec un sous-dossier `photos/`. Le contenu des fiches provient exclusivement de sources réelles (retours d'expérience, forums, docs techniques) — ne rien inventer.
 
 ### Fiches existantes
