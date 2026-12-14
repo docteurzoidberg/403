@@ -88,12 +88,9 @@ jaune, GN vert, BU bleu, WH blanc, BN marron, GY gris, PK rose, VT violet, OG or
 + alimentation, BK = masse** (convention reprise de Volt, normes de câblage auto ISO 6722 et DIN 72551). Une autre
 signification de couleur ne se suppose pas : la lire dans le schéma ou la demander.
 
-## Points ouverts connus
+## Points ouverts
 
-Ne pas les trancher sans l'utilisateur ; ils sont dans `questions-en-suspens.md` ou dans les notes :
-
-- diamètres des barrettes de masse (M6 supposé), cosses de la distribution d'origine et du +APC d'origine, section
-  du câble d'origine démarreur → habitacle, emplacement d'une boîte à fusibles d'origine et du shunt de
-  l'ampèremètre : à relever sur la voiture ;
-- longueurs des câbles batterie des gadgets : selon l'emplacement du coupe-circuit ;
-- barre LED du toit : 162 W et fusible 15 A dans les notes, 220 W et 20 A dans `toit.yml`.
+Les notes sur le faisceau n'ont rien à faire dans ce skill (décision de DrZoid du 2026-12-14) : les points ouverts
+(mesures à relever sur la voiture, choix de composants, longueurs à déterminer) sont dans `questions-en-suspens.md`
+et dans les `NOTES.md` et le `README.md` de `electricite/`. Les lire avant de modifier un schéma, ne pas les trancher
+sans DrZoid, et les tenir à jour : une question réglée sort de `questions-en-suspens.md` et des notes.
