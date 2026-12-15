@@ -7,7 +7,8 @@
 # extra.css is not listed in zensical.yml: the staged templates load it.
 # The home page (hero) always loads extra.css. The other pages load:
 #   DOC_CSS=full    (default) extra.css, as with MkDocs
-#   DOC_CSS=palette zensical/extra-modern.css: colors and title fonts only
+#   DOC_CSS=palette zensical/extra-modern.css and .js: the site colors and
+#                   fonts on the modern layout, with its own finishing touches
 #   DOC_CSS=none    nothing, the bare Zensical theme
 #
 # Usage: [DOC_CSS=full|palette|none] scripts/zensical.sh build | serve
@@ -43,17 +44,31 @@ add_css() {
 EOF
 }
 
+# Append a scripts block loading the given script to a template in the
+# overrides build folder.
+add_js() {
+  local template="$1" js="$2"
+  cat >> ".stage-overrides.tmp/$template" <<EOF
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ '$js' | url }}"></script>
+{% endblock %}
+EOF
+}
+
 # Only files whose content changed are rewritten (rsync --checksum): touching
 # the templates makes the Zensical server restart, and fail to bind its port.
 stage() {
-  rsync -a --copy-links --delete --exclude .staged --exclude assets/extra-modern.css docs/ .stage/
-  rsync -a --checksum zensical/extra-modern.css .stage/assets/extra-modern.css
+  rsync -a --copy-links --delete --exclude .staged --exclude 'assets/extra-modern.*' docs/ .stage/
+  rsync -a --checksum zensical/extra-modern.css zensical/extra-modern.js .stage/assets/
   rm -rf .stage-overrides.tmp
   cp -r overrides .stage-overrides.tmp
   case "$DOC_CSS" in
     full) add_css main.html assets/extra.css ;;
     palette)
       add_css main.html assets/extra-modern.css
+      add_js main.html assets/extra-modern.js
       add_css home.html assets/extra.css
       ;;
     none) add_css home.html assets/extra.css ;;

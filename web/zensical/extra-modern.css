@@ -103,3 +103,195 @@
   height: 3rem;
   width: auto;
 }
+
+/* =====================================================================
+   Finishing touches for the modern layout
+   ===================================================================== */
+
+/* ---------- Titles: lining figures, so dates sit on the line ---------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-nav,
+.md-typeset table {
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- h3: Cormorant needs more weight and size to read ---------- */
+.md-typeset h3 {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+/* ---------- Photos (journals, galleries) ---------- */
+.md-typeset a.glightbox > img {
+  border-radius: 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* A photo alone in a journal or a gallery: capped height, the click still
+   opens it full size. */
+.page-journal .md-typeset p > a.glightbox > img,
+.page-gallery .md-typeset p > a.glightbox > img {
+  max-height: 26rem;
+  width: auto;
+  max-width: 100%;
+  box-shadow: 0 0.3rem 1rem rgba(46, 34, 26, 0.18);
+}
+
+/* Runs of photos (built by extra-modern.js): grid of thumbnails */
+.md-typeset .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin: 1.2em 0 1.6em;
+}
+/* In a journal, two or three photos share the whole width */
+.page-journal .md-typeset .photo-grid {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.md-typeset .photo-grid__item {
+  margin: 0;
+}
+.md-typeset .photo-grid__item > a {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.2rem 0.7rem rgba(46, 34, 26, 0.18);
+}
+.md-typeset .photo-grid__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  transition: transform 0.35s ease;
+}
+.md-typeset .photo-grid__item > a:hover img {
+  transform: scale(1.05);
+}
+.md-typeset .photo-grid__item figcaption {
+  margin: 0.45em 0.1em 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Videos */
+.md-typeset video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 30rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.3rem 1rem rgba(46, 34, 26, 0.18);
+}
+
+/* ---------- Harness diagrams: full width, no table of contents ---------- */
+@media screen and (min-width: 76.25em) {
+  .page-schema .md-sidebar--secondary {
+    display: none;
+  }
+}
+.page-schema .md-content {
+  max-width: none;
+}
+
+/* ---------- 3D renders and plans of the fiches ---------- */
+.md-typeset img {
+  border-radius: 0.5rem;
+}
+
+/* ---------- Admonitions in the site palette ---------- */
+.md-typeset .admonition.note,
+.md-typeset .admonition.info,
+.md-typeset .admonition.tip {
+  background-color: var(--md-accent-fg-color--transparent);
+  border-color: var(--md-accent-fg-color);
+}
+.md-typeset .note > .admonition-title::before,
+.md-typeset .info > .admonition-title::before,
+.md-typeset .tip > .admonition-title::before {
+  background-color: var(--md-accent-fg-color);
+}
+.md-typeset .admonition.warning,
+.md-typeset .admonition.danger {
+  background-color: rgba(178, 90, 44, 0.12);
+  border-color: var(--md-primary-fg-color);
+}
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .danger > .admonition-title::before {
+  background-color: var(--md-primary-fg-color);
+}
+
+/* ---------- Tables: denser, striped, numbers on the right ---------- */
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.55em 0.9em;
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--md-default-bg-color--light);
+}
+.md-typeset table:not([class]) .num {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile header: logo back, short title ---------- */
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo {
+    display: inline-block;
+  }
+  .md-header__button.md-logo img {
+    height: 2.2rem;
+  }
+}
+@media screen and (max-width: 44.984375em) {
+  .md-header__title .md-header__topic:first-child .md-ellipsis {
+    font-size: 0;
+  }
+  .md-header__title .md-header__topic:first-child .md-ellipsis::after {
+    content: "Crazy 403";
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------- Home page: the hero titles, as extra.css means them (the theme
+   title rules were overriding their size and color) ---------- */
+.md-typeset .home-403__hero-title {
+  font-size: 5.5rem;
+  line-height: 1;
+  margin: 0;
+  color: #f3e9d2;
+}
+.md-typeset .home-403__section-title {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border-bottom: 0;
+  color: var(--md-default-fg-color);
+}
+@media (max-width: 960px) {
+  .md-typeset .home-403__hero-title {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 600px) {
+  .md-typeset .home-403__hero-title {
+    font-size: 3rem;
+  }
+  .md-typeset .home-403__section-title {
+    font-size: 1.9rem;
+  }
+}
