@@ -27,3 +27,8 @@ web/build/
 
 # fiche-fusion skill: machine paths (scene .blend)
 .claude/skills/fiche-fusion/local.json
+
+# Zensical trial
+web/.venv-zensical/
+web/.stage/
+web/build-zensical/
