@@ -1,0 +1,293 @@
+{
+  "fiche": "consoles",
+  "document": "console-assemblage",
+  "units": "mm",
+  "image": {
+    "width": 1600,
+    "height": 1200,
+    "background": "white",
+    "style": "shaded_visible_edges"
+  },
+  "hide_construction": true,
+  "views": [
+    {
+      "file": "photos/rendu-en-place.png",
+      "caption": "Console haute et console centrale en place, vue 3/4 arrière (console-assemblage v{version})",
+      "camera": {
+        "comment": "vue nommée « R1 - 3-4 arriere X- haut » de console-assemblage (mm)",
+        "eye": [
+          -1257.06,
+          -2286.65,
+          1430.98
+        ],
+        "target": [
+          0.0,
+          -275.36,
+          299.63
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 0.3948
+      }
+    },
+    {
+      "file": "photos/plan-dimensions.png",
+      "caption": "Position relative des deux consoles, vue de profil (console-assemblage v{version})",
+      "kind": "plan",
+      "panels": [
+        {
+          "name": "vue",
+          "title": "Profil",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "fit": "all",
+            "margin": 1.15
+          },
+          "cotes": [
+            {
+              "from": [
+                "console-centrale-parametric:1/couvre_tunnel_tole:1",
+                "min"
+              ],
+              "to": [
+                "console-haute-parametric:1/tole fond centrale:1",
+                "max"
+              ],
+              "axis": "z",
+              "label": "sol → dessus de la tôle haute"
+            },
+            {
+              "from": [
+                "console-centrale-parametric:1/console_centrale:1/console_v2:1",
+                "max"
+              ],
+              "to": [
+                "console-haute-parametric:1/console:1",
+                "min"
+              ],
+              "axis": "z",
+              "label": "dégagement"
+            },
+            {
+              "of": "console-centrale-parametric:1/couvre_tunnel_tole:1",
+              "axis": "y",
+              "label": "console centrale"
+            },
+            {
+              "of": "console-haute-parametric:1",
+              "axis": "y",
+              "label": "console haute"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "comment": "Scène Blender des rendus des fiches, bâtie depuis console-assemblage (couleurs réelles, décision du 2026-12-15).",
+    "collections": {
+      "console-haute-parametric:1": "console-haute",
+      "console-centrale-parametric:1": "console-centrale"
+    },
+    "materials": {
+      "petg_noir": {
+        "color": "#161616",
+        "roughness": 0.45
+      },
+      "petg_orange": {
+        "color": "#d4541a",
+        "roughness": 0.4
+      },
+      "tpu_orange": {
+        "color": "#e06a1f",
+        "roughness": 0.7
+      },
+      "alu": {
+        "color": "#c9cbcd",
+        "roughness": 0.3,
+        "metallic": 1.0
+      },
+      "acier_noir_mat": {
+        "color": "#1b1b1b",
+        "roughness": 0.85
+      },
+      "acier": {
+        "color": "#9a9a9a",
+        "roughness": 0.35,
+        "metallic": 1.0
+      },
+      "laiton": {
+        "color": "#b08d57",
+        "roughness": 0.35,
+        "metallic": 1.0
+      },
+      "caoutchouc": {
+        "color": "#232323",
+        "roughness": 0.85
+      },
+      "mug_olive": {
+        "color": "#5a5e32",
+        "roughness": 0.5
+      },
+      "alu_anodise_rouge": {
+        "color": "#b3121c",
+        "roughness": 0.25,
+        "metallic": 1.0
+      },
+      "alu_grain_de_riz": {
+        "color": "#c9cbcd",
+        "roughness": 0.35,
+        "metallic": 1.0,
+        "bump": {
+          "image": "grain_de_riz.png",
+          "tile_mm": 28.284,
+          "height_mm": 0.8
+        }
+      }
+    },
+    "color_rules": [
+      {
+        "match": "appearance",
+        "pattern": "Aluminum Diamond Plate*",
+        "material": "alu_grain_de_riz"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Couvre-tunnel tole*",
+        "material": "alu_grain_de_riz"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Aluminum - Anodized*Red*",
+        "material": "alu_anodise_rouge"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Console - couvercle*",
+        "material": "petg_orange"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Aimant*",
+        "material": "acier"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Ecrous*",
+        "material": "laiton"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Console - module*",
+        "material": "petg_noir"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Console - insert*",
+        "material": "petg_noir"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Console - platine*",
+        "material": "acier_noir_mat"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Mug Gemful*",
+        "material": "mug_olive"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Rubber*",
+        "material": "tpu_orange"
+      },
+      {
+        "match": "appearance",
+        "pattern": "PETG noir*",
+        "material": "petg_noir"
+      },
+      {
+        "match": "appearance",
+        "pattern": "PETG orange*",
+        "material": "petg_orange"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Aluminum*",
+        "material": "alu"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Steel*",
+        "material": "acier"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Brass*",
+        "material": "laiton"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Platine - plastique noir",
+        "material": "petg_noir"
+      },
+      {
+        "match": "appearance",
+        "pattern": "Platine - caoutchouc",
+        "material": "caoutchouc"
+      }
+    ],
+    "exclude": [
+      {
+        "match": "body",
+        "pattern": "enveloppe_bouton_tire",
+        "why": "course du bouton du support d'extincteur, pas une pièce"
+      }
+    ],
+    "decals": [
+      {
+        "occurrence": "console-centrale-parametric:1/ABC POWDER FIRE EXTINGUISHER + BRACKET:1/FIRE EXTINGUISHER BODY:1",
+        "body": "Body1",
+        "image": "etiquette_nos.png",
+        "along": "y",
+        "axis_center": [
+          0,
+          0
+        ],
+        "radius": 40,
+        "center": 70,
+        "width": 77.8,
+        "height": 98.4,
+        "side": "+z"
+      },
+      {
+        "occurrence": "console-centrale-parametric:1/ABC POWDER FIRE EXTINGUISHER + BRACKET:1/FIRE EXTINGUISHER BODY:1",
+        "body": "Body1",
+        "image": "logo_nos.png",
+        "along": "y",
+        "axis_center": [
+          0,
+          0
+        ],
+        "radius": 40,
+        "center": 163.5,
+        "width": 83.3,
+        "height": 33.1,
+        "side": "+z"
+      }
+    ]
+  }
+}

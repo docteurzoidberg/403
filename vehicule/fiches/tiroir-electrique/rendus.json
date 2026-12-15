@@ -1,0 +1,368 @@
+{
+  "fiche": "tiroir-electrique",
+  "document": "console-haute-parametric",
+  "units": "mm",
+  "image": {
+    "width": 1600,
+    "height": 1200,
+    "background": "white",
+    "style": "shaded_visible_edges"
+  },
+  "hide_construction": true,
+  "views": [
+    {
+      "file": "photos/rendu-ensemble.png",
+      "caption": "Tiroir de la console haute, sorti de la console, sans ses composants (console-haute-parametric v{version})",
+      "show_only": [
+        "tiroir:1"
+      ],
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.6,
+          -1,
+          0.8
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": "all",
+        "margin": 1.1
+      }
+    },
+    {
+      "file": "photos/rendu-dessus.png",
+      "caption": "Tiroir vu de dessus : platine d'équipement amovible au fond (console-haute-parametric v{version})",
+      "show_only": [
+        "tiroir:1"
+      ],
+      "camera": {
+        "projection": "orthographic",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "fit": "all"
+      }
+    },
+    {
+      "file": "photos/rendu-facade.png",
+      "caption": "Façade : poussoir du klaxon et 3 interrupteurs à capot (console-haute-parametric v{version})",
+      "show_only": [
+        "tiroir:1"
+      ],
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          0.25,
+          -1,
+          0.2
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": [
+          "tiroir:1/tirroir_facade_boutons_2:1"
+        ],
+        "margin": 1.3
+      }
+    },
+    {
+      "file": "photos/rendu-sorti.png",
+      "caption": "Tiroir sorti de la console haute (console-haute-parametric v{version})",
+      "move": [
+        {
+          "occurrence": "tiroir:1",
+          "translate": [
+            0,
+            -160,
+            0
+          ]
+        }
+      ],
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.45,
+          -1,
+          0.7
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": "all",
+        "margin": 1.1
+      }
+    },
+    {
+      "file": "photos/plan-dimensions.png",
+      "caption": "Dimensions du tiroir (console-haute-parametric v{version})",
+      "kind": "plan",
+      "show_only": [
+        "tiroir:1"
+      ],
+      "panels": [
+        {
+          "name": "face",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              0,
+              -1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "fit": "all"
+          },
+          "title": "Face",
+          "cotes": [
+            {
+              "of": "ALL",
+              "axis": "x",
+              "label": "hors tout"
+            },
+            {
+              "of": "tiroir:1/tirroir_facade_boutons_2:1",
+              "axis": "x",
+              "label": "façade"
+            },
+            {
+              "of": "tiroir:1/tirroir_facade_boutons_2:1",
+              "axis": "z",
+              "label": "façade"
+            }
+          ]
+        },
+        {
+          "name": "profil",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "fit": "all"
+          },
+          "title": "Profil",
+          "cotes": [
+            {
+              "of": "ALL",
+              "axis": "y",
+              "label": "avec façade"
+            },
+            {
+              "of": "tiroir:1/tiroir_corps:1",
+              "axis": "y",
+              "label": "corps"
+            },
+            {
+              "of": "tiroir:1/tiroir_corps:1",
+              "axis": "z",
+              "label": "corps"
+            }
+          ]
+        },
+        {
+          "name": "dessus",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "fit": "all"
+          },
+          "title": "Dessus",
+          "cotes": [
+            {
+              "of": "tiroir:1/tiroir_corps:1",
+              "axis": "x",
+              "label": "corps"
+            },
+            {
+              "of": "tiroir:1/platine_equipement:1",
+              "axis": "x",
+              "label": "platine d'équipement"
+            },
+            {
+              "of": "tiroir:1/platine_equipement:1",
+              "axis": "y",
+              "label": "platine d'équipement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photos/rendu-eclate.png",
+      "caption": "Vue éclatée du tiroir (console-haute-parametric v{version})",
+      "kind": "exploded",
+      "groups": [
+        {
+          "name": "tiroir",
+          "paths": [
+            "tiroir:1"
+          ],
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "platine d'équipement",
+          "paths": [
+            "tiroir:1/platine_equipement:1",
+            "tiroir:1/fixation_platine_eq:1"
+          ],
+          "offset": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "name": "oreilles",
+          "paths": [
+            "tiroir:1/oreilles_prise:1",
+            "tiroir:1/fixation_oreilles:1"
+          ],
+          "offset": [
+            0,
+            -80,
+            0
+          ]
+        },
+        {
+          "name": "façade",
+          "paths": [
+            "tiroir:1/tirroir_facade_boutons_2:1",
+            "tiroir:1/fixation_facade:1"
+          ],
+          "offset": [
+            0,
+            -150,
+            0
+          ]
+        }
+      ],
+      "camera": {
+        "direction": [
+          -0.6,
+          -1,
+          0.7
+        ],
+        "margin": 1.05
+      },
+      "materials": {
+        "petg_noir": {
+          "color": "#161616",
+          "roughness": 0.45
+        },
+        "petg_orange": {
+          "color": "#d4541a",
+          "roughness": 0.4
+        },
+        "tpu_orange": {
+          "color": "#e06a1f",
+          "roughness": 0.7
+        },
+        "alu": {
+          "color": "#c9cbcd",
+          "roughness": 0.3,
+          "metallic": 1.0
+        },
+        "acier_noir_mat": {
+          "color": "#1b1b1b",
+          "roughness": 0.85
+        },
+        "acier": {
+          "color": "#9a9a9a",
+          "roughness": 0.35,
+          "metallic": 1.0
+        },
+        "laiton": {
+          "color": "#b08d57",
+          "roughness": 0.35,
+          "metallic": 1.0
+        },
+        "caoutchouc": {
+          "color": "#232323",
+          "roughness": 0.85
+        },
+        "mug_olive": {
+          "color": "#5a5e32",
+          "roughness": 0.5
+        }
+      },
+      "color_rules": [
+        {
+          "match": "appearance",
+          "pattern": "PETG noir*",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "PETG orange*",
+          "material": "petg_orange"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Aluminum*",
+          "material": "alu"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Steel*",
+          "material": "acier"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Brass*",
+          "material": "laiton"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Platine - plastique noir",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Platine - caoutchouc",
+          "material": "caoutchouc"
+        }
+      ],
+      "show_only": [
+        "tiroir:1"
+      ]
+    }
+  ]
+}

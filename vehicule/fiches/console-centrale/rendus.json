@@ -1,0 +1,459 @@
+{
+  "fiche": "console-centrale",
+  "document": "console-centrale-parametric",
+  "units": "mm",
+  "image": {
+    "width": 1600,
+    "height": 1200,
+    "background": "white",
+    "style": "shaded_visible_edges"
+  },
+  "hide_construction": true,
+  "views": [
+    {
+      "file": "photos/rendu-ensemble.png",
+      "caption": "Console centrale sur le tunnel, vue depuis la banquette (console-centrale-parametric v{version})",
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.6,
+          -1,
+          0.9
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": "all",
+        "margin": 1.1
+      }
+    },
+    {
+      "file": "photos/rendu-detail-bac.png",
+      "caption": "Bac arrière (vide-poche), couvercle aimanté et ses deux mugs (console-centrale-parametric v{version})",
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.5,
+          -1,
+          1.1
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": [
+          "console_centrale:1/couvercle_bac:1",
+          "console_centrale:1/mug_gemful:1",
+          "console_centrale:1/mug_gemful:2"
+        ],
+        "margin": 1.7
+      }
+    },
+    {
+      "file": "photos/rendu-detail-extincteur.png",
+      "caption": "Extincteur 1 kg sur son support à décrochage rapide (console-centrale-parametric v{version})",
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          1,
+          -0.5,
+          0.8
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": [
+          "ABC POWDER FIRE EXTINGUISHER + BRACKET:1",
+          "console_centrale:1/fixation_extincteur:1"
+        ],
+        "margin": 1.7
+      }
+    },
+    {
+      "file": "photos/rendu-garnissage.png",
+      "caption": "Partie à garnir par le sellier : la console seule, sans les modules qui s'y logent (console-centrale-parametric v{version})",
+      "show_only": [
+        "console_centrale:1/console_v2:1",
+        "couvre_tunnel_tole:1"
+      ],
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.6,
+          -1,
+          0.9
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": "all",
+        "margin": 1.1
+      }
+    },
+    {
+      "file": "photos/plan-dimensions.png",
+      "caption": "Dimensions de la console centrale (console-centrale-parametric v{version})",
+      "kind": "plan",
+      "panels": [
+        {
+          "name": "profil",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "fit": "all"
+          },
+          "title": "Profil",
+          "cotes": [
+            {
+              "of": "ALL",
+              "axis": "y",
+              "label": "longueur"
+            },
+            {
+              "of": "ALL",
+              "axis": "z",
+              "label": "avec mugs"
+            },
+            {
+              "of": "couvre_tunnel_tole:1",
+              "axis": "z",
+              "label": "couvre-tunnel"
+            }
+          ]
+        },
+        {
+          "name": "dessus",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "fit": "all"
+          },
+          "title": "Dessus",
+          "cotes": [
+            {
+              "of": "couvre_tunnel_tole:1",
+              "axis": "x",
+              "label": "pattes comprises"
+            },
+            {
+              "of": "console_centrale:1/console_v2:1",
+              "axis": "x",
+              "label": "console"
+            },
+            {
+              "of": "ABC POWDER FIRE EXTINGUISHER + BRACKET:1",
+              "axis": "y",
+              "label": "extincteur"
+            }
+          ]
+        },
+        {
+          "name": "arriere",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              0,
+              -1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "fit": "all"
+          },
+          "title": "Arrière",
+          "cotes": [
+            {
+              "of": "console_centrale:1/console_v2:1",
+              "axis": "z",
+              "label": "console"
+            },
+            {
+              "of": "console_centrale:1/mug_gemful:1",
+              "axis": "x",
+              "label": "mug"
+            },
+            {
+              "of": "console_centrale:1/mug_gemful:1",
+              "axis": "z",
+              "label": "mug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photos/rendu-eclate.png",
+      "caption": "Vue éclatée de la console centrale (console-centrale-parametric v{version})",
+      "kind": "exploded",
+      "groups": [
+        {
+          "name": "couvre-tunnel",
+          "paths": [
+            "couvre_tunnel_tole:1"
+          ],
+          "offset": [
+            0,
+            0,
+            -180
+          ]
+        },
+        {
+          "name": "console",
+          "paths": [
+            "console_centrale:1/console_v2:1"
+          ],
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "platine du bas",
+          "paths": [
+            "console_centrale:1/platine_extincteur:1"
+          ],
+          "offset": [
+            0,
+            0,
+            60
+          ]
+        },
+        {
+          "name": "module d'extincteur",
+          "paths": [
+            "console_centrale:1/module_extincteur:1"
+          ],
+          "offset": [
+            0,
+            0,
+            130
+          ]
+        },
+        {
+          "name": "platine d'interface",
+          "paths": [
+            "console_centrale:1/platine_interface:1"
+          ],
+          "offset": [
+            0,
+            0,
+            200
+          ]
+        },
+        {
+          "name": "support",
+          "paths": [
+            "console_centrale:1/fixation_extincteur:1"
+          ],
+          "offset": [
+            0,
+            0,
+            250
+          ]
+        },
+        {
+          "name": "extincteur",
+          "paths": [
+            "ABC POWDER FIRE EXTINGUISHER + BRACKET:1"
+          ],
+          "offset": [
+            0,
+            0,
+            330
+          ]
+        },
+        {
+          "name": "insert du bac",
+          "paths": [
+            "console_centrale:1/insert_bac:1"
+          ],
+          "offset": [
+            0,
+            0,
+            150
+          ]
+        },
+        {
+          "name": "couvercle",
+          "paths": [
+            "console_centrale:1/couvercle_bac:1"
+          ],
+          "offset": [
+            0,
+            0,
+            250
+          ]
+        },
+        {
+          "name": "coupelles",
+          "paths": [
+            "console_centrale:1/coupelle_mug:1",
+            "console_centrale:1/coupelle_mug:2"
+          ],
+          "offset": [
+            0,
+            0,
+            310
+          ]
+        },
+        {
+          "name": "mugs",
+          "paths": [
+            "console_centrale:1/mug_gemful:1",
+            "console_centrale:1/mug_gemful:2"
+          ],
+          "offset": [
+            0,
+            0,
+            380
+          ]
+        }
+      ],
+      "camera": {
+        "direction": [
+          -0.7,
+          -1,
+          0.6
+        ],
+        "margin": 1.05
+      },
+      "materials": {
+        "petg_noir": {
+          "color": "#161616",
+          "roughness": 0.45
+        },
+        "petg_orange": {
+          "color": "#d4541a",
+          "roughness": 0.4
+        },
+        "tpu_orange": {
+          "color": "#e06a1f",
+          "roughness": 0.7
+        },
+        "alu": {
+          "color": "#c9cbcd",
+          "roughness": 0.3,
+          "metallic": 1.0
+        },
+        "acier_noir_mat": {
+          "color": "#1b1b1b",
+          "roughness": 0.85
+        },
+        "acier": {
+          "color": "#9a9a9a",
+          "roughness": 0.35,
+          "metallic": 1.0
+        },
+        "laiton": {
+          "color": "#b08d57",
+          "roughness": 0.35,
+          "metallic": 1.0
+        },
+        "caoutchouc": {
+          "color": "#232323",
+          "roughness": 0.85
+        },
+        "mug_olive": {
+          "color": "#5a5e32",
+          "roughness": 0.5
+        }
+      },
+      "color_rules": [
+        {
+          "match": "appearance",
+          "pattern": "Couvre-tunnel*",
+          "material": "alu"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Console - module*",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Console - insert*",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Console - platine*",
+          "material": "acier_noir_mat"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Mug Gemful*",
+          "material": "mug_olive"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Rubber*",
+          "material": "tpu_orange"
+        },
+        {
+          "match": "appearance",
+          "pattern": "PETG noir*",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "PETG orange*",
+          "material": "petg_orange"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Aluminum*",
+          "material": "alu"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Steel*",
+          "material": "acier"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Brass*",
+          "material": "laiton"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Platine - plastique noir",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Platine - caoutchouc",
+          "material": "caoutchouc"
+        }
+      ]
+    }
+  ]
+}
