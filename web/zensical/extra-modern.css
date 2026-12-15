@@ -1,0 +1,88 @@
+/* Zensical trial, "modern" layout: only the colors and title fonts of
+   docs/assets/extra.css (its lines 1-85), none of its layout rules. */
+
+/* =====================================================================
+   Skin 403 — Mix raid + vintage
+   Palette : sable, cuir, orange brûlé, cognac
+   Typos   : Cormorant Garamond (titres) + Inter (corps) + JetBrains Mono
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+/* ---------- Mode clair : sable + cuir foncé ---------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        #b25a2c;
+  --md-primary-fg-color--light: #c97144;
+  --md-primary-fg-color--dark:  #8a4220;
+  --md-primary-bg-color:        #fbf6e9;
+  --md-primary-bg-color--light: #fbf6e9;
+
+  --md-accent-fg-color:         #8b4f2c;
+  --md-accent-fg-color--transparent: rgba(139, 79, 44, 0.1);
+
+  --md-default-bg-color:           #f3e9d2;
+  --md-default-bg-color--light:    rgba(46, 34, 26, 0.05);
+  --md-default-bg-color--lighter:  rgba(46, 34, 26, 0.025);
+  --md-default-bg-color--lightest: rgba(46, 34, 26, 0.012);
+
+  --md-default-fg-color:           #2e221a;
+  --md-default-fg-color--light:    #4d3a2a;
+  --md-default-fg-color--lighter:  #806a52;
+  --md-default-fg-color--lightest: #d6c6a3;
+
+  --md-code-bg-color: #ece0c2;
+  --md-code-fg-color: #3a2a1c;
+
+  --md-typeset-a-color: #8a4220;
+
+  --md-footer-bg-color:      #2e221a;
+  --md-footer-bg-color--dark: #1c140e;
+}
+
+/* ---------- Mode sombre : cuir noir + sable ---------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        #c46a3a;
+  --md-primary-fg-color--light: #d9824f;
+  --md-primary-fg-color--dark:  #8a4220;
+  --md-primary-bg-color:        #1c1612;
+
+  --md-accent-fg-color:         #d9a06b;
+  --md-accent-fg-color--transparent: rgba(217, 160, 107, 0.12);
+
+  --md-default-bg-color:           #1c1612;
+  --md-default-bg-color--light:    rgba(236, 225, 197, 0.05);
+  --md-default-bg-color--lighter:  rgba(236, 225, 197, 0.025);
+  --md-default-bg-color--lightest: rgba(236, 225, 197, 0.012);
+
+  --md-default-fg-color:           #ece1c5;
+  --md-default-fg-color--light:    #c8b994;
+  --md-default-fg-color--lighter:  #8d7b5d;
+  --md-default-fg-color--lightest: #3d3127;
+
+  --md-code-bg-color: #2a211a;
+  --md-code-fg-color: #ece1c5;
+
+  --md-typeset-a-color: #d9a06b;
+}
+
+/* =====================================================================
+   Typographies
+   ===================================================================== */
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+}
+
+.md-typeset h2 {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  padding-bottom: 0.3em;
+  margin-top: 2em;
+}

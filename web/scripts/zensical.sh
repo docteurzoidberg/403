@@ -5,12 +5,13 @@
 # overrides/ to .stage-overrides/.
 #
 # extra.css is not listed in zensical.yml: the staged templates load it.
-#   DOC_CSS=on  (default) every page loads extra.css, as with MkDocs
-#   DOC_CSS=off only the home page (hero) loads it, the other pages keep
-#               the bare Zensical theme
+# The home page (hero) always loads extra.css. The other pages load:
+#   DOC_CSS=full    (default) extra.css, as with MkDocs
+#   DOC_CSS=palette zensical/extra-modern.css: colors and title fonts only
+#   DOC_CSS=none    nothing, the bare Zensical theme
 #
-# Usage: [DOC_CSS=on|off] scripts/zensical.sh build | serve [zensical options,
-#        e.g. -a localhost:8403]
+# Usage: [DOC_CSS=full|palette|none] scripts/zensical.sh build | serve
+#        [zensical options, e.g. -a localhost:8403]
 set -euo pipefail
 
 WEB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,23 +24,36 @@ if [[ ! -x "$ZENSICAL" ]]; then
   exit 1
 fi
 
-DOC_CSS="${DOC_CSS:-on}"
+DOC_CSS="${DOC_CSS:-full}"
 case "$DOC_CSS" in
-  on) CSS_TEMPLATE="main.html" ;;
-  off) CSS_TEMPLATE="home.html" ;;
-  *) echo "zensical.sh: DOC_CSS must be on or off" >&2; exit 2 ;;
+  full | palette | none) ;;
+  *) echo "zensical.sh: DOC_CSS must be full, palette or none" >&2; exit 2 ;;
 esac
 
-stage() {
-  rsync -a --copy-links --delete --exclude .staged docs/ .stage/
-  rsync -a --delete overrides/ .stage-overrides/
-  cat >> ".stage-overrides/$CSS_TEMPLATE" <<'EOF'
+# Append a styles block loading the given stylesheet to a staged template.
+add_css() {
+  local template="$1" css="$2"
+  cat >> ".stage-overrides/$template" <<EOF
 
 {% block styles %}
   {{ super() }}
-  <link rel="stylesheet" href="{{ 'assets/extra.css' | url }}">
+  <link rel="stylesheet" href="{{ '$css' | url }}">
 {% endblock %}
 EOF
+}
+
+stage() {
+  rsync -a --copy-links --delete --exclude .staged --exclude assets/extra-modern.css docs/ .stage/
+  cp zensical/extra-modern.css .stage/assets/extra-modern.css
+  rsync -a --delete overrides/ .stage-overrides/
+  case "$DOC_CSS" in
+    full) add_css main.html assets/extra.css ;;
+    palette)
+      add_css main.html assets/extra-modern.css
+      add_css home.html assets/extra.css
+      ;;
+    none) add_css home.html assets/extra.css ;;
+  esac
   touch .stage/.staged
 }
 
@@ -51,10 +65,10 @@ case "${1:-build}" in
   serve)
     stage
     # Re-stage when a source changes, so the server sees edits made in
-    # vehicule/, raid/, budget.md or overrides/.
+    # vehicule/, raid/, budget.md, overrides/ or zensical/.
     (
       while sleep 2; do
-        if [[ -n "$(find -L docs overrides -newer .stage/.staged -print -quit 2>/dev/null)" ]]; then
+        if [[ -n "$(find -L docs overrides zensical -newer .stage/.staged -print -quit 2>/dev/null)" ]]; then
           stage
         fi
       done
@@ -63,7 +77,7 @@ case "${1:-build}" in
     "$ZENSICAL" serve -f zensical.yml "${@:2}"
     ;;
   *)
-    echo "usage: [DOC_CSS=on|off] $0 build | serve [zensical options]" >&2
+    echo "usage: [DOC_CSS=full|palette|none] $0 build | serve [zensical options]" >&2
     exit 2
     ;;
 esac
