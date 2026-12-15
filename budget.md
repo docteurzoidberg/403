@@ -52,13 +52,14 @@ Suivi des dépenses par phase.
 | 2026-07-24 | Platine USB Thlevel 12V — double chargeur PD 45W + QC3.0 18W + voltmètre LED + interrupteur (Amazon B0CCHRS8T3) | 18.99 | Réel | ✅ Payé |
 | 2026-08-01 | Store Gradulux — baie arrière | 121.77 | Réel | ✅ Payé |
 | - | 2 jerricans acier 20L LEADZM + verseurs (Amazon B0BYV78NFL) | 72.99 | Réel | ✅ Reçu |
+| - | 3 chambres à air 195/80-15 valve droite TR13 (45.90 €) + 3 bagues TR13 → trous de jante 16 mm TR15 (2.70 €) — 1 jeu utilisé pour une crevaison, 2 pour le raid | 48.60 | Réel | ✅ Reçu |
 | - | Phares LED rétromod (AliExpress) | - | Prévisionnel | 💭 À renseigner |
 | - | Séparateur cyclonique | - | Prévisionnel | 💭 À renseigner |
 | - | Film teinté (vitres) | - | Prévisionnel | 💭 À renseigner |
 | - | Stickers (Gulf, Camel, Goodyear...) | - | Prévisionnel | 💭 À renseigner |
 | - | Ferry aller (Algésiras → Tanger Med) | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel payé** : 702.64 €
+**Sous-total réel payé** : 751.24 €
 **Prévisionnel** : *(reste à compléter)*
 
 ---
@@ -126,8 +127,8 @@ Suivi des dépenses par phase.
 | Phase | Réel payé (€) | Prévisionnel (€) |
 |---|---|---|
 | 1 - Achat véhicule | 4 582.07 | 0 |
-| 2 - Préparation export | 702.64 | *(reste à compléter)* |
+| 2 - Préparation export | 751.24 | *(reste à compléter)* |
 | 3 - Restauration Maroc | - | *(à renseigner)* |
 | 4 - Préparation raid | 136.49 | 65.64 *(partiel)* |
 | 5 - Raid | 980 | 2 160 *(partiel)* |
-| **TOTAL** | **6 401.20 €** | **2 225.64 € +** |
+| **TOTAL** | **6 449.80 €** | **2 225.64 € +** |
