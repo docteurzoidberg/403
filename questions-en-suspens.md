@@ -19,7 +19,7 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 
 - Référence joints de feux arrière (Serie04) — à trouver avant départ Maroc
 - Jante 5R15 reçue en 16 pouces (inutilisable) — à revendre (pas urgent)
-- Date cible de départ du véhicule vers le Maroc
+- Date cible de départ du véhicule vers le Maroc (venue prévue en avril, jour à fixer)
 - Confirmer avec l'atelier la dispo des bavettes avant/arrière (sinon à acheter en France avant départ)
 - Hébergement sur place pendant la période atelier : où, combien de temps, budget
 - Budget global préparation export (transport véhicule + ferry + hébergement)

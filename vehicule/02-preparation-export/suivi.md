@@ -8,6 +8,12 @@
 
 <!-- Les entrées sont ajoutées en haut du journal, du plus récent au plus ancien. -->
 
+### 2026-12-15 — Venue prévue en avril
+
+Venue de Zoid prévue pour avril.
+
+---
+
 ### 2026-09-28 — Dépose chauffage
 
 **Chauffage** : boîtier de chauffage déposé ✅
