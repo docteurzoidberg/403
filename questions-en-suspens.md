@@ -53,7 +53,7 @@ L'édition 2027 est publiée sur crazy-dust.com (lu le 2026-12-14) : 14 → 21 n
 
 - Composition de l'équipage (co-équipier(s) confirmé(s) ?)
 - Documents complémentaires éventuels exigés par l'orga 2027 (en 2026 : CT + assurance auto ; le site 2027 n'en dit rien — règlement complet à demander pour permis / certif médical / visa)
-- Acompte et échéancier de paiement 2027 (non publiés sur le site)
+- Échéance du solde de l'inscription 2027 (2 150 € restants, acompte de 850 € versé le 2026-12-15)
 
 ## Sponsoring
 

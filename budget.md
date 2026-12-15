@@ -108,15 +108,16 @@ Suivi des dépenses par phase.
 
 | Date | Description | Montant (€) | Type | Statut |
 |---|---|---|---|---|
-| - | Inscription Crazy Dust 2027 | 3 000 | Prévisionnel | 💭 À renseigner |
+| 2026-12-15 | Inscription Crazy Dust 2027 — acompte | 850 | Réel | ✅ Payé |
+| - | Inscription Crazy Dust 2027 — solde (tarif 3 000 € − acompte 850 €) | 2 150 | Prévisionnel | 💭 À renseigner |
 | - | Assurance annulation obligatoire | - | Prévisionnel | 💭 À renseigner |
 | - | Carburant (Maroc + Espagne) | - | Prévisionnel | 💭 À renseigner |
 | - | Péages | - | Prévisionnel | 💭 À renseigner |
 | - | Repas midi + boissons bar bivouac | - | Prévisionnel | 💭 À renseigner |
 | - | Réparations mécaniques éventuelles | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel payé** : -
-**Prévisionnel partiel** : 3 000 € *(reste à compléter)*
+**Sous-total réel payé** : 850 €
+**Prévisionnel partiel** : 2 150 € *(reste à compléter)*
 
 ---
 
@@ -128,5 +129,5 @@ Suivi des dépenses par phase.
 | 2 - Préparation export | 702.64 | *(reste à compléter)* |
 | 3 - Restauration Maroc | - | *(à renseigner)* |
 | 4 - Préparation raid | 12 | 94.53 *(partiel)* |
-| 5 - Raid | - | 3 000 *(partiel)* |
-| **TOTAL** | **5 296.71 €** | **3 094.53 € +** |
+| 5 - Raid | 850 | 2 150 *(partiel)* |
+| **TOTAL** | **6 146.71 €** | **2 244.53 € +** |
