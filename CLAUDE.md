@@ -156,6 +156,13 @@ Plan homepage hero page (implémenté) : [`prompts/1_MKDOCS_HOMEPAGE_PLAN.md`](p
 | Remplacement dynamo → alternateur | `vehicule/fiches/dynamo-alternateur/fiche.md` | Complète |
 | Aménagement galerie de toit | `vehicule/fiches/galerie-toit/fiche.md` | Vide — à compléter |
 | Faisceau accessoires / gadgets | `vehicule/fiches/faisceau-accessoires/fiche.md` | Vide — à compléter |
+| Consoles (haute + centrale, assemblage) | `vehicule/fiches/consoles/fiche.md` | Rédigée le 2026-12-15 |
+| Console haute | `vehicule/fiches/console-haute/fiche.md` | Rédigée le 2026-12-15 |
+| Console centrale | `vehicule/fiches/console-centrale/fiche.md` | Rédigée le 2026-12-15 |
+| Tiroir électrique (tiroir de la console haute) | `vehicule/fiches/tiroir-electrique/fiche.md` | Réécrite le 2026-12-15 |
+
+Les images des fiches consoles, console-haute, console-centrale et tiroir-electrique viennent du skill `/fiche-fusion`
+(cf. [`.claude/skills/fiche-fusion/SKILL.md`](.claude/skills/fiche-fusion/SKILL.md)) : ne pas les retoucher à la main.
 
 ## Faisceau électrique
 

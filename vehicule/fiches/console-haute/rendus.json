@@ -1,0 +1,394 @@
+{
+  "fiche": "console-haute",
+  "document": "console-haute-parametric",
+  "units": "mm",
+  "image": {
+    "width": 1600,
+    "height": 1200,
+    "background": "white",
+    "style": "shaded_visible_edges"
+  },
+  "hide_construction": true,
+  "views": [
+    {
+      "file": "photos/rendu-ensemble.png",
+      "caption": "Console haute sous le tableau de bord, vue depuis le siège (console-haute-parametric v{version})",
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.45,
+          -1,
+          0.5
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": "all",
+        "margin": 1.1
+      }
+    },
+    {
+      "file": "photos/rendu-dessous.png",
+      "caption": "Console haute vue de dessous, comme depuis le siège sous le tableau de bord (console-haute-parametric v{version})",
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.45,
+          -1,
+          -0.55
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": "all",
+        "margin": 1.1
+      }
+    },
+    {
+      "file": "photos/rendu-detail-facade.png",
+      "caption": "Façade du tiroir (klaxon et 3 interrupteurs) et platine USB / allume-cigare (console-haute-parametric v{version})",
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          0,
+          -1,
+          0.15
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": [
+          "tiroir:1/tirroir_facade_boutons_2:1",
+          "platine:1/platine_usb_12v_facade:1"
+        ],
+        "margin": 1.25
+      }
+    },
+    {
+      "file": "photos/rendu-tiroir-sorti.png",
+      "caption": "Tiroir sorti : fusibles et relais accessibles (console-haute-parametric v{version})",
+      "move": [
+        {
+          "occurrence": "tiroir:1",
+          "translate": [
+            0,
+            -160,
+            0
+          ]
+        }
+      ],
+      "camera": {
+        "projection": "perspective",
+        "direction": [
+          -0.45,
+          -1,
+          0.7
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fit": "all",
+        "margin": 1.1
+      }
+    },
+    {
+      "file": "photos/plan-dimensions.png",
+      "caption": "Dimensions de la console haute (console-haute-parametric v{version})",
+      "kind": "plan",
+      "panels": [
+        {
+          "name": "face",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              0,
+              -1,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "fit": "all"
+          },
+          "title": "Face",
+          "cotes": [
+            {
+              "of": "ALL",
+              "axis": "x",
+              "label": "hors tout"
+            },
+            {
+              "of": "ALL",
+              "axis": "z",
+              "label": "hors tout"
+            },
+            {
+              "of": "tiroir:1/tirroir_facade_boutons_2:1",
+              "axis": "x",
+              "label": "façade"
+            },
+            {
+              "of": "platine:1/platine_usb_12v_facade:1",
+              "axis": "z",
+              "label": "platine"
+            }
+          ]
+        },
+        {
+          "name": "profil",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              1,
+              0,
+              0
+            ],
+            "up": [
+              0,
+              0,
+              1
+            ],
+            "fit": "all"
+          },
+          "title": "Profil",
+          "cotes": [
+            {
+              "of": "ALL",
+              "axis": "y",
+              "label": "hors tout"
+            },
+            {
+              "of": "console:1",
+              "axis": "y",
+              "label": "console"
+            },
+            {
+              "of": "console:1/console_corps:1",
+              "axis": "z",
+              "label": "console imprimée"
+            }
+          ]
+        },
+        {
+          "name": "dessous",
+          "camera": {
+            "projection": "orthographic",
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "fit": "all"
+          },
+          "title": "Dessous",
+          "cotes": [
+            {
+              "of": "console:1",
+              "axis": "x",
+              "label": "console"
+            },
+            {
+              "of": "tiroir:1/tiroir_corps:1",
+              "axis": "x",
+              "label": "tiroir"
+            },
+            {
+              "of": "tiroir:1/tiroir_corps:1",
+              "axis": "y",
+              "label": "tiroir"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photos/rendu-eclate.png",
+      "caption": "Vue éclatée de la console haute (console-haute-parametric v{version})",
+      "kind": "exploded",
+      "groups": [
+        {
+          "name": "tôle et logo",
+          "paths": [
+            "tole fond centrale:1",
+            "console-logo-tole:1"
+          ],
+          "offset": [
+            0,
+            0,
+            170
+          ]
+        },
+        {
+          "name": "console",
+          "paths": [
+            "console:1"
+          ],
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "platine USB / 12 V",
+          "paths": [
+            "platine:1"
+          ],
+          "offset": [
+            0,
+            -170,
+            -80
+          ]
+        },
+        {
+          "name": "tiroir",
+          "paths": [
+            "tiroir:1"
+          ],
+          "offset": [
+            0,
+            -230,
+            0
+          ]
+        },
+        {
+          "name": "platine d'équipement",
+          "paths": [
+            "tiroir:1/platine_equipement:1",
+            "tiroir:1/fixation_platine_eq:1"
+          ],
+          "offset": [
+            0,
+            -230,
+            90
+          ]
+        },
+        {
+          "name": "oreilles",
+          "paths": [
+            "tiroir:1/oreilles_prise:1",
+            "tiroir:1/fixation_oreilles:1"
+          ],
+          "offset": [
+            0,
+            -310,
+            0
+          ]
+        },
+        {
+          "name": "façade",
+          "paths": [
+            "tiroir:1/tirroir_facade_boutons_2:1",
+            "tiroir:1/fixation_facade:1"
+          ],
+          "offset": [
+            0,
+            -380,
+            0
+          ]
+        }
+      ],
+      "camera": {
+        "direction": [
+          -0.6,
+          -1,
+          0.55
+        ],
+        "margin": 1.05
+      },
+      "materials": {
+        "petg_noir": {
+          "color": "#161616",
+          "roughness": 0.45
+        },
+        "petg_orange": {
+          "color": "#d4541a",
+          "roughness": 0.4
+        },
+        "tpu_orange": {
+          "color": "#e06a1f",
+          "roughness": 0.7
+        },
+        "alu": {
+          "color": "#c9cbcd",
+          "roughness": 0.3,
+          "metallic": 1.0
+        },
+        "acier_noir_mat": {
+          "color": "#1b1b1b",
+          "roughness": 0.85
+        },
+        "acier": {
+          "color": "#9a9a9a",
+          "roughness": 0.35,
+          "metallic": 1.0
+        },
+        "laiton": {
+          "color": "#b08d57",
+          "roughness": 0.35,
+          "metallic": 1.0
+        },
+        "caoutchouc": {
+          "color": "#232323",
+          "roughness": 0.85
+        },
+        "mug_olive": {
+          "color": "#5a5e32",
+          "roughness": 0.5
+        }
+      },
+      "color_rules": [
+        {
+          "match": "appearance",
+          "pattern": "PETG noir*",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "PETG orange*",
+          "material": "petg_orange"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Aluminum*",
+          "material": "alu"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Steel*",
+          "material": "acier"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Brass*",
+          "material": "laiton"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Platine - plastique noir",
+          "material": "petg_noir"
+        },
+        {
+          "match": "appearance",
+          "pattern": "Platine - caoutchouc",
+          "material": "caoutchouc"
+        }
+      ]
+    }
+  ]
+}
