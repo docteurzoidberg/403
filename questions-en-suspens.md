@@ -16,7 +16,7 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 
 ## Restauration Maroc
 
-- Anneau de remorquage arrière : emplacement à définir (pas d'attelage)
+- Anneau de remorquage arrière : emplacement à définir avec l'atelier (pas d'attelage)
 - Remplacement dynamo → alternateur : décision oui/non — à voir avec l'atelier ; alternateur Valeo 55 A de J7 diesel récupéré, quasiment compatible (successeur direct de la dynamo sur les 403 diesel)
 - Couleur de peinture
 - Mesurer largeur réelle intérieure du pavillon (de bord à bord, point le plus large) — tissu ciel de toit repéré fait 148cm, juste limite si pavillon > 138cm
