@@ -36,7 +36,7 @@ Géré via le skill `/todo` (code : `resto`).
 - ~~[ ] installation snorkel — uniquement si complètement démontable / réversible (nécessite achat d'un capot supplémentaire en France pour ne pas modifier l'original)~~ → séparateur cyclonique retenu
 - [ ] installation séparateur cyclonique (filtration air moteur)
 - [ ] attelage sur mesure (si réalisé, l'anneau remorquage arrière y sera installé)
-- [ ] remplacement dynamo par alternateur ? → [fiche technique](../fiches/dynamo-alternateur/fiche.md)
+- [ ] remplacement dynamo par alternateur ? → [fiche technique](../fiches/dynamo-alternateur/fiche.md) — alternateur de J7 diesel récupéré (2026-12-15), irait très bien
 - [ ] fiabilisation / amélioration ventilation du radiateur
 - [ ] Support pour plaques de désensablage (optionnel — décision sur place selon fixation galerie vs support dédié)
 
