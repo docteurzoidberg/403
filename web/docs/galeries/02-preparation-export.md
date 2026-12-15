@@ -17,3 +17,10 @@
 
 ![Store Gradulux et plaque arrière Maillefaud posés](../vehicule/02-preparation-export/photos/store-gradulux-plaque-arriere.png)
 *Store Gradulux baie arrière + plaque d'immatriculation Maillefaud posés*
+
+## Consoles
+
+Photos de la fabrication de la console haute, du tiroir électrique et de la console centrale, au fil des travaux. Les
+vues 3D et les cotes sont dans les fiches [Consoles](../vehicule/fiches/consoles/fiche.md),
+[Console haute](../vehicule/fiches/console-haute/fiche.md), [Tiroir électrique](../vehicule/fiches/tiroir-electrique/fiche.md)
+et [Console centrale](../vehicule/fiches/console-centrale/fiche.md).

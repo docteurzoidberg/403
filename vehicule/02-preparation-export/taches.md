@@ -14,10 +14,10 @@ Géré via le skill `/todo` (code : `export`).
 
 - [ ] [Modification faisceau électrique](../fiches/faisceau-modification/fiche.md) — coupe-circuit, redistribution circuits, ajouts accessoires
 
-- [x] Conception console centrale — à fabriquer avant départ (sera garnie par le sellier au Maroc)
-- [x] Console haute
+- [x] Conception console centrale — à fabriquer avant départ (sera garnie par le sellier au Maroc) — voir [Console centrale](../fiches/console-centrale/fiche.md)
+- [x] Console haute — voir [Console haute](../fiches/console-haute/fiche.md) et [Consoles](../fiches/consoles/fiche.md)
 - [ ] Installation et câblage console centrale et console haute dans le véhicule — voir [Modification faisceau](../fiches/faisceau-modification/fiche.md)
-- [x] Fabrication support pour platine USB ✅ — remplacé par la console haute, validé
+- [x] Fabrication support pour platine USB ✅ — remplacé par la [console haute](../fiches/console-haute/fiche.md), validé
 
 ### Logistique
 
