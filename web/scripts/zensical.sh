@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 # Zensical trial: build or serve the site with Zensical instead of MkDocs.
 # Zensical does not follow symlinked folders (docs/vehicule, docs/raid), so
-# docs/ is first copied to .stage/ with every symlink resolved.
+# docs/ is first copied to .stage/ with every symlink resolved, and
+# overrides/ to .stage-overrides/.
 #
-# Usage: scripts/zensical.sh build | serve [zensical options, e.g. -a localhost:8403]
+# extra.css is not listed in zensical.yml: the staged templates load it.
+#   DOC_CSS=on  (default) every page loads extra.css, as with MkDocs
+#   DOC_CSS=off only the home page (hero) loads it, the other pages keep
+#               the bare Zensical theme
+#
+# Usage: [DOC_CSS=on|off] scripts/zensical.sh build | serve [zensical options,
+#        e.g. -a localhost:8403]
 set -euo pipefail
 
 WEB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,8 +23,24 @@ if [[ ! -x "$ZENSICAL" ]]; then
   exit 1
 fi
 
+DOC_CSS="${DOC_CSS:-on}"
+case "$DOC_CSS" in
+  on) CSS_TEMPLATE="main.html" ;;
+  off) CSS_TEMPLATE="home.html" ;;
+  *) echo "zensical.sh: DOC_CSS must be on or off" >&2; exit 2 ;;
+esac
+
 stage() {
-  rsync -a --copy-links --delete docs/ .stage/
+  rsync -a --copy-links --delete --exclude .staged docs/ .stage/
+  rsync -a --delete overrides/ .stage-overrides/
+  cat >> ".stage-overrides/$CSS_TEMPLATE" <<'EOF'
+
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/extra.css' | url }}">
+{% endblock %}
+EOF
+  touch .stage/.staged
 }
 
 case "${1:-build}" in
@@ -28,21 +51,19 @@ case "${1:-build}" in
   serve)
     stage
     # Re-stage when a source changes, so the server sees edits made in
-    # vehicule/, raid/ or budget.md.
+    # vehicule/, raid/, budget.md or overrides/.
     (
       while sleep 2; do
-        if [[ -n "$(find -L docs -newer .stage/.staged -print -quit 2>/dev/null)" ]]; then
+        if [[ -n "$(find -L docs overrides -newer .stage/.staged -print -quit 2>/dev/null)" ]]; then
           stage
-          touch .stage/.staged
         fi
       done
     ) &
     trap 'kill $!' EXIT
-    touch .stage/.staged
     "$ZENSICAL" serve -f zensical.yml "${@:2}"
     ;;
   *)
-    echo "usage: $0 build | serve" >&2
+    echo "usage: [DOC_CSS=on|off] $0 build | serve [zensical options]" >&2
     exit 2
     ;;
 esac

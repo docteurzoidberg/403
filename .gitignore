@@ -31,4 +31,5 @@ web/build/
 # Zensical trial
 web/.venv-zensical/
 web/.stage/
+web/.stage-overrides/
 web/build-zensical/

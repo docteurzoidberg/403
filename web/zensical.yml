@@ -16,7 +16,7 @@ site_dir: build-zensical
 
 theme:
   name: material
-  custom_dir: overrides
+  custom_dir: .stage-overrides
   language: fr
   logo: assets/logo.png
   favicon: assets/favicon.svg
@@ -49,9 +49,6 @@ theme:
     - toc.follow
   icon:
     repo: fontawesome/brands/github
-
-extra_css:
-  - assets/extra.css
 
 extra:
   generator: false
