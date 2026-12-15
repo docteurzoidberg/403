@@ -7,8 +7,8 @@ Géré via le skill `/todo` (code : `pieces`).
 
 ### À acheter en France
 
-- [ ] extincteur (obligatoire pour le raid)
-- [ ] support rapide extincteur — fixation à dégagement rapide (type Jeep/JK), pour l'extincteur NOS DIY sur le tunnel de transmission — [Amazon](https://www.amazon.fr/gp/product/B0BYW5TZ6S/) — 28,89 €
+- [x] extincteur (obligatoire pour le raid)
+- [x] support rapide extincteur — fixation à dégagement rapide (type Jeep/JK), pour l'extincteur NOS DIY sur le tunnel de transmission — [Amazon](https://www.amazon.fr/gp/product/B0BYW5TZ6S/) — 28,89 €
   ![Support rapide extincteur](photos/support-extincteur-rapide.png)
 - [ ] pelle de sable "type Jeep" — pelle acier pliante MFH Type I, coloris OD Green (kaki) — [Amazon](https://www.amazon.fr/gp/product/B06WVYMKC5/) — 19,75 €
   ![Pelle de sable type Jeep kaki](photos/pelle-sable-jeep.png)

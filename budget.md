@@ -95,12 +95,12 @@ Suivi des dépenses par phase.
 | - | Batterie autonome EcoFlow | - | Prévisionnel | 💭 À renseigner |
 | - | Pelle de sable type Jeep (Amazon B06WVYMKC5) | 19.75 | Prévisionnel | 💭 À acheter |
 | - | Support de pelle galerie ×2 (Amazon B0DRCYJFHH) | 12.99 | Prévisionnel | 💭 À acheter |
-| - | Support rapide extincteur (Amazon B0BYW5TZ6S) | 28.89 | Prévisionnel | 💭 À acheter |
+| - | Support rapide extincteur (Amazon B0BYW5TZ6S) | 28.89 | Réel | ✅ Payé |
 | - | Sangle cinétique de remorquage VEVOR (Amazon B0FG7QL486) | 32.90 | Prévisionnel | 💭 À acheter |
 | - | GPS / roadbook (si non fourni orga) | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel payé** : 107.60 €
-**Prévisionnel partiel** : 94.53 € *(reste à compléter)*
+**Sous-total réel payé** : 136.49 €
+**Prévisionnel partiel** : 65.64 € *(reste à compléter)*
 
 ---
 
@@ -128,6 +128,6 @@ Suivi des dépenses par phase.
 | 1 - Achat véhicule | 4 582.07 | 0 |
 | 2 - Préparation export | 702.64 | *(reste à compléter)* |
 | 3 - Restauration Maroc | - | *(à renseigner)* |
-| 4 - Préparation raid | 107.60 | 94.53 *(partiel)* |
+| 4 - Préparation raid | 136.49 | 65.64 *(partiel)* |
 | 5 - Raid | 980 | 2 160 *(partiel)* |
-| **TOTAL** | **6 372.31 €** | **2 254.53 € +** |
+| **TOTAL** | **6 401.20 €** | **2 225.64 € +** |
