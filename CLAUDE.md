@@ -17,7 +17,7 @@ Surnom du projet : **la Crazy 403**.
 *Mis à jour le 2026-12-14.*
 
 - Véhicule : récupéré, à la maison depuis le 2026-07-10 ; préparation export en cours (voir son `suivi.md`)
-- Raid : édition 2027 publiée (14 au 21 novembre 2027) ; inscription pas encore faite
+- Raid : édition 2027 publiée (14 au 21 novembre 2027) ; inscription faite (2026-12-15)
 - Sponsoring : dossiers rédigés (générique et Norauto), rien d'envoyé
 
 ## Agents du projet
