@@ -20,7 +20,7 @@ Deux passionnés de mécanique qui se retrouvent autour d'une idée simple et un
 
 Zoid, c'est le genre de type qui ne peut pas voir une vieille mécanique sans vouloir la faire tourner. Un J7 dans le garage, des tracteurs anciens, un Solex dans un coin, et maintenant une 403 Break. La mécanique française des années 50-60, c'est une religion. Zill, le copilote, partage la même passion de l'aventure et du débrouillage.
 
-Le **Crazy Dust**, c'est le raid qui nous correspond : pas d'élitisme, pas de budget démesuré, juste une voiture qui a du caractère, deux gars qui ont envie d'aventure, et 2700 km de Maroc devant eux. Si ça casse, on répare. C'est notre premier raid ensemble, et on veut le faire bien — avec une vraie préparation, un vrai suivi, et une belle histoire à raconter.
+Le **Crazy Dust**, c'est le raid qui nous correspond : pas d'élitisme, pas de budget démesuré, juste une voiture qui a du caractère, deux gars qui ont envie d'aventure, et près de 2 000 km de Maroc devant eux. Si ça casse, on répare. C'est notre premier raid ensemble, et on veut le faire bien — avec une vraie préparation, un vrai suivi, et une belle histoire à raconter.
 
 ---
 
@@ -80,7 +80,7 @@ Emplacements disponibles sur la 403 (hors zones réservées organisateur) :
 ## 4. Pourquoi nous sponsoriser ?
 
 - Associer votre marque à une aventure humaine, authentique et solidaire
-- Visibilité sur ~2700 km de route et piste au Maroc
+- Visibilité sur près de 2 000 km de route et piste au Maroc
 - Contenu original et durable (photos/vidéos partagés longtemps après le raid)
 - Valeurs fortes : audace, persévérance, solidarité, dépassement de soi
 - **Si association loi 1901** : déduction fiscale jusqu'à 60 % du montant versé

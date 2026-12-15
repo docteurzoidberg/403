@@ -113,7 +113,7 @@ Suivi des dépenses par phase.
 | - | Inscription Crazy Dust 2027 — solde (tarif 3 000 € − acompte 840 €) | 2 160 | Prévisionnel | 💭 À renseigner |
 | - | Carburant (Maroc + Espagne) | - | Prévisionnel | 💭 À renseigner |
 | - | Péages | - | Prévisionnel | 💭 À renseigner |
-| - | Repas midi + boissons bar bivouac | - | Prévisionnel | 💭 À renseigner |
+| - | Repas midi, dîner de l'étape marathon + boissons | - | Prévisionnel | 💭 À renseigner |
 | - | Réparations mécaniques éventuelles | - | Prévisionnel | 💭 À renseigner |
 
 **Sous-total réel payé** : 980 €

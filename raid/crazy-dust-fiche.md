@@ -1,7 +1,7 @@
 # Fiche — Raid Crazy Dust
 
 **Source :** [crazy-dust.com](https://crazy-dust.com) (+ owaka.com pour l'édition 2026)  
-**Dernière mise à jour :** 2026-12-14 (site de l'édition 2027 lu le 2026-12-14)  
+**Dernière mise à jour :** 2026-12-15 (site de l'édition 2027 relu le 2026-12-15)  
 **Éditions :** 2026 (1ère édition, données gardées comme référence) · **2027 (2e édition, publiée — celle du projet 403)**
 
 ---
@@ -155,7 +155,7 @@ La distance dépend de l'édition : ~2 700 km en 2026, « près de 2 000 km » a
 
 ### Équipements nécessaires (« le kit de survie »)
 
-- 2 pneus de rechange
+- *Pas repris sur le site 2027 :* 2 pneus de rechange
 - Jerrycan 10 L (×1 diesel / ×2 essence)
 - Trousse à outils + trousse de premiers secours
 - Tente et matériel de camping (bivouacs)
@@ -307,4 +307,4 @@ Le site 2027 ne dit pas si ce kit est obligatoire ou recommandé, ni s'il y a un
 - Véhicule : **Peugeot 403 Break** — catégorie **Autos (2RM)** — engagement véhicule 950 € (2027)
 - Obligation minimum : pneus All Terrain ✓ (General Grabber AT3 montés le 2026-09-23), ski de protection carter et anneaux de remorquage (prévus à l'atelier au Maroc)
 - Édition visée : **Crazy Dust 2027, 14 → 21 novembre 2027**
-- ⚠️ Tarif préférentiel **3 000 €** si inscription avant le **31/12/2026** (puis 3 100 € jusqu'au 31/03/2027, 3 250 € ensuite) — clôture le 30/09/2027
+- ✅ **Inscrits le 2026-12-15** au tarif préférentiel de **3 000 €** — acompte de 980 € versé (dont 140 € d'assurance annulation, en option), solde de 2 160 € à régler (échéance non connue)
