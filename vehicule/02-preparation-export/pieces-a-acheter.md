@@ -23,7 +23,7 @@ Géré via le skill `/todo` (code : `pieces`).
 - [x] 4 pneus route provisoires (contrôle technique + roulage en attendant les pneus raid) — **Nankang Econex NA-1 165/80R15 87T** (tourisme été) — 57 €/pièce — [allopneus.com](https://www.allopneus.com/produit/pneu-auto/nankang/tourisme-ete/econex-na-1/165-80r15-87t/0004280184) ✅ commandés 2026-05-29, montés avec chambres à air 2026-06-26
 - [x] 2 pneus tout terrain pour roues de secours — **General Grabber AT3 195/80R15** ✅ commandés 2026-05-29, montés avec chambres à air 2026-06-26
 - [x] 4 pneus tout terrain raid (pour les 4 roues du véhicule) — **General Grabber AT3 195/80R15** ✅ commandés 2026-07-26, montés 2026-09-23
-- [ ] jeu de chambres à air (2) — pour les roues raid
+- [x] jeu de chambres à air (2) — pour les roues raid
 - [x] manilles de remorquage (2) — VEVOR D-ring 3/4" (19 mm), acier allié, résistance à la rupture 28,5 t, axe fileté 22 mm, avec isolateurs + rondelles — [Amazon](https://www.amazon.fr/dp/B0D7VV8HRT) — 13,90 € ✅ reçues
   ![Manilles de remorquage VEVOR 3/4" — lot de 2](photos/manilles-remorquage-vevor.jpg)
 - [x] jerricans 20L (2) — LEADZM acier, coloris vert, avec 2 verseurs flexibles + valve, étanche norme UN, compatible diesel/essence/kérosène — [Amazon](https://www.amazon.fr/dp/B0BYV78NFL) — 72,99 € ✅ reçus
