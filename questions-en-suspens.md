@@ -51,7 +51,6 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 
 L'édition 2027 est publiée sur crazy-dust.com (lu le 2026-12-14) : 14 → 21 novembre 2027, 3 250 € par équipage (3 000 € jusqu'au 31/12/2026, 3 100 € jusqu'au 31/03/2027), clôture des inscriptions le 30/09/2027 — détail dans [`raid/crazy-dust-fiche.md`](raid/crazy-dust-fiche.md).
 
-- Composition de l'équipage (co-équipier(s) confirmé(s) ?)
 - Documents complémentaires éventuels exigés par l'orga 2027 (en 2026 : CT + assurance auto ; le site 2027 n'en dit rien — règlement complet à demander pour permis / certif médical / visa)
 - Échéance du solde de l'inscription 2027 (2 160 € restants ; acompte de 980 € versé le 2026-12-15, dont 140 € d'assurance annulation)
 

@@ -30,7 +30,7 @@ Le **Crazy Dust**, c'est le raid qui nous correspond : pas d'élitisme, pas de b
 - **Né en** : 1984
 - **Profil** : Passionné de vieille mécanique française — J7, tracteurs anciens, Solex. Toujours partant pour une aventure loufoque. Tomber en panne ne lui fait pas peur.
 
-### Copilote — William "Zill"
+### Copilote — Zill
 - **Né en** : 1995 *(à confirmer)*
 - **Profil** : Mécanicien dans l'âme, fan de vieilles françaises, débrouillard.
 

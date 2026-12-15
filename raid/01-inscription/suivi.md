@@ -1,6 +1,6 @@
 # Inscription — Crazy Dust 2027
 
-**Statut** : ⏳ À venir
+**Statut** : ✅ Faite
 
 ---
 

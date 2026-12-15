@@ -30,7 +30,7 @@ Né en 1984. Passionné de vieille mécanique française depuis toujours — un 
     📷 Portrait Zoid
 
 
-**William — "Zill" — Copilote**
+**Zill — Copilote**
 Né en 1995 *(à confirmer)*. Mécanicien dans l'âme, fan de vieilles françaises, débrouillard. Le genre de copilote qui trouve une solution avant même que le problème soit fini d'expliquer.
 
 !!! note "Photo à venir"
