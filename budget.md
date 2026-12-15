@@ -85,7 +85,7 @@ Suivi des dépenses par phase.
 
 | Date | Description | Montant (€) | Type | Statut |
 |---|---|---|---|---|
-| - | Extincteur (obligatoire raid) | - | Prévisionnel | 💭 À renseigner |
+| 2026-12-15 | Extincteur « NOS » (obligatoire raid) — livraison comprise | 95.60 | Réel | ✅ Payé |
 | - | Plaques de désensablage | - | Prévisionnel | 💭 À renseigner |
 | - | Compresseur 12V DIY (kit KEUPOK + composants) | - | Prévisionnel | 💭 À renseigner |
 | 2026-07-26 | Canard oscillant rétroviseur — décoration suspendue intérieur | 12 | Réel | ✅ Payé |
@@ -99,7 +99,7 @@ Suivi des dépenses par phase.
 | - | Sangle cinétique de remorquage VEVOR (Amazon B0FG7QL486) | 32.90 | Prévisionnel | 💭 À acheter |
 | - | GPS / roadbook (si non fourni orga) | - | Prévisionnel | 💭 À renseigner |
 
-**Sous-total réel payé** : 12 €
+**Sous-total réel payé** : 107.60 €
 **Prévisionnel partiel** : 94.53 € *(reste à compléter)*
 
 ---
@@ -128,6 +128,6 @@ Suivi des dépenses par phase.
 | 1 - Achat véhicule | 4 582.07 | 0 |
 | 2 - Préparation export | 702.64 | *(reste à compléter)* |
 | 3 - Restauration Maroc | - | *(à renseigner)* |
-| 4 - Préparation raid | 12 | 94.53 *(partiel)* |
+| 4 - Préparation raid | 107.60 | 94.53 *(partiel)* |
 | 5 - Raid | 980 | 2 160 *(partiel)* |
-| **TOTAL** | **6 276.71 €** | **2 254.53 € +** |
+| **TOTAL** | **6 372.31 €** | **2 254.53 € +** |
