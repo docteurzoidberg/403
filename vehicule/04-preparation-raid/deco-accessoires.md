@@ -94,3 +94,5 @@ Statuts : 💡 idée | ✅ retenu | ❌ écarté | 🛒 commandé/en cours
 ## Autres
 
 <!-- tout ce qui rentre pas dans les catégories ci-dessus -->
+
+- 💡 **Rétroprojecteur + écran** — pour une séance ciné dans le désert pendant le raid
