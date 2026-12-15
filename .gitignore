@@ -24,3 +24,6 @@ web/build/
 # Electrical harness: local archive of Volt's work (openclaw), never versioned
 /electricite/archive/
 /electricite/.venv/
+
+# fiche-fusion skill: machine paths (scene .blend)
+.claude/skills/fiche-fusion/local.json
