@@ -15,6 +15,8 @@ Géré via le skill `/todo` (code : `pieces`).
 - [ ] sangle cinétique de remorquage — VEVOR 76,2 mm × 6,1 m, résistance 36 000 lbs (~16 t), gaines de protection + 2 manilles D-ring 19 mm + sac — [Amazon](https://www.amazon.fr/gp/product/B0FG7QL486/) — 32,90 €
   ![Kit sangle cinétique de remorquage VEVOR](photos/sangle-cinetique-remorquage.png)
 - [ ] crochets de remorquage — à adapter/souder sur le véhicule à l'atelier Maroc — diamètre mini 24.5 mm (compatibles manilles VEVOR 3/4" déjà reçues)
+- [ ] tente bivouac — servira aussi pour le trajet de préparation au Maroc
+- [ ] duvet bivouac — servira aussi pour le trajet de préparation au Maroc
 - [x] support téléphone voiture magnétique Yianerm — ventouse aimant fort, bras télescopique réglable ✅ commandé 2026-07-24, reçu (2026-08-21)
 - [x] platine USB encastrable (pour installation habitacle) — [Amazon - Thlevel chargeur USB + voltmètre + interrupteur](https://www.amazon.fr/Thlevel-Chargeur-Voltm%C3%A8tre-Num%C3%A9rique-Interrupteur/dp/B0CCHRS8T3) (prise allume-cigare intégrée) ✅ commandée 2026-07-24, reçue (2026-08-21)
 - [x] clignotant AV manquant — paire de cabochons + platine + cerclage chromé — [LBC Mur-sur-Allier](https://www.leboncoin.fr/ad/equipement_auto/3187769939) ✅ commandés 2026-06-03, montés 2026-06-26
