@@ -26,7 +26,7 @@
 | Puissance fiscale | 7 CV |
 | Puissance DIN | 50 ch |
 | État | Non endommagé |
-| Contrôle technique | À refaire |
+| Contrôle technique | Fait avant la vente |
 | Permis requis | Oui |
 
 ### Offre

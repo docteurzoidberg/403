@@ -16,7 +16,7 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 
 ## Restauration Maroc
 
-- Attelage sur mesure : décision oui/non (conditionne l'emplacement de l'anneau de remorquage arrière)
+- Anneau de remorquage arrière : emplacement à définir (pas d'attelage)
 - Remplacement dynamo → alternateur : décision oui/non — à voir avec l'atelier ; alternateur Valeo 55 A de J7 diesel récupéré, quasiment compatible (successeur direct de la dynamo sur les 403 diesel)
 - Couleur de peinture
 - Mesurer largeur réelle intérieure du pavillon (de bord à bord, point le plus large) — tissu ciel de toit repéré fait 148cm, juste limite si pavillon > 138cm
@@ -25,7 +25,6 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 - Choix tissu / matériau garnitures de portes : pas de décision prise
 - Ski protection carter : matériau, épaisseur, design
 - Fiabilisation ventilation radiateur : approche retenue (ventilateur additionnel, autre ?)
-- Sur-ailes boulonnées (démontables) : décision oui/non — permettrait de monter des 6J ET0/ET+20 + 195/80R15 pour le raid, en remontant les jantes 5J d'origine pour le CT (à prévoir avec l'artisan carrossier au Maroc)
 
 ## Préparation raid (véhicule)
 
