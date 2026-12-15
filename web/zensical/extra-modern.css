@@ -86,3 +86,9 @@
   padding-bottom: 0.3em;
   margin-top: 2em;
 }
+
+/* The logo is black on transparent: in dark mode the modern header has the
+   page background, so turn it sand colored. */
+[data-md-color-scheme="slate"] .md-logo img {
+  filter: invert(1) sepia(0.35) brightness(0.95);
+}

@@ -30,10 +30,11 @@ case "$DOC_CSS" in
   *) echo "zensical.sh: DOC_CSS must be full, palette or none" >&2; exit 2 ;;
 esac
 
-# Append a styles block loading the given stylesheet to a staged template.
+# Append a styles block loading the given stylesheet to a template in the
+# overrides build folder.
 add_css() {
   local template="$1" css="$2"
-  cat >> ".stage-overrides/$template" <<EOF
+  cat >> ".stage-overrides.tmp/$template" <<EOF
 
 {% block styles %}
   {{ super() }}
@@ -42,10 +43,13 @@ add_css() {
 EOF
 }
 
+# Only files whose content changed are rewritten (rsync --checksum): touching
+# the templates makes the Zensical server restart, and fail to bind its port.
 stage() {
   rsync -a --copy-links --delete --exclude .staged --exclude assets/extra-modern.css docs/ .stage/
-  cp zensical/extra-modern.css .stage/assets/extra-modern.css
-  rsync -a --delete overrides/ .stage-overrides/
+  rsync -a --checksum zensical/extra-modern.css .stage/assets/extra-modern.css
+  rm -rf .stage-overrides.tmp
+  cp -r overrides .stage-overrides.tmp
   case "$DOC_CSS" in
     full) add_css main.html assets/extra.css ;;
     palette)
@@ -54,6 +58,8 @@ stage() {
       ;;
     none) add_css home.html assets/extra.css ;;
   esac
+  rsync -r --checksum --delete .stage-overrides.tmp/ .stage-overrides/
+  rm -rf .stage-overrides.tmp
   touch .stage/.staged
 }
 

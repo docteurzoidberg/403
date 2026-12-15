@@ -32,4 +32,5 @@ web/build/
 web/.venv-zensical/
 web/.stage/
 web/.stage-overrides/
+web/.stage-overrides.tmp/
 web/build-zensical/
