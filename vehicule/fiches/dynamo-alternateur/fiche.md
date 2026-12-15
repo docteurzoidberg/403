@@ -132,5 +132,5 @@ L'installation conserve l'ensemble du câblage d'origine. Retour à la dynamo po
 
 - Mécanique moteur identique à la 203 — montage directement transposable
 - Le rapport d'entraînement DN80 est à vérifier selon le diamètre de la poulie vilebrequin de la 403 (peut différer selon version et année)
-- Alternateur de **J7 diesel** récupéré (2026-12-15) — candidat pour remplacer la dynamo
+- Alternateur de **J7 diesel** récupéré (2026-12-15) — **Valeo 55 A** — candidat pour remplacer la dynamo (photos à venir)
 - Alternative clé en main : **"fausse dynamo" CiPeRe** (ref. 71430/71431) — alternateur moderne dans un carter identique à la dynamo d'origine, 50 A, ~1 250 € (aucun support à fabriquer)
