@@ -3,7 +3,7 @@
 # Zensical does not follow symlinked folders (docs/vehicule, docs/raid), so
 # docs/ is first copied to .stage/ with every symlink resolved.
 #
-# Usage: scripts/zensical.sh build | serve
+# Usage: scripts/zensical.sh build | serve [zensical options, e.g. -a localhost:8403]
 set -euo pipefail
 
 WEB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,7 +23,7 @@ stage() {
 case "${1:-build}" in
   build)
     stage
-    "$ZENSICAL" build --clean -f zensical.yml
+    "$ZENSICAL" build --clean -f zensical.yml "${@:2}"
     ;;
   serve)
     stage
@@ -39,7 +39,7 @@ case "${1:-build}" in
     ) &
     trap 'kill $!' EXIT
     touch .stage/.staged
-    "$ZENSICAL" serve -f zensical.yml
+    "$ZENSICAL" serve -f zensical.yml "${@:2}"
     ;;
   *)
     echo "usage: $0 build | serve" >&2
