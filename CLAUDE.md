@@ -161,8 +161,8 @@ seule** — ne jamais déplacer ou réécrire ces fichiers pour les besoins du s
   journaux, listes, menu). Il tourne aussi dans le hook `pre-push`, le déploiement GitHub et `publish-403` ; une
   erreur bloque la publication, un avertissement non. `--external` teste en plus les liens vers d'autres sites.
 - **Aperçu des liens** (Discord, réseaux sociaux) : balises `og:`/`twitter:` dans `web/overrides/main.html`, même
-  titre, description et image sur toutes les pages ; l'image `web/docs/assets/og-card.jpg` (1200 × 630, texte centré
-  pour le recadrage carré des petits aperçus) se refait avec `python3 web/scripts/make-share-card.py`.
+  titre, description et image sur toutes les pages ; l'image `web/docs/assets/og-card.jpg` (1200 × 630 ; voiture et texte
+  dans le carré central, que gardent les petits aperçus) se refait avec `python3 web/scripts/make-share-card.py`.
 - **Galeries** : `web/docs/galeries/<phase>.md` listent les photos à la main (image + légende en italique) ; une
   nouvelle photo de phase à montrer s'y ajoute.
 - `web/docs/fiches-techniques.md` : page des cartes de fiches (liste de liens, le script ajoute image et résumé lus

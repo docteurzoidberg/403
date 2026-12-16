@@ -14,12 +14,14 @@ Usage: python3 web/scripts/make-share-card.py
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 WEB = Path(__file__).resolve().parent.parent
 PHOTO = WEB / "docs/assets/ia-concept-01.png"
 OUT = WEB / "docs/assets/og-card.jpg"
 SIZE = (1200, 630)
+PHOTO_HEIGHT = 560   # the whole car fits in the central 630 x 630 square
+CAR_CENTRE = 0.49    # horizontal centre of the car in the photo, 0 to 1
 
 FONT_CACHE = Path.home() / ".cache/crazy-403-fonts"
 FONTS = {
@@ -53,13 +55,28 @@ def spaced(draw, xy, text, fnt, fill, spacing):
 
 
 def main():
-    # The photo, full bleed, cropped around the car
+    # Small previews crop the card to its central square: the photo is scaled
+    # so that the whole car fits in it, and the rest of the card is the same
+    # photo, blurred and darkened, behind it
     photo = Image.open(PHOTO).convert("RGB")
     scale = max(SIZE[0] / photo.width, SIZE[1] / photo.height)
-    photo = photo.resize((round(photo.width * scale), round(photo.height * scale)), Image.LANCZOS)
-    left = round((photo.width - SIZE[0]) * 0.62)
-    top = round((photo.height - SIZE[1]) * 0.55)
-    card = photo.crop((left, top, left + SIZE[0], top + SIZE[1]))
+    back = photo.resize((round(photo.width * scale), round(photo.height * scale)), Image.LANCZOS)
+    left, top = (back.width - SIZE[0]) // 2, (back.height - SIZE[1]) // 2
+    back = back.crop((left, top, left + SIZE[0], top + SIZE[1])).filter(ImageFilter.GaussianBlur(28))
+    card = ImageEnhance.Brightness(back).enhance(0.42)
+
+    height = PHOTO_HEIGHT
+    front = photo.resize((round(photo.width * height / photo.height), height), Image.LANCZOS)
+    x_front = round(SIZE[0] / 2 - front.width * CAR_CENTRE)
+    mask = Image.new("L", front.size, 255)
+    pixels = mask.load()
+    feather = 170
+    for x in range(front.width):
+        edge = min(x, front.width - 1 - x)
+        value = 255 if edge >= feather else round(255 * (edge / feather) ** 1.5)
+        for y in range(front.height):
+            pixels[x, y] = value
+    card.paste(front, (x_front, 0), mask)
 
     # A dark veil rising from the bottom, under the text
     veil = Image.new("L", SIZE)
