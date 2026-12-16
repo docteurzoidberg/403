@@ -98,7 +98,6 @@ web/                              → sous-dossier du projet : site Zensical
 
 plans/                            → LOCAL, non versionné : études et plans de travail (format commun du skill etude-plan),
                                     journal.md, plans finis dans history/
-prompts/                          → LOCAL, non versionné : anciens briefs
 ```
 
 ## Listes de travail
@@ -187,12 +186,9 @@ rendue via un template HTML dédié `web/overrides/home.html`.
 
 ### Plans et briefs
 
-`plans/` et `prompts/` restent **en local** : ignorés par git, ils ne partent plus sur GitHub (décision du
-2026-12-16 ; `web/scripts/check.py` refuse le push si un de leurs fichiers est versionné).
-
-Historique, du temps de MkDocs : brief d'implémentation phase 1 [`prompts/0_MKDOCS_PLAN.md`](prompts/0_MKDOCS_PLAN.md).
-
-Plan homepage hero page (implémenté) : [`prompts/1_MKDOCS_HOMEPAGE_PLAN.md`](prompts/1_MKDOCS_HOMEPAGE_PLAN.md).
+`plans/` reste **en local** : ignoré par git, il ne part pas sur GitHub et a été retiré de tout l'historique le
+2026-12-16, avec l'ancien dossier de briefs `prompts/` (supprimé). `web/scripts/check.py` refuse le push si un fichier
+de `plans/` ou `prompts/` est versionné.
 
 ## Méthode de travail
 
