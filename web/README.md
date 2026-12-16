@@ -34,16 +34,34 @@ bash web/scripts/site.sh build                     # site dans web/build/
 
 En `serve`, le script relance Zensical quand il s'arrête (il le fait quand la config ou un template change).
 
+## Vérification du contenu
+
+`scripts/check.py` (Python seul, sans le venv) vérifie le dépôt avant publication :
+
+- **bloque** : secrets (identifiant Discord, jeton, clé, adresse IP locale, chemin `/home/…`), fichier versionné
+  dans `plans/` ou `prompts/` (ils restent en local), lien ou image cassé dans une page du site (fichier absent,
+  dossier sans page, fichier exclu du site, ancre `#…` absente), budget faux (montant, statut, sous-totaux,
+  récapitulatif) ;
+- **prévient** : entrée de journal sans date ou mal rangée, item de liste sans case, page publiée hors du menu.
+
+```bash
+python3 web/scripts/check.py              # fichiers sur le disque
+python3 web/scripts/check.py --rev HEAD   # fichiers du dernier commit
+python3 web/scripts/check.py --external   # teste aussi les liens vers d'autres sites (avertissements)
+```
+
+Il tourne dans le hook `pre-push`, dans le déploiement GitHub et dans `publish-403` (Lucien).
+
 ## Hook git `pre-push`
 
 Installé par `scripts/setup-hooks.sh` (symlink vers `web/scripts/hooks/pre-push`).
-Avant chaque `git push`, le hook construit le site et **refuse le push** si le build échoue. Le venv doit exister
+Avant chaque `git push`, le hook lance `check.py` sur chaque commit poussé, puis construit le site, et **refuse le push** si l'un des deux échoue. Le venv doit exister
 sous `web/.venv/`.
 
 ## Déploiement
 
 `.github/workflows/deploy.yml` : à chaque push sur `main`, GitHub Actions installe `requirements.txt`, lance
-`scripts/site.sh build` et publie `web/build/` sur la branche `gh-pages` (GitHub Pages).
+`scripts/check.py` puis `scripts/site.sh build` et publie `web/build/` sur la branche `gh-pages` (GitHub Pages).
 
 ## Structure
 
@@ -66,6 +84,7 @@ web/
 │                         extra.css (accueil), extra-modern.css et .js (toutes les pages)
 └── scripts/
     ├── site.sh         → build / serve
+    ├── check.py        → vérification du contenu avant publication
     ├── setup-hooks.sh  → installe les hooks git (idempotent)
     └── hooks/
         └── pre-push    → build, bloque le push si KO

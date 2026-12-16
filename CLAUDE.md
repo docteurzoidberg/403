@@ -128,6 +128,9 @@ seule** — ne jamais déplacer ou réécrire ces fichiers pour les besoins du s
   en grille, bandeaux de phase, frise des journaux, barres de progression, tableau de bord du budget, cartes des
   fiches, pied de page) et `web/docs/assets/extra-modern.js`, qui construit ces éléments dans le navigateur à partir
   des pages telles qu'elles sont écrites : les sources n'ont rien de particulier à contenir.
+- **Vérifier avant de pousser : `python3 web/scripts/check.py`** (secrets, liens et images des pages, budget,
+  journaux, listes, menu). Il tourne aussi dans le hook `pre-push`, le déploiement GitHub et `publish-403` ; une
+  erreur bloque la publication, un avertissement non. `--external` teste en plus les liens vers d'autres sites.
 - `web/docs/fiches-techniques.md` : page des cartes de fiches (liste de liens, le script ajoute image et résumé lus
   dans chaque fiche). Une nouvelle fiche s'ajoute à cette liste **et** au menu de `zensical.yml`.
 

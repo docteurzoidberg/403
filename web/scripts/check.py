@@ -354,7 +354,7 @@ def check_external(external_links, report):
 
 
 SECRETS = [
-    (r"(?<![\w.])\d{17,20}(?![\w.])", "a Discord id (17-20 digits)"),
+    (r"(?<![\w.])\d{17,20}(?!\w|\.\d)", "a Discord id (17-20 digits)"),
     (r"[MN][A-Za-z\d_-]{23,25}\.[\w-]{6}\.[\w-]{27,}", "a Discord bot token"),
     (r"discord(?:app)?\.com/api/webhooks/", "a Discord webhook"),
     (r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}", "a GitHub token"),
