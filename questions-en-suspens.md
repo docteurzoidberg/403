@@ -32,7 +32,7 @@ Une question résolue est retirée de la liste (pas de case à cocher).
 - CB radio : fournie par l'orga Crazy Dust ou à la charge du participant ? (2027 : location VHF en option chez l'orga, 80 € + caution 100 €)
 - Si à notre charge : démarche ANRT (mail autorisation@anrt.ma) — à faire à quelle date ?
 - Plaques de désensablage : fixation sur galerie ou support dédié (décision finale sur place)
-- Batterie nomade : choix du modèle (étude en cours le 2026-12-16 : classe 1 kWh LFP, charge sur la dynamo plafonnée à 8 A par un câble dédié tiré du faisceau ; DJI Power 1000 Mini recommandée, Jackery Explorer 1000 v2 moins chère)
+- Batterie nomade : choix entre Bluetti Elite 100 V2 (entrée XT60, ≈ 8,5 A sous 12 V, 499 €) et Jackery Explorer 1000 v2 (recharge + glacière documentée, connecteur DC8020 sans verrou) — étude du 2026-12-16 : 1 kWh LFP, charge sur la dynamo plafonnée à 8 A par un câble dédié tiré du faisceau ; DJI Power 1000 Mini écartée (un seul port SDC)
 - Glacière : sur la batterie nomade (décidé le 2026-12-16, si elle se charge en l'alimentant) — consommation de la glacière à relever ; avec la DJI Power 1000 Mini, un seul port SDC pour la charge voiture et la sortie 12 V : charger par l'USB-C ou brancher la glacière sur l'USB-C en 12 V
 - Compresseur DIY : volume de la cuve (contenance extincteur), pression de consigne, référence compresseur de base, implantation sur le véhicule
 - Faisceau gadgets : emplacement du coupe-circuit batterie, qui fixe les longueurs des câbles batterie → busbar → porte-fusible → coupe-circuit (à déterminer)
