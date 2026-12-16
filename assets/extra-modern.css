@@ -1,0 +1,1143 @@
+/* Site look on the Zensical "modern" layout. Starts with the colors and title
+   fonts taken from extra.css (its lines 1-85, none of its layout rules), then
+   the finishing touches of every page and the home page sections. extra.css
+   is loaded by the home page only, for its hero. */
+
+/* =====================================================================
+   Skin 403 — Mix raid + vintage
+   Palette : sable, cuir, orange brûlé, cognac
+   Typos   : Cormorant Garamond (titres) + Inter (corps) + JetBrains Mono
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+/* ---------- Mode clair : sable + cuir foncé ---------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        #b25a2c;
+  --md-primary-fg-color--light: #c97144;
+  --md-primary-fg-color--dark:  #8a4220;
+  --md-primary-bg-color:        #fbf6e9;
+  --md-primary-bg-color--light: #fbf6e9;
+
+  --md-accent-fg-color:         #8b4f2c;
+  --md-accent-fg-color--transparent: rgba(139, 79, 44, 0.1);
+
+  --md-default-bg-color:           #f3e9d2;
+  --md-default-bg-color--light:    rgba(46, 34, 26, 0.05);
+  --md-default-bg-color--lighter:  rgba(46, 34, 26, 0.025);
+  --md-default-bg-color--lightest: rgba(46, 34, 26, 0.012);
+
+  --md-default-fg-color:           #2e221a;
+  --md-default-fg-color--light:    #4d3a2a;
+  --md-default-fg-color--lighter:  #806a52;
+  --md-default-fg-color--lightest: #d6c6a3;
+
+  --md-code-bg-color: #ece0c2;
+  --md-code-fg-color: #3a2a1c;
+
+  --md-typeset-a-color: #8a4220;
+
+  --md-footer-bg-color:      #2e221a;
+  --md-footer-bg-color--dark: #1c140e;
+}
+
+/* ---------- Mode sombre : cuir noir + sable ---------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        #c46a3a;
+  --md-primary-fg-color--light: #d9824f;
+  --md-primary-fg-color--dark:  #8a4220;
+  --md-primary-bg-color:        #1c1612;
+
+  --md-accent-fg-color:         #d9a06b;
+  --md-accent-fg-color--transparent: rgba(217, 160, 107, 0.12);
+
+  --md-default-bg-color:           #1c1612;
+  --md-default-bg-color--light:    rgba(236, 225, 197, 0.05);
+  --md-default-bg-color--lighter:  rgba(236, 225, 197, 0.025);
+  --md-default-bg-color--lightest: rgba(236, 225, 197, 0.012);
+
+  --md-default-fg-color:           #ece1c5;
+  --md-default-fg-color--light:    #c8b994;
+  --md-default-fg-color--lighter:  #8d7b5d;
+  --md-default-fg-color--lightest: #3d3127;
+
+  --md-code-bg-color: #2a211a;
+  --md-code-fg-color: #ece1c5;
+
+  --md-typeset-a-color: #d9a06b;
+}
+
+/* =====================================================================
+   Typographies
+   ===================================================================== */
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+}
+
+.md-typeset h2 {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  padding-bottom: 0.3em;
+  margin-top: 2em;
+}
+
+/* The logo is black on transparent: in dark mode the modern header has the
+   page background, so turn it sand colored. */
+[data-md-color-scheme="slate"] .md-logo img {
+  filter: invert(1) sepia(0.35) brightness(0.95);
+}
+
+/* Bigger logo, as in extra.css (its lines 102-111). */
+.md-header__button.md-logo {
+  margin: 0.2rem 0.4rem 0.2rem 0;
+  padding: 0.2rem;
+}
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 3rem;
+  width: auto;
+}
+
+/* =====================================================================
+   Finishing touches for the modern layout
+   ===================================================================== */
+
+/* ---------- Titles: lining figures, so dates sit on the line ---------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-nav,
+.md-typeset table {
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- h3: Cormorant needs more weight and size to read ---------- */
+.md-typeset h3 {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+/* ---------- Photos (journals, galleries) ---------- */
+.md-typeset a.glightbox > img {
+  border-radius: 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* A photo alone in a journal or a gallery: capped height, the click still
+   opens it full size. */
+.page-journal .md-typeset p > a.glightbox > img,
+.page-gallery .md-typeset p > a.glightbox > img {
+  max-height: 26rem;
+  width: auto;
+  max-width: 100%;
+  box-shadow: 0 0.3rem 1rem rgba(46, 34, 26, 0.18);
+}
+
+/* Runs of photos (built by extra-modern.js): grid of thumbnails */
+.md-typeset .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin: 1.2em 0 1.6em;
+}
+/* In a journal, two or three photos share the whole width */
+.page-journal .md-typeset .photo-grid {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.md-typeset .photo-grid__item {
+  margin: 0;
+}
+.md-typeset .photo-grid__item > a {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.2rem 0.7rem rgba(46, 34, 26, 0.18);
+}
+.md-typeset .photo-grid__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  transition: transform 0.35s ease;
+}
+.md-typeset .photo-grid__item > a:hover img {
+  transform: scale(1.05);
+}
+.md-typeset .photo-grid__item figcaption {
+  margin: 0.45em 0.1em 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Videos */
+.md-typeset video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 30rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.3rem 1rem rgba(46, 34, 26, 0.18);
+}
+
+/* ---------- Harness diagrams: full width, no table of contents ---------- */
+@media screen and (min-width: 76.25em) {
+  .page-schema .md-sidebar--secondary {
+    display: none;
+  }
+}
+.page-schema .md-content {
+  max-width: none;
+}
+
+/* ---------- 3D renders and plans of the fiches ---------- */
+.md-typeset img {
+  border-radius: 0.5rem;
+}
+
+/* ---------- Admonitions in the site palette ---------- */
+.md-typeset .admonition.note,
+.md-typeset .admonition.info,
+.md-typeset .admonition.tip {
+  background-color: var(--md-accent-fg-color--transparent);
+  border-color: var(--md-accent-fg-color);
+}
+.md-typeset .note > .admonition-title::before,
+.md-typeset .info > .admonition-title::before,
+.md-typeset .tip > .admonition-title::before {
+  background-color: var(--md-accent-fg-color);
+}
+.md-typeset .admonition.warning,
+.md-typeset .admonition.danger {
+  background-color: rgba(178, 90, 44, 0.12);
+  border-color: var(--md-primary-fg-color);
+}
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .danger > .admonition-title::before {
+  background-color: var(--md-primary-fg-color);
+}
+
+/* ---------- Tables: denser, striped, numbers on the right ---------- */
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.55em 0.9em;
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--md-default-bg-color--light);
+}
+/* Same weight as the theme rule td:not([align]) that aligns left */
+.md-typeset table:not([class]) td.num:not([align]),
+.md-typeset table:not([class]) th.num:not([align]) {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile header: logo back, short title ---------- */
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo {
+    display: inline-block;
+  }
+  .md-header__button.md-logo img {
+    height: 2.2rem;
+  }
+  /* Menu button first, then the logo */
+  .md-header__button[for="__drawer"] {
+    order: -1;
+  }
+}
+@media screen and (max-width: 44.984375em) {
+  .md-header__title .md-header__topic:first-child .md-ellipsis {
+    font-size: 0;
+  }
+  .md-header__title .md-header__topic:first-child .md-ellipsis::after {
+    content: "Crazy 403";
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------- Home page: the hero titles, as extra.css means them (the theme
+   title rules were overriding their size and color) ---------- */
+.md-typeset .home-403__hero-title {
+  font-size: 5.5rem;
+  line-height: 1;
+  margin: 0;
+  color: #f3e9d2;
+}
+.md-typeset .home-403__section-title {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border-bottom: 0;
+  color: var(--md-default-fg-color);
+}
+@media (max-width: 960px) {
+  .md-typeset .home-403__hero-title {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 600px) {
+  .md-typeset .home-403__hero-title {
+    font-size: 3rem;
+  }
+  .md-typeset .home-403__section-title {
+    font-size: 1.9rem;
+  }
+}
+
+/* =====================================================================
+   Second pass (A to H)
+   ===================================================================== */
+
+/* ---------- D. Tabs in the style of the home header ---------- */
+.md-tabs__link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-primary-fg-color);
+}
+
+/* ---------- C. Phase banners ---------- */
+.md-typeset .page-banner {
+  position: relative;
+  margin: 0 0 2rem;
+  min-height: 13rem;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: #2e221a var(--page-banner-image) center 55% / cover no-repeat;
+  box-shadow: 0 0.4rem 1.4rem rgba(46, 34, 26, 0.25);
+}
+.md-typeset .page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 20, 14, 0.88) 0%, rgba(28, 20, 14, 0.45) 55%, rgba(28, 20, 14, 0.1) 100%);
+}
+.md-typeset .page-banner__inner {
+  position: relative;
+  padding: 1.4rem 1.6rem 1.3rem;
+  width: 100%;
+}
+.md-typeset .page-banner__kicker {
+  margin: 0 0 0.3rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d9a06b;
+}
+.md-typeset .page-banner h1 {
+  margin: 0;
+  color: #f3e9d2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+.md-typeset .page-banner .status-pill {
+  margin: 0.8rem 0 0;
+}
+
+/* ---------- G. Status pills ---------- */
+.md-typeset .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.25em 0.85em;
+  border-radius: 2em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(243, 233, 210, 0.92);
+  color: #2e221a;
+}
+.md-typeset .status-pill__dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #8d7b5d;
+}
+.md-typeset .status-pill--progress .status-pill__dot { background: #c97144; box-shadow: 0 0 0 0.2em rgba(201, 113, 68, 0.25); }
+.md-typeset .status-pill--done .status-pill__dot { background: #5f8a4e; }
+.md-typeset .status-pill--pending .status-pill__dot { background: transparent; border: 1.5px solid #8d7b5d; }
+
+/* ---------- A. Journal timeline ---------- */
+.md-typeset .journal-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 0 1.6rem;
+  padding-bottom: 1.6rem;
+}
+.md-typeset .journal-entry::before {   /* the line */
+  content: "";
+  position: absolute;
+  left: 6.2rem;
+  margin-left: 0.8rem;
+  top: 0.9rem;
+  bottom: -0.9rem;
+  width: 2px;
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset .journal-entry:last-of-type::before {
+  bottom: 0;
+  background: linear-gradient(var(--md-default-fg-color--lightest), transparent);
+}
+.md-typeset .journal-entry::after {    /* the dot */
+  content: "";
+  position: absolute;
+  left: 6.2rem;
+  margin-left: calc(0.8rem - 0.4rem + 1px);
+  top: 0.55rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 0.25rem var(--md-default-bg-color);
+}
+.md-typeset .journal-entry__date {
+  text-align: right;
+  padding-top: 0.25rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
+}
+.md-typeset .journal-entry__day {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .journal-entry__year {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .journal-entry__body {
+  min-width: 0;
+  padding-left: 1rem;
+}
+.md-typeset .journal-entry__body > h3 {
+  margin-top: 0.2rem;
+}
+.md-typeset .journal-entry__title--empty {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .journal-entry {
+    grid-template-columns: 1fr;
+    padding-left: 1.4rem;
+  }
+  .md-typeset .journal-entry::before,
+  .md-typeset .journal-entry::after {
+    left: 0;
+    margin-left: 0.2rem;
+  }
+  .md-typeset .journal-entry::after {
+    margin-left: calc(0.2rem - 0.4rem + 1px);
+  }
+  .md-typeset .journal-entry__date {
+    text-align: left;
+    display: flex;
+    gap: 0.5em;
+    align-items: baseline;
+  }
+  .md-typeset .journal-entry__body {
+    padding-left: 0;
+  }
+}
+
+/* ---------- B. Task progress ---------- */
+.md-typeset .task-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+.md-typeset .task-progress__bar {
+  flex: 1;
+  height: 0.6rem;
+  border-radius: 1rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+.md-typeset .task-progress__fill {
+  height: 100%;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #8a4220, #c97144, #d9a06b);
+}
+.md-typeset .task-progress__label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .task-count {
+  margin-left: 0.6em;
+  padding: 0.1em 0.55em;
+  border-radius: 1em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.55em;
+  font-weight: 400;
+  vertical-align: middle;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .task-count--done {
+  background: rgba(95, 138, 78, 0.18);
+  color: #5f8a4e;
+}
+
+/* ---------- F. Budget dashboard ---------- */
+.md-typeset .budget-dash {
+  margin: 1.5rem 0 2rem;
+}
+.md-typeset .budget-dash__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+.md-typeset .budget-dash__card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem;
+  background: var(--md-default-bg-color--light);
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset .budget-dash__label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .budget-dash__value {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .budget-dash__note {
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .budget-dash__row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 9rem;
+  gap: 0.8rem;
+  align-items: center;
+  margin: 0.45rem 0;
+  font-size: 0.72rem;
+}
+.md-typeset .budget-dash__track {
+  display: flex;
+  height: 0.7rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset .budget-dash__paid { background: var(--md-primary-fg-color); }
+.md-typeset .budget-dash__planned {
+  background: repeating-linear-gradient(45deg, #d9a06b, #d9a06b 4px, rgba(217, 160, 107, 0.5) 4px, rgba(217, 160, 107, 0.5) 8px);
+}
+.md-typeset .budget-dash__figures {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .budget-dash__legend {
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .budget-dash__key {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 0.2em;
+  vertical-align: -0.1em;
+  margin: 0 0.2em 0 0.8em;
+}
+.md-typeset .budget-dash__key--paid { background: var(--md-primary-fg-color); margin-left: 0; }
+.md-typeset .budget-dash__key--planned { background: #d9a06b; }
+.md-typeset .budget-dash__star { margin-left: 1em; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .budget-dash__row {
+    grid-template-columns: 1fr auto;
+  }
+  .md-typeset .budget-dash__track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+/* ---------- H. Fiche cards ---------- */
+.md-typeset .fiche-cards > ul {
+  display: contents;
+}
+.md-typeset .fiche-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.md-typeset .fiche-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color--light);
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.md-typeset .fiche-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.2rem rgba(46, 34, 26, 0.2);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .fiche-card__thumb {
+  aspect-ratio: 16 / 10;
+  background: #fff center / cover no-repeat;
+}
+.md-typeset .fiche-card__thumb--empty {
+  background: var(--md-default-fg-color--lightest) url("logo.png") center / 45% no-repeat;
+  opacity: 0.6;
+}
+.md-typeset .fiche-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem 1rem;
+}
+.md-typeset .fiche-card__title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.md-typeset .fiche-card__desc {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- E. Footer ---------- */
+.site-footer {
+  background: #2e221a;
+  color: #ece1c5;
+  border-top: 3px solid #b25a2c;
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+  padding: 1.6rem 1.2rem;
+}
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.site-footer__logo {
+  width: 3.6rem;
+  height: 2.4rem;
+  background-color: #ece1c5;
+  -webkit-mask: url("logo.png") center / contain no-repeat;
+  mask: url("logo.png") center / contain no-repeat;
+}
+.site-footer__name {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+}
+.site-footer__sub {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #d9a06b;
+}
+.site-footer__countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.site-footer__days {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  color: #d9a06b;
+}
+.site-footer__days-label {
+  font-size: 0.7rem;
+  color: #c8b994;
+}
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.7rem;
+}
+.site-footer__links a {
+  color: #ece1c5;
+}
+.site-footer__links a:hover {
+  color: #d9a06b;
+}
+
+/* =====================================================================
+   Home page, second pass
+   ===================================================================== */
+
+/* ---------- Dark sections in light mode, for rhythm ---------- */
+[data-md-color-scheme="default"] .home-403__section--dark {
+  --md-default-bg-color:           #1c1612;
+  --md-default-bg-color--light:    rgba(236, 225, 197, 0.05);
+  --md-default-bg-color--lighter:  rgba(236, 225, 197, 0.025);
+  --md-default-fg-color:           #ece1c5;
+  --md-default-fg-color--light:    #c8b994;
+  --md-default-fg-color--lighter:  #8d7b5d;
+  --md-default-fg-color--lightest: #3d3127;
+  --md-primary-fg-color:           #c46a3a;
+  --md-accent-fg-color:            #d9a06b;
+  color: var(--md-default-fg-color);
+}
+[data-md-color-scheme="default"] .home-403 .home-403__section--dark {
+  background-color: #1c1612;
+}
+
+/* Sections are flex columns: a container must ask for the full width */
+.home-403 .home-403__container--wide {
+  width: 100%;
+  max-width: 1180px;
+  box-sizing: border-box;
+}
+
+/* ---------- Hero: slow zoom, dust, countdown, call to action ---------- */
+@keyframes home-403-zoom {
+  from { scale: 1.02; }
+  to   { scale: 1.12; }
+}
+.home-403__hero-bg {
+  animation: home-403-zoom 40s ease-in-out infinite alternate;
+}
+.home-403__dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-403__hero-bg { animation: none; }
+  .home-403__dust { display: none; }
+}
+.home-403__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem 2rem;
+  margin-top: 2.2rem;
+}
+.md-typeset .home-403__countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  color: #f3e9d2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+.md-typeset .home-403__countdown[hidden] {
+  display: none;
+}
+.home-403__countdown-days {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: #d9a06b;
+}
+.home-403__countdown-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.md-typeset .home-403__cta {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border: 1px solid rgba(243, 233, 210, 0.7);
+  border-radius: 2rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f3e9d2;
+  background: rgba(28, 22, 18, 0.25);
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.md-typeset .home-403__cta:hover {
+  background: #b25a2c;
+  border-color: #b25a2c;
+  color: #fbf6e9;
+}
+.md-typeset .home-403__cta--solid {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: #fbf6e9;
+  backdrop-filter: none;
+}
+.md-typeset .home-403__cta--solid:hover {
+  background: var(--md-primary-fg-color--dark);
+  border-color: var(--md-primary-fg-color--dark);
+}
+
+/* ---------- Latest news ---------- */
+.home-403__news {
+  text-align: center;
+}
+.home-403__news[hidden] {
+  display: none;
+}
+.home-403__news-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  text-align: left;
+}
+.md-typeset a.home-403__news-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: var(--md-default-bg-color--light);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.md-typeset a.home-403__news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.8rem 1.8rem rgba(0, 0, 0, 0.35);
+  color: var(--md-default-fg-color);
+}
+.home-403__news-image {
+  aspect-ratio: 4 / 3;
+  background: #2e221a center / cover no-repeat;
+}
+.home-403__news-image--empty {
+  position: relative;
+  background: #2e221a;
+}
+.home-403__news-image--empty::after {   /* the logo, sand colored */
+  content: "";
+  position: absolute;
+  inset: 22%;
+  background-color: rgba(217, 160, 107, 0.35);
+  -webkit-mask: url("logo.png") center / contain no-repeat;
+  mask: url("logo.png") center / contain no-repeat;
+}
+.home-403__news-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem 1.3rem;
+}
+.home-403__news-meta {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+}
+.home-403__news-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.home-403__news-text {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- Route from the garage to the desert ---------- */
+.home-403__timeline-section {
+  text-align: center;
+}
+.md-typeset ol.home-403__route {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 4rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .home-403__stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0.5rem;
+}
+.md-typeset .home-403__stop::before {   /* road to the next stop */
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--md-default-fg-color--lighter) 0 10px, transparent 10px 18px);
+  z-index: 0;
+}
+.md-typeset .home-403__stop:last-child::before {
+  display: none;
+}
+.md-typeset .home-403__stop--done::before {
+  background: var(--md-accent-fg-color);
+}
+.md-typeset .home-403__stop--current::before {
+  background: linear-gradient(90deg, var(--md-primary-fg-color) 0 35%, transparent 35%),
+    repeating-linear-gradient(90deg, var(--md-default-fg-color--lighter) 0 10px, transparent 10px 18px);
+}
+.home-403__stop-dot {
+  position: relative;
+  z-index: 1;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  border: 2px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color);
+}
+.home-403__stop--done .home-403__stop-dot {
+  border-color: var(--md-accent-fg-color);
+  background: var(--md-accent-fg-color);
+}
+.home-403__stop--current .home-403__stop-dot {
+  border-color: var(--md-primary-fg-color);
+  background: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 0.4rem rgba(196, 106, 58, 0.25);
+  animation: home-403-pulse 2.4s ease-in-out infinite;
+}
+.home-403__stop--finish .home-403__stop-dot {
+  border-radius: 0.2rem;
+  background: repeating-conic-gradient(var(--md-default-fg-color) 0 25%, var(--md-default-bg-color) 0 50%) 0 0 / 50% 50%;
+  border-color: var(--md-default-fg-color);
+}
+@keyframes home-403-pulse {
+  50% { box-shadow: 0 0 0 0.75rem rgba(196, 106, 58, 0); }
+}
+.home-403__stop-name {
+  margin-top: 0.6rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--md-default-fg-color);
+}
+.home-403__stop-status {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--lighter);
+}
+.home-403__stop--done .home-403__stop-status { color: var(--md-accent-fg-color); }
+.home-403__stop--current .home-403__stop-status { color: var(--md-primary-fg-color); }
+.home-403__car {
+  position: absolute;
+  bottom: calc(100% + 0.2rem);
+  left: 50%;
+  translate: -50% 0;
+  width: 4.6rem;
+  height: 3rem;
+  background-color: var(--md-default-fg-color);
+  -webkit-mask: url("logo.png") center / contain no-repeat;
+  mask: url("logo.png") center / contain no-repeat;
+  animation: home-403-drive 3s ease-in-out infinite;
+}
+@keyframes home-403-drive {
+  50% { translate: -46% -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-403__stop--current .home-403__stop-dot,
+  .home-403__car { animation: none; }
+}
+.md-typeset .home-403__parallel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+  margin: 0;
+}
+.home-403__parallel-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--lighter);
+}
+.home-403__tag {
+  padding: 0.3em 0.9em;
+  border-radius: 2em;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}
+.home-403__tag--done { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+.home-403__tag--progress { border-color: var(--md-primary-fg-color); color: var(--md-primary-fg-color); }
+@media (max-width: 760px) {
+  .md-typeset ol.home-403__route {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: max-content;
+    margin: 3rem auto 2rem;
+    text-align: left;
+  }
+  .md-typeset .home-403__stop {
+    display: grid;
+    grid-template-columns: 1.15rem auto;
+    column-gap: 1rem;
+    align-items: start;
+    padding: 0;
+  }
+  .md-typeset .home-403__stop::before {
+    top: 0.6rem;
+    left: 0.5rem;
+    width: 3px;
+    height: calc(100% + 2rem);
+    background: repeating-linear-gradient(180deg, var(--md-default-fg-color--lighter) 0 10px, transparent 10px 18px);
+  }
+  .md-typeset .home-403__stop--done::before { background: var(--md-accent-fg-color); }
+  .md-typeset .home-403__stop--current::before {
+    background: linear-gradient(180deg, var(--md-primary-fg-color) 0 35%, transparent 35%),
+      repeating-linear-gradient(180deg, var(--md-default-fg-color--lighter) 0 10px, transparent 10px 18px);
+  }
+  .home-403__stop-dot { grid-row: 1 / 3; }
+  .home-403__stop-name { margin-top: -0.1rem; }
+  .home-403__car {
+    bottom: auto;
+    top: -0.2rem;
+    left: -4.3rem;
+    translate: 0 0;
+    width: 3.3rem;
+    height: 2.2rem;
+  }
+}
+
+/* Home header on a phone: four links do not fit beside the title; keep the
+   logo and the links, without the current page */
+@media (max-width: 600px) {
+  .home-403-header .home-403-header__title-block,
+  .home-403-header .home-403-header__link--active {
+    display: none;
+  }
+}
+
+/* ---------- Partners ---------- */
+.home-403__partners {
+  text-align: center;
+}
+.md-typeset .home-403__partners-text {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  font-size: 0.95rem;
+  color: var(--md-default-fg-color--light);
+}
+.home-403__partner-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 0 2.2rem;
+}
+.home-403__partner-slot {
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 4.5rem;
+  border: 2px dashed var(--md-default-fg-color--lighter);
+  border-radius: 0.6rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--lighter);
+}
+
+/* ---------- Quick links ---------- */
+.home-403__links-section {
+  text-align: center;
+}
+.md-typeset .home-403__links {
+  grid-template-columns: repeat(3, 1fr);
+}
+.md-typeset a.home-403__link {
+  border-radius: 0.8rem;
+  padding: 1.8rem 1.4rem;
+  background: var(--md-default-bg-color--light);
+}
+.home-403__link-icon {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  color: var(--md-primary-fg-color);
+  background: rgba(196, 106, 58, 0.12);
+}
+.home-403__link-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.md-typeset .home-403__link-title {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+@media (max-width: 960px) {
+  .home-403__news-list { grid-template-columns: 1fr 1fr; }
+  .md-typeset .home-403__links { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .home-403__news-list { grid-template-columns: 1fr; }
+  .md-typeset .home-403__links { grid-template-columns: 1fr; }
+}
