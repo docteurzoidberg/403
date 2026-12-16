@@ -66,7 +66,8 @@ vehicule/                         → chaque phase : suivi.md (journal), taches.
   04-preparation-raid/            → préparation raid côté véhicule
     taches.md                     → tâches prep raid (post-atelier)
     deco-accessoires.md           → déco et gadgets
-    dji-power-1000-mini.md        → fiche technique de la batterie DJI Power 1000 Mini (publiée, hors menu)
+    dji-power-1000-mini.md        → fiche technique de la batterie DJI Power 1000 Mini (publiée, menu Fiches)
+    jackery-explorer-1000-v2.md   → fiche technique de la batterie Jackery Explorer 1000 v2 (publiée, menu Fiches)
     electricite/                  → GÉNÉRÉ par electricite/generate.sh : pages et schémas/ (PNG, SVG,
                                     nomenclatures) du faisceau — ne pas éditer à la main
   fiches/                         → fiches techniques par modification/transformation
