@@ -22,10 +22,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r web/requirements.txt
 
+      # Zensical (zensical.yml); site.sh first copies web/docs/ with its
+      # symlinks resolved, Zensical does not follow them
       - name: Build site
-        run: |
-          cd web
-          mkdocs build
+        run: bash web/scripts/site.sh build
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

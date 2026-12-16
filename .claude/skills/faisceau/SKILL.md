@@ -50,7 +50,7 @@ régénérer.
    (`.bom.tsv`), et regarder le PNG.
 5. Tenir `electricite/README.md` à jour si la topologie ou un composant change (topologie, tableau des composants,
    points à confirmer), puis régénérer pour que la vue d'ensemble du site suive.
-6. `cd web && .venv/bin/mkdocs build --strict`, puis commit (message en français, `electricite: …`) du YAML avec
+6. `bash web/scripts/site.sh build` (site Zensical ; il doit finir sans `Error`), puis commit (message en français, `electricite: …`) du YAML avec
    ses sorties et ses pages, et push.
 
 ## Règles de câblage du projet

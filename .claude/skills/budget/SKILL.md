@@ -1,6 +1,6 @@
 ---
 name: budget
-description: Ajoute ou met à jour un élément dans le budget du projet 403, recalcule les sous-totaux de la phase concernée et le récapitulatif global, puis rebuild MkDocs et pousse. Utiliser quand l'utilisateur veut enregistrer une dépense réelle ou prévisionnelle dans le budget.
+description: Ajoute ou met à jour un élément dans le budget du projet 403, recalcule les sous-totaux de la phase concernée et le récapitulatif global, puis reconstruit le site (Zensical) et pousse. Utiliser quand l'utilisateur veut enregistrer une dépense réelle ou prévisionnelle dans le budget.
 ---
 
 # /budget — suivi budgétaire projet 403
@@ -61,7 +61,7 @@ Si l'utilisateur ne précise pas le statut :
 3. Insérer la nouvelle ligne **avant les lignes de sous-total** de la phase (les lignes `**Sous-total…**` et `**Prévisionnel…**`).
 4. **Recalculer** les sous-totaux de la phase (voir section Recalcul).
 5. **Recalculer** le récapitulatif global (voir section Récapitulatif global).
-6. Rebuild MkDocs + commit + push (voir section Après modification).
+6. Reconstruire le site + commit + push (voir section Après modification).
 
 **Ne jamais inventer** une description, un montant, une date ou un statut. Strictement ce que l'utilisateur a fourni.
 
@@ -71,7 +71,7 @@ Si l'utilisateur ne précise pas le statut :
 2. Si plusieurs lignes matchent, demander laquelle via AskUserQuestion.
 3. Modifier les colonnes indiquées par l'utilisateur (montant, statut, date, type).
 4. Recalculer les sous-totaux de la phase + récapitulatif global.
-5. Rebuild MkDocs + commit + push.
+5. Reconstruire le site + commit + push.
 
 ## Opération : consulter
 
@@ -129,7 +129,7 @@ En bas du fichier, réécrire le tableau récapitulatif global après chaque mod
 Une fois `budget.md` modifié et les totaux recalculés :
 
 ```bash
-cd /chemin/vers/repo/web && .venv/bin/mkdocs build
+cd /chemin/vers/repo && bash web/scripts/site.sh build
 ```
 
 Puis commit + push :

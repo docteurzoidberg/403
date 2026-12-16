@@ -1,16 +1,16 @@
 {% extends "main.html" %}
 
 {#
-  Hero page — Projet 403 / Crazy Dust 2027
-  Page d'accueil scrollable en 5 sections.
-  Activée via front matter `template: home.html` sur la page concernée.
+  Home page — Projet 403 / Crazy Dust 2027
+  Scrolling page: hero, project in short, latest news, pilots, route,
+  partners, quick links. Enabled by the front matter `template: home.html`.
 
-  Cette page utilise un header custom et masque le header + tabs Material
-  — les autres pages mkdocs conservent leur header par défaut.
+  This page has its own header and hides the theme header and tabs; the
+  other pages keep the theme header.
 #}
 
 {# ------------------------------------------------------------------
-   Header dédié à la hero — remplace celui de Material.
+   Home header, in place of the theme one
    ------------------------------------------------------------------ #}
 {% block header %}
 <header class="home-403-header" data-md-component="header">
@@ -24,34 +24,48 @@
   <nav class="home-403-header__nav" aria-label="Navigation principale">
     <span class="home-403-header__link home-403-header__link--active">Accueil</span>
     <a href="{{ 'vehicule/01-achat/suivi/' | url }}" class="home-403-header__link">Véhicule</a>
+    <a href="{{ 'budget/' | url }}" class="home-403-header__link">Budget</a>
     <a href="{{ 'raid/01-inscription/taches/' | url }}" class="home-403-header__link">Raid</a>
   </nav>
 </header>
 {% endblock %}
 
-{# Pas de tabs Material sur la hero — la nav est dans le header custom #}
+{# No theme tabs on the home page: the navigation is in the header #}
 {% block tabs %}{% endblock %}
 
-{# Désactive le hero provisoire de main.html sur cette page #}
+{# The hero styles: extra.css, for this page only #}
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/extra.css' | url }}">
+{% endblock %}
+
 {% block content %}
 <div class="home-403">
 
-  {# ---------- Section 1 : Hero principal ---------- #}
+  {# ---------- Hero ---------- #}
   <section class="home-403__hero">
     <div class="home-403__hero-bg" style="background-image: url('{{ 'assets/ia-concept-01.png' | url }}');"></div>
     <div class="home-403__hero-overlay"></div>
+    <canvas class="home-403__dust" aria-hidden="true"></canvas>
     <div class="home-403__hero-inner">
       <p class="home-403__eyebrow">Crazy Dust · 2027</p>
-      <h1 class="home-403__hero-title">Crazy 403,</h1>
+      <h1 class="home-403__hero-title">Crazy 403</h1>
       <div class="home-403__rule"></div>
       <p class="home-403__hero-tagline">Carnet de bord — du garage français aux pistes marocaines.</p>
+      <div class="home-403__hero-actions">
+        <p class="home-403__countdown" data-countdown hidden>
+          <span class="home-403__countdown-days"></span>
+          <span class="home-403__countdown-label"></span>
+        </p>
+        <a class="home-403__cta" href="{{ 'vehicule/02-preparation-export/suivi/' | url }}">Suivre le carnet</a>
+      </div>
     </div>
     <div class="home-403__hero-scroll-hint" aria-hidden="true">
       <span>Scroll</span>
     </div>
   </section>
 
-  {# ---------- Section 2 : Projet en bref + chiffres clés ---------- #}
+  {# ---------- The project in short + key figures ---------- #}
   <section class="home-403__section home-403__intro">
     <div class="home-403__container">
       <p class="home-403__eyebrow">Le projet en bref</p>
@@ -81,7 +95,23 @@
     </div>
   </section>
 
-  {# ---------- Section 3 : Pilotes ---------- #}
+  {# ---------- Latest news, read from the journals ---------- #}
+  <section class="home-403__section home-403__news home-403__section--dark" data-news hidden
+    data-journals='[
+      {"url": "{{ 'vehicule/04-preparation-raid/suivi/' | url }}", "label": "Préparation raid"},
+      {"url": "{{ 'vehicule/03-restauration-maroc/suivi/' | url }}", "label": "Restauration Maroc"},
+      {"url": "{{ 'vehicule/02-preparation-export/suivi/' | url }}", "label": "Préparation export"},
+      {"url": "{{ 'vehicule/01-achat/suivi/' | url }}", "label": "Achat"},
+      {"url": "{{ 'raid/01-inscription/suivi/' | url }}", "label": "Inscription"}
+    ]'>
+    <div class="home-403__container home-403__container--wide">
+      <p class="home-403__eyebrow">Dernières nouvelles</p>
+      <h2 class="home-403__section-title">Au fil du carnet</h2>
+      <div class="home-403__news-list"></div>
+    </div>
+  </section>
+
+  {# ---------- Pilots ---------- #}
   <section class="home-403__section home-403__pilots">
     <div class="home-403__container">
       <p class="home-403__eyebrow">Pilotes</p>
@@ -108,85 +138,103 @@
     </div>
   </section>
 
-  {# ---------- Section 4 : Avancement / Timeline ---------- #}
-  <section class="home-403__section home-403__timeline-section">
-    <div class="home-403__container">
+  {# ---------- Progress, as a route from the garage to the desert ---------- #}
+  <section class="home-403__section home-403__timeline-section home-403__section--dark">
+    <div class="home-403__container home-403__container--wide">
       <p class="home-403__eyebrow">Avancement</p>
       <h2 class="home-403__section-title">Du garage au désert</h2>
 
-      <ol class="home-403__timeline">
-        <li class="home-403__step home-403__step--done">
-          <div class="home-403__step-marker"></div>
-          <div class="home-403__step-body">
-            <div class="home-403__step-title">Achat</div>
-            <div class="home-403__step-status">Terminé ✅</div>
-          </div>
+      <ol class="home-403__route">
+        <li class="home-403__stop home-403__stop--done">
+          <span class="home-403__stop-dot"></span>
+          <span class="home-403__stop-name">Achat</span>
+          <span class="home-403__stop-status">Terminé</span>
         </li>
-        <li class="home-403__step home-403__step--in-progress">
-          <div class="home-403__step-marker"></div>
-          <div class="home-403__step-body">
-            <div class="home-403__step-title">Préparation export</div>
-            <div class="home-403__step-status">En cours</div>
-          </div>
+        <li class="home-403__stop home-403__stop--current">
+          <span class="home-403__car" aria-hidden="true"></span>
+          <span class="home-403__stop-dot"></span>
+          <span class="home-403__stop-name">Préparation export</span>
+          <span class="home-403__stop-status">En cours</span>
         </li>
-        <li class="home-403__step home-403__step--pending">
-          <div class="home-403__step-marker"></div>
-          <div class="home-403__step-body">
-            <div class="home-403__step-title">Restauration Maroc</div>
-            <div class="home-403__step-status">À venir</div>
-          </div>
+        <li class="home-403__stop home-403__stop--pending">
+          <span class="home-403__stop-dot"></span>
+          <span class="home-403__stop-name">Restauration Maroc</span>
+          <span class="home-403__stop-status">À venir</span>
         </li>
-        <li class="home-403__step home-403__step--pending">
-          <div class="home-403__step-marker"></div>
-          <div class="home-403__step-body">
-            <div class="home-403__step-title">Préparation raid</div>
-            <div class="home-403__step-status">À venir</div>
-          </div>
+        <li class="home-403__stop home-403__stop--pending">
+          <span class="home-403__stop-dot"></span>
+          <span class="home-403__stop-name">Préparation raid</span>
+          <span class="home-403__stop-status">À venir</span>
         </li>
-        <li class="home-403__step home-403__step--done">
-          <div class="home-403__step-marker"></div>
-          <div class="home-403__step-body">
-            <div class="home-403__step-title">Inscription Crazy Dust</div>
-            <div class="home-403__step-status">Fait ✅</div>
-          </div>
-        </li>
-        <li class="home-403__step home-403__step--in-progress">
-          <div class="home-403__step-marker"></div>
-          <div class="home-403__step-body">
-            <div class="home-403__step-title">Sponsoring</div>
-            <div class="home-403__step-status">En cours</div>
-          </div>
+        <li class="home-403__stop home-403__stop--pending home-403__stop--finish">
+          <span class="home-403__stop-dot"></span>
+          <span class="home-403__stop-name">Crazy Dust</span>
+          <span class="home-403__stop-status">14 → 21 nov. 2027</span>
         </li>
       </ol>
+
+      <p class="home-403__parallel">
+        <span class="home-403__parallel-label">En parallèle</span>
+        <span class="home-403__tag home-403__tag--done">Inscription Crazy Dust · faite</span>
+        <span class="home-403__tag home-403__tag--progress">Sponsoring · en cours</span>
+      </p>
     </div>
   </section>
 
-  {# ---------- Section 5 : Liens rapides ---------- #}
-  <section class="home-403__section home-403__links-section">
+  {# ---------- Partners ---------- #}
+  <section class="home-403__section home-403__partners">
     <div class="home-403__container">
+      <p class="home-403__eyebrow">Partenaires</p>
+      <h2 class="home-403__section-title">Votre logo sur la 403</h2>
+      <p class="home-403__partners-text">
+        Visibilité sur la voiture, sur l'équipage et en ligne, de la préparation
+        jusqu'aux pistes du Crazy Dust.
+      </p>
+      <div class="home-403__partner-slots" aria-hidden="true">
+        <span class="home-403__partner-slot">votre logo</span>
+        <span class="home-403__partner-slot">votre logo</span>
+        <span class="home-403__partner-slot">votre logo</span>
+      </div>
+      <a class="home-403__cta home-403__cta--solid" href="{{ 'raid/02-sponsoring/dossier-fr/' | url }}">Découvrir le dossier</a>
+    </div>
+  </section>
+
+  {# ---------- Quick links ---------- #}
+  <section class="home-403__section home-403__links-section home-403__section--dark">
+    <div class="home-403__container home-403__container--wide">
       <p class="home-403__eyebrow">Liens rapides</p>
       <h2 class="home-403__section-title">Explorer le carnet</h2>
 
       <div class="home-403__links">
         <a class="home-403__link" href="{{ 'vehicule/01-achat/suivi/' | url }}">
-          <span class="home-403__link-icon">🛠️</span>
+          <span class="home-403__link-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span>
           <span class="home-403__link-title">Suivre l'avancement</span>
           <span class="home-403__link-desc">Journaux et tâches par phase</span>
         </a>
         <a class="home-403__link" href="{{ 'raid/01-inscription/taches/' | url }}">
-          <span class="home-403__link-icon">🏜️</span>
+          <span class="home-403__link-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span>
           <span class="home-403__link-title">Le raid Crazy Dust</span>
           <span class="home-403__link-desc">Inscription et préparation</span>
         </a>
         <a class="home-403__link" href="{{ 'raid/02-sponsoring/dossier-fr/' | url }}">
-          <span class="home-403__link-icon">🤝</span>
+          <span class="home-403__link-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg></span>
           <span class="home-403__link-title">Dossier sponsoring</span>
           <span class="home-403__link-desc">Présentation aux partenaires</span>
         </a>
         <a class="home-403__link" href="{{ 'galeries/01-achat/' | url }}">
-          <span class="home-403__link-icon">📷</span>
+          <span class="home-403__link-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg></span>
           <span class="home-403__link-title">Galerie photos</span>
           <span class="home-403__link-desc">Photos du véhicule</span>
+        </a>
+        <a class="home-403__link" href="{{ 'budget/' | url }}">
+          <span class="home-403__link-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+          <span class="home-403__link-title">Budget</span>
+          <span class="home-403__link-desc">Dépenses par phase</span>
+        </a>
+        <a class="home-403__link" href="{{ 'fiches-techniques/' | url }}">
+          <span class="home-403__link-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/></svg></span>
+          <span class="home-403__link-title">Fiches techniques</span>
+          <span class="home-403__link-desc">Les modifications de la 403</span>
         </a>
       </div>
     </div>
@@ -195,19 +243,33 @@
 </div>
 
 <script>
-  // Interactions de scroll de la hero page :
-  //  1) toggle .home-403-header--scrolled (header transparent → opaque/blur)
-  //  2) parallaxe verticale de la photo hero (translate inline)
-  //  3) reveal des sections via IntersectionObserver (cross-browser)
-  // Tout est groupé sur un seul listener scroll throttlé par rAF.
+  // Home page behaviour:
+  //  1) color scheme from the system preference when none is stored (the
+  //     theme does it from its palette toggle, absent from this header)
+  //  2) header: transparent, then opaque once scrolled
+  //  3) vertical parallax of the hero photo
+  //  4) sections revealed when they enter the viewport
+  //  5) countdown to the departure
+  //  6) latest news, read from the journals
+  //  7) dust drifting over the hero
   (function () {
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // 1) Color scheme
+    try {
+      var storedKey = Object.keys(localStorage).filter(function (k) { return /__palette$/.test(k); })[0];
+      if (!storedKey) {
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.body.setAttribute('data-md-color-scheme', dark ? 'slate' : 'default');
+      }
+    } catch (e) {}
+
+    // 2) and 3) Header and parallax, on one scroll listener throttled by rAF
     var header  = document.querySelector('.home-403-header');
     var hero    = document.querySelector('.home-403__hero');
     var heroBg  = document.querySelector('.home-403__hero-bg');
     var HEADER_THRESHOLD = 80;
-    var PARALLAX_FACTOR = 35; // % de translation max de la photo (parallaxe ~50% vitesse)
+    var PARALLAX_FACTOR = 35; // max translation of the photo, in %
 
     var ticking = false;
     function update() {
@@ -230,9 +292,9 @@
     }, { passive: true });
     update();
 
-    // Reveal des sections — IntersectionObserver
-    var sections = document.querySelectorAll('.home-403__section');
-    if (!reducedMotion && 'IntersectionObserver' in window && sections.length) {
+    // 4) Section reveal
+    function reveal(sections) {
+      if (reducedMotion || !('IntersectionObserver' in window) || !sections.length) return;
       sections.forEach(function (s) { s.classList.add('home-403__section--reveal'); });
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -243,6 +305,135 @@
         });
       }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
       sections.forEach(function (s) { observer.observe(s); });
+    }
+    reveal(Array.prototype.slice.call(document.querySelectorAll('.home-403__section:not([hidden])')));
+
+    // 5) Countdown: Crazy Dust 2027, 14 to 21 November
+    var countdown = document.querySelector('[data-countdown]');
+    if (countdown) {
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var start = new Date(2027, 10, 14), end = new Date(2027, 10, 21);
+      var days = Math.round((start - today) / 86400000);
+      var big = countdown.querySelector('.home-403__countdown-days');
+      var small = countdown.querySelector('.home-403__countdown-label');
+      if (days > 0) {
+        big.textContent = 'J-' + days;
+        small.textContent = 'avant le départ';
+      } else if (today <= end) {
+        small.textContent = 'Le raid est en cours';
+      } else {
+        small.textContent = 'Raid terminé';
+      }
+      countdown.hidden = false;
+    }
+
+    // 6) Latest news: the three most recent dated entries of the journals
+    var news = document.querySelector('[data-news]');
+    if (news && window.fetch && window.DOMParser) {
+      var MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+      var DATE = /^(\d{4})-(\d{2})-(\d{2})\s*(?:—|–|-)?\s*(.*)$/;
+      var journals = JSON.parse(news.getAttribute('data-journals'));
+      Promise.all(journals.map(function (journal) {
+        var url = new URL(journal.url, document.baseURI).href;
+        return fetch(url).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var page = doc.querySelector('.md-content .md-typeset');
+          if (!page) return [];
+          return Array.prototype.map.call(page.querySelectorAll('h3'), function (h3) {
+            var m = h3.textContent.replace(/¶/g, '').trim().match(DATE);
+            if (!m) return null;
+            var image = null, text = '';
+            for (var n = h3.nextElementSibling; n && !/^(H[1-3]|HR)$/.test(n.tagName); n = n.nextElementSibling) {
+              var img = n.tagName === 'IMG' ? n : n.querySelector('img');
+              if (img && !image) image = new URL(img.getAttribute('src'), url).href;
+              if (!text && n.tagName === 'P' && n.textContent.trim()) text = n.textContent.trim().replace(/\s+/g, ' ');
+            }
+            return {
+              key: m[1] + m[2] + m[3],
+              date: parseInt(m[3], 10) + ' ' + MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1],
+              title: m[4] || journal.label,
+              text: text.length > 140 ? text.slice(0, 140) + '…' : text,
+              image: image,
+              label: journal.label,
+              href: url + (h3.id ? '#' + h3.id : '')
+            };
+          }).filter(Boolean);
+        }).catch(function () { return []; });
+      })).then(function (lists) {
+        var entries = [].concat.apply([], lists).sort(function (a, b) { return b.key.localeCompare(a.key); }).slice(0, 3);
+        if (!entries.length) return;
+        var list = news.querySelector('.home-403__news-list');
+        entries.forEach(function (e) {
+          var card = document.createElement('a');
+          card.className = 'home-403__news-card';
+          card.href = e.href;
+          var pic = document.createElement('span');
+          pic.className = 'home-403__news-image' + (e.image ? '' : ' home-403__news-image--empty');
+          if (e.image) pic.style.backgroundImage = "url('" + e.image + "')";
+          card.appendChild(pic);
+          var body = document.createElement('span');
+          body.className = 'home-403__news-body';
+          [['home-403__news-meta', e.date + ' · ' + e.label], ['home-403__news-title', e.title], ['home-403__news-text', e.text]]
+            .forEach(function (part) {
+              if (!part[1]) return;
+              var s = document.createElement('span');
+              s.className = part[0];
+              s.textContent = part[1];
+              body.appendChild(s);
+            });
+          card.appendChild(body);
+          list.appendChild(card);
+        });
+        news.hidden = false;
+        reveal([news]);
+      });
+    }
+
+    // 7) Dust over the hero
+    var canvas = document.querySelector('.home-403__dust');
+    if (canvas && hero && !reducedMotion && canvas.getContext) {
+      var ctx = canvas.getContext('2d');
+      var grains = [], width = 0, height = 0, ratio = window.devicePixelRatio || 1;
+      function resize() {
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      function grain(anywhere) {
+        return {
+          x: anywhere ? Math.random() * width : -10,
+          y: height * (0.35 + Math.random() * 0.65),
+          r: 0.6 + Math.random() * 1.8,
+          vx: 0.15 + Math.random() * 0.45,
+          vy: -0.05 - Math.random() * 0.15,
+          a: 0.15 + Math.random() * 0.35
+        };
+      }
+      resize();
+      for (var i = 0; i < 70; i++) grains.push(grain(true));
+      window.addEventListener('resize', resize);
+      var visible = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+      }
+      (function frame() {
+        if (visible) {
+          ctx.clearRect(0, 0, width, height);
+          grains.forEach(function (g, k) {
+            g.x += g.vx;
+            g.y += g.vy + Math.sin((g.x + k) / 60) * 0.08;
+            if (g.x > width + 10 || g.y < -10) grains[k] = grain(false);
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(232, 200, 150,' + g.a + ')';
+            ctx.fill();
+          });
+        }
+        window.requestAnimationFrame(frame);
+      })();
     }
   })();
 </script>
