@@ -14,7 +14,7 @@
 | Marque | Peugeot |
 | Modèle | 403 |
 | Type | Break |
-| Année modèle | 1962 |
+| Année modèle | 1961 |
 | 1ère mise en circulation | 12/1961 |
 | Kilométrage | 92 756 km |
 | Énergie | Diesel |

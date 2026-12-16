@@ -188,6 +188,7 @@ Gestion via le skill `/budget` (cf. [`.claude/skills/budget/SKILL.md`](.claude/s
 ## Informations véhicule
 
 - **Modèle** : Peugeot 403 break
+- **Année** : 1961 (1ère mise en circulation 12/1961)
 - **Raid cible** : Crazy Dust 2027
 - **Restauration** : au Maroc
 
