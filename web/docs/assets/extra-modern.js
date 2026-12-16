@@ -1,4 +1,5 @@
-// Zensical trial, "modern" layout: photo layout of the galleries and journals.
+// Site behaviour on the Zensical "modern" layout. First: photo layout of the
+// galleries and journals.
 //
 // On gallery pages (/galeries/) and journal pages (/suivi/), a run of
 // consecutive paragraphs holding only photos (each one optionally followed by

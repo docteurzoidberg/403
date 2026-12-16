@@ -1,22 +1,25 @@
 #!/usr/bin/env bash
-# Vérifie que le site web build sans erreur avant tout push.
-# Échec ici = push refusé.
+# Checks that the website builds before any push.
+# A failure here refuses the push.
 set -euo pipefail
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 WEB_DIR="$REPO_ROOT/web"
 
-if [[ ! -d "$WEB_DIR" ]]; then
+if [[ ! -x "$WEB_DIR/scripts/site.sh" ]] && [[ ! -f "$WEB_DIR/scripts/site.sh" ]]; then
   exit 0
 fi
 
-if [[ ! -x "$WEB_DIR/.venv/bin/mkdocs" ]]; then
-  echo "pre-push: venv MkDocs introuvable dans $WEB_DIR/.venv/" >&2
-  echo "          créer le venv : cd web && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2
+if [[ ! -x "$WEB_DIR/.venv/bin/zensical" ]]; then
+  echo "pre-push: Zensical venv not found in $WEB_DIR/.venv/" >&2
+  echo "          create it: cd web && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2
   exit 1
 fi
 
-echo "pre-push: build MkDocs (strict)..."
-cd "$WEB_DIR"
-.venv/bin/mkdocs build --strict --quiet
+echo "pre-push: building the site (Zensical)..."
+if ! output="$(NO_COLOR=1 bash "$WEB_DIR/scripts/site.sh" build 2>&1)"; then
+  echo "$output" >&2
+  echo "pre-push: the site build failed, push refused" >&2
+  exit 1
+fi
 echo "pre-push: build OK"

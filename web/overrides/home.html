@@ -33,6 +33,12 @@
 {# No theme tabs on the home page: the navigation is in the header #}
 {% block tabs %}{% endblock %}
 
+{# The hero styles: extra.css, for this page only #}
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/extra.css' | url }}">
+{% endblock %}
+
 {% block content %}
 <div class="home-403">
 

@@ -1,5 +1,7 @@
-/* Zensical trial, "modern" layout: only the colors and title fonts of
-   docs/assets/extra.css (its lines 1-85), none of its layout rules. */
+/* Site look on the Zensical "modern" layout. Starts with the colors and title
+   fonts taken from extra.css (its lines 1-85, none of its layout rules), then
+   the finishing touches of every page and the home page sections. extra.css
+   is loaded by the home page only, for its hero. */
 
 /* =====================================================================
    Skin 403 — Mix raid + vintage

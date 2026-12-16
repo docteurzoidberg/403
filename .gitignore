@@ -17,9 +17,10 @@ Desktop.ini
 **/__pycache__/
 *.pyc
 
-# Site web (MkDocs)
+# Site web (Zensical): venv, build, copy of docs/ with the symlinks resolved
 web/.venv/
 web/build/
+web/.stage/
 
 # Electrical harness: local archive of Volt's work (openclaw), never versioned
 /electricite/archive/
@@ -28,9 +29,3 @@ web/build/
 # fiche-fusion skill: machine paths (scene .blend)
 .claude/skills/fiche-fusion/local.json
 
-# Zensical trial
-web/.venv-zensical/
-web/.stage/
-web/.stage-overrides/
-web/.stage-overrides.tmp/
-web/build-zensical/

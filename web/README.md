@@ -1,11 +1,16 @@
-# web/ — Site MkDocs Material
+# web/ — Site Zensical
 
-Sous-dossier qui regroupe ce qui concerne le site statique du projet : config (`mkdocs.yml`), dépendances, venv, scripts, et le build (`build/`). Le contenu source reste à la racine (`README.md`, `vehicule/`, `raid/`) et est accessible via des symlinks dans `docs/`.
+Sous-dossier qui regroupe ce qui concerne le site statique du projet : config (`zensical.yml`), dépendances, venv,
+scripts, et le build (`build/`). Le contenu source reste à la racine (`README.md`, `vehicule/`, `raid/`,
+`budget.md`) et est accessible via des symlinks dans `docs/`.
+
+Le site est passé de MkDocs Material à Zensical le 2026-12-16 ; l'ancienne version reste sur la branche
+`archive/mkdocs`.
 
 ## Stack
 
-- [MkDocs](https://www.mkdocs.org/) + thème [Material](https://squidfunk.github.io/mkdocs-material/)
-- Plugins : `mkdocs-glightbox` (galeries photos), `mkdocs-awesome-pages-plugin`
+- [Zensical](https://zensical.org/) (par l'équipe de Material for MkDocs), mise en page `modern`
+- Galeries : visionneuse glightbox intégrée à Zensical
 - Python 3.10+ (testé sur 3.12)
 
 ## Premier lancement
@@ -19,61 +24,58 @@ scripts/setup-hooks.sh          # installe le hook git pre-push
 
 ## Travailler en local
 
-Lancer le serveur de dev avec rechargement à chaud :
+Toujours passer par `scripts/site.sh` : Zensical ne suit pas les dossiers en lien symbolique, le script copie
+`docs/` dans `.stage/` en les résolvant avant de construire.
 
 ```bash
-cd web
-.venv/bin/mkdocs serve
-# ouvrir http://127.0.0.1:8000
+bash web/scripts/site.sh serve -a localhost:8403   # aperçu, reconstruit à chaque modification
+bash web/scripts/site.sh build                     # site dans web/build/
 ```
 
-Builder le site dans `web/build/` :
-
-```bash
-cd web
-.venv/bin/mkdocs build --strict
-```
+En `serve`, le script relance Zensical quand il s'arrête (il le fait quand la config ou un template change).
 
 ## Hook git `pre-push`
 
 Installé par `scripts/setup-hooks.sh` (symlink vers `web/scripts/hooks/pre-push`).
-Avant chaque `git push`, le hook exécute `mkdocs build --strict` et **refuse le push** si le build échoue. Le venv doit exister sous `web/.venv/`.
+Avant chaque `git push`, le hook construit le site et **refuse le push** si le build échoue. Le venv doit exister
+sous `web/.venv/`.
 
-Pour réinstaller / mettre à jour les hooks après un `pull` :
+## Déploiement
 
-```bash
-web/scripts/setup-hooks.sh
-```
+`.github/workflows/deploy.yml` : à chaque push sur `main`, GitHub Actions installe `requirements.txt`, lance
+`scripts/site.sh build` et publie `web/build/` sur la branche `gh-pages` (GitHub Pages).
 
 ## Structure
 
 ```
 web/
-├── mkdocs.yml          → config Material, palette, nav, plugins
-├── requirements.txt    → dépendances pinnées
-├── PROMPT.md           → brief d'implémentation (historique)
+├── zensical.yml        → config : thème, palette, menu, extensions, exclusions
+├── requirements.txt    → dépendance pinnée (zensical)
+├── overrides/          → templates : home.html (accueil), main.html
 ├── .venv/              → gitignored
-├── build/              → gitignored, output mkdocs
-├── docs/               → docs_dir MkDocs
-│   ├── README.md       → symlink → ../../README.md (accueil)
+├── .stage/             → gitignored, copie de docs/ avec les symlinks résolus
+├── build/              → gitignored, sortie du build
+├── docs/
+│   ├── index.md        → accueil (template home.html)
 │   ├── vehicule/       → symlink → ../../vehicule
 │   ├── raid/           → symlink → ../../raid
-│   ├── assets/         → logo + favicon
-│   └── galeries/       → pages galerie photos par phase véhicule
+│   ├── budget.md       → symlink → ../../budget.md
+│   ├── fiches-techniques.md → cartes des fiches
+│   ├── galeries/       → pages galerie photos par phase véhicule
+│   └── assets/         → logo, favicon, photo du hero,
+│                         extra.css (accueil), extra-modern.css et .js (toutes les pages)
 └── scripts/
+    ├── site.sh         → build / serve
     ├── setup-hooks.sh  → installe les hooks git (idempotent)
     └── hooks/
-        └── pre-push    → build --strict, bloque le push si KO
+        └── pre-push    → build, bloque le push si KO
 ```
 
 ## Exclusions du site
 
-Définies dans `mkdocs.yml` (clé `exclude_docs`) :
-- `raid/02-sponsoring/sponsors/**` — notes internes sponsors
+Définies dans `zensical.yml` (clé `exclude_docs`) :
+- `raid/02-sponsoring/sponsors/*/notes.md` — notes internes sponsors
 - `raid/02-sponsoring/modele-orga/**` — modèles de référence
 
-Le contenu sensible (`questions-en-suspens.md`, etc.) reste à la racine du repo mais n'est pas exposé sur le site car il n'est pas dans `web/docs/`.
-
-## Phase 2 — à venir
-
-Déploiement automatique sur GitHub Pages via GitHub Actions au push sur `main`.
+Le contenu sensible (`questions-en-suspens.md`, etc.) reste à la racine du repo mais n'est pas exposé sur le site car
+il n'est pas dans `web/docs/`.

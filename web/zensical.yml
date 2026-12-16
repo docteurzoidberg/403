@@ -1,6 +1,7 @@
-# Zensical trial (branch essai/zensical): same settings as mkdocs.yml,
-# built from .stage/, a copy of docs/ with the symlinks resolved
-# (Zensical does not follow symlinked folders). Build: scripts/zensical.sh
+# Site config, built with Zensical (the MkDocs version of the site is kept on
+# the archive/mkdocs branch). Zensical does not follow symlinked folders, so
+# scripts/site.sh copies docs/ to .stage/ with every symlink resolved, then
+# builds from there: always build or serve through scripts/site.sh.
 
 site_name: Projet 403 — Crazy Dust 2027
 site_description: Préparation d'une Peugeot 403 break pour le raid Crazy Dust 2027
@@ -9,14 +10,15 @@ site_url: https://docteurzoidberg.github.io/403/
 repo_url: https://github.com/docteurzoidberg/403
 repo_name: docteurzoidberg/403
 
-# docs_dir = web/docs/ : symlinks vers README.md, vehicule/, raid/ (contenu source à la racine)
-# site_dir = web/build/ : artefacts de build
+# docs_dir: .stage/, the copy of docs/ (docs/ links to vehicule/, raid/ and
+# budget.md at the repository root); site_dir: build/
 docs_dir: .stage
-site_dir: build-zensical
+site_dir: build
 
 theme:
   name: material
-  custom_dir: .stage-overrides
+  variant: modern
+  custom_dir: overrides
   language: fr
   logo: assets/logo.png
   favicon: assets/favicon.svg
@@ -49,6 +51,13 @@ theme:
     - toc.follow
   icon:
     repo: fontawesome/brands/github
+
+# Site look (colors, fonts, galleries, banners, timelines…). The home page
+# also loads assets/extra.css, for its hero (see overrides/home.html).
+extra_css:
+  - assets/extra-modern.css
+extra_javascript:
+  - assets/extra-modern.js
 
 extra:
   generator: false
