@@ -22,6 +22,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r web/requirements.txt
 
+      # Secrets, links and images, budget, journals, lists, menu
+      - name: Check content
+        run: python3 web/scripts/check.py
+
       # Zensical (zensical.yml); site.sh first copies web/docs/ with its
       # symlinks resolved, Zensical does not follow them
       - name: Build site

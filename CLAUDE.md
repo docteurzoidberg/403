@@ -69,7 +69,7 @@ web/                              → sous-dossier du projet : site Zensical
                                     (config, venv, build, scripts)
                                     consomme vehicule/ et raid/ en lecture seule
 
-plans/                            → études et plans de travail (format commun du skill etude-plan),
+plans/                            → LOCAL, non versionné : études et plans de travail (format commun du skill etude-plan),
                                     journal.md, plans finis dans history/
 ```
 
@@ -151,6 +151,9 @@ rendue via un template HTML dédié `web/overrides/home.html`.
 **À garder en tête en éditant** : modifier le contenu de la hero = éditer `home.html` (pas `index.md`).
 
 ### Plans et briefs
+
+`plans/` et `prompts/` restent **en local** : ignorés par git, ils ne partent plus sur GitHub (décision du
+2026-12-16 ; `web/scripts/check.py` refuse le push si un de leurs fichiers est versionné).
 
 Historique, du temps de MkDocs : brief d'implémentation phase 1 [`prompts/0_MKDOCS_PLAN.md`](prompts/0_MKDOCS_PLAN.md).
 

@@ -9,15 +9,15 @@ La restauration sera effectuée à l'atelier El Hassan Tolerie (Tiznit, Maroc).
 
 ## Sommaire
 
-- [Joints & caoutchoucs](#joints--caoutchoucs)
-- [Coulisses & lèche-vitres](#coulisses--lèche-vitres)
-- [Garnitures extérieures (baguettes, encadrements)](#garnitures-extérieures)
+- [Joints & caoutchoucs](#joints-caoutchoucs)
+- [Coulisses & lèche-vitres](#coulisses-leche-vitres)
+- [Garnitures extérieures (baguettes, encadrements)](#garnitures-exterieures)
 - [Ciel de toit](#ciel-de-toit)
-- [Sellerie & tissu siège](#sellerie--tissu-siège)
-- [Isolation phonique & thermique](#isolation-phonique--thermique)
-- [Tapis & moquette de sol](#tapis--moquette-de-sol)
-- [Fixations & agrafes](#fixations--agrafes)
-- [Divers intérieur](#divers-intérieur)
+- [Sellerie & tissu siège](#sellerie-tissu-siege)
+- [Isolation phonique & thermique](#isolation-phonique-thermique)
+- [Tapis & moquette de sol](#tapis-moquette-de-sol)
+- [Fixations & agrafes](#fixations-agrafes)
+- [Divers intérieur](#divers-interieur)
 
 ---
 

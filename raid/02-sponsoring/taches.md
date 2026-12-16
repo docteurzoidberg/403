@@ -3,8 +3,8 @@
 Démarches de sponsoring pour le raid Crazy Dust : contacts, montage de dossiers, relances.  
 Géré via le skill `/todo` (code : `sponsoring`).
 
-Modèle d'orga : [`modele-orga/dossier-sponsoring-crazy-dust.pdf`](modele-orga/dossier-sponsoring-crazy-dust.pdf).  
-Fiches sponsors : [`sponsors/`](sponsors/) (une fiche par sponsor approché).
+Modèle d'orga : `modele-orga/dossier-sponsoring-crazy-dust.pdf` (dans le dépôt, pas sur le site).  
+Fiches sponsors : une par sponsor approché, dans `sponsors/` — [Norauto](sponsors/norauto/dossier-norauto.md).
 
 ## À faire
 

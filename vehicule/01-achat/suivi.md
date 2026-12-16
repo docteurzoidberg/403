@@ -42,7 +42,7 @@
 
 ### Photos de l'annonce
 
-3 photos extraites de l'annonce — voir [`photos/`](photos/) :
+3 photos extraites de l'annonce — voir la [galerie Achat](../../galeries/01-achat.md) :
 
 - `annonce-01.jpg` — 3/4 avant gauche, extérieur
 - `annonce-02.jpg` — arrière, dans le garage du vendeur (404 cabriolet à côté)
@@ -50,7 +50,7 @@
 
 ### Photos envoyées par le vendeur (2026-05-26)
 
-10 photos reçues via Discord — voir [`photos/`](photos/) :
+10 photos reçues via Discord — voir la [galerie Achat](../../galeries/01-achat.md) :
 
 - `vendeur-01.jpg` — coffre ouvert vu de l'arrière, roue de secours et banquettes déposées visibles
 - `vendeur-02.jpg` — profil droit extérieur, carrosserie complète, capot fermé

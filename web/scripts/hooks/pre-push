@@ -10,6 +10,18 @@ if [[ ! -x "$WEB_DIR/scripts/site.sh" ]] && [[ ! -f "$WEB_DIR/scripts/site.sh" ]
   exit 0
 fi
 
+# Content checks (secrets, links and images, budget, journals, lists, menu)
+# on every commit being pushed
+zero=0000000000000000000000000000000000000000
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  [[ -z "${local_sha:-}" || "$local_sha" == "$zero" ]] && continue
+  echo "pre-push: checking $local_sha..."
+  if ! python3 "$WEB_DIR/scripts/check.py" --rev "$local_sha" --quiet; then
+    echo "pre-push: fix the errors above, push refused" >&2
+    exit 1
+  fi
+done
+
 if [[ ! -x "$WEB_DIR/.venv/bin/zensical" ]]; then
   echo "pre-push: Zensical venv not found in $WEB_DIR/.venv/" >&2
   echo "          create it: cd web && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2
