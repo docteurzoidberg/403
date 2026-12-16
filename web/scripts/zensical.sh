@@ -95,7 +95,12 @@ case "${1:-build}" in
       done
     ) &
     trap 'kill $!' EXIT
-    "$ZENSICAL" serve -f zensical.yml "${@:2}"
+    # Zensical restarts itself when the config or a template changes, and
+    # then fails to bind its port: start it again once the port is free.
+    until "$ZENSICAL" serve -f zensical.yml "${@:2}"; do
+      echo "zensical.sh: server stopped, restarting" >&2
+      sleep 2
+    done
     ;;
   *)
     echo "usage: [DOC_CSS=full|palette|none] $0 build | serve [zensical options]" >&2
