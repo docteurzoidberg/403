@@ -926,6 +926,40 @@ body:has(.home-403) .md-top {
   max-width: 220px;
 }
 
+/* Coco-pilote: a centred line of its own under the two pilots */
+.home-403__pilots-extra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.md-typeset .home-403__pilots-extra-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--md-default-fg-color);
+}
+
+/* No role line under the hen's name: keep the same gap before her bio */
+.home-403__pilots-extra .home-403__pilot-name {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .home-403__pilots-extra {
+    margin-top: 2.5rem;
+    gap: 1.2rem;
+  }
+  .md-typeset .home-403__pilots-extra-title {
+    font-size: 1.6rem;
+  }
+}
+
 /* =====================================================================
    Section 4 — Avancement / Timeline
    ===================================================================== */
