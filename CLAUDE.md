@@ -161,10 +161,9 @@ seule** — ne jamais déplacer ou réécrire ces fichiers pour les besoins du s
   journaux, listes, menu). Il tourne aussi dans le hook `pre-push`, le déploiement GitHub et `publish-403` ; une
   erreur bloque la publication, un avertissement non. `--external` teste en plus les liens vers d'autres sites.
 - **Aperçu des liens** (Discord, réseaux sociaux) : balises `og:`/`twitter:` dans `web/overrides/main.html`, même
-  titre, description et images sur toutes les pages. Deux images, refaites par `python3 web/scripts/make-share-card.py` :
-  `og-card.png` (1200 × 630, plein cadre, pour Discord, X, Facebook ; plus de 600 Ko exprès) puis
-  `og-card-square.jpg` (630 × 630, pour les miniatures de WhatsApp, qui prendrait la première image de moins de
-  600 Ko : comportement non documenté, choisi par DrZoid le 2026-12-16).
+  titre, description et image sur toutes les pages. Une seule image, `web/docs/assets/og-card.jpg` (1200 × 630, plein
+  cadre, moins de 600 Ko pour WhatsApp), refaite par `python3 web/scripts/make-share-card.py`. Jamais deux `og:image` :
+  Discord les affiche toutes en galerie (constaté le 2026-12-16).
 - **Galeries** : `web/docs/galeries/<phase>.md` listent les photos à la main (image + légende en italique) ; une
   nouvelle photo de phase à montrer s'y ajoute.
 - `web/docs/fiches-techniques.md` : page des cartes de fiches (liste de liens, le script ajoute image et résumé lus

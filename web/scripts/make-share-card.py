@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Makes the share images, the pictures that Discord, social networks and
-messaging apps show under a link to the site (see overrides/main.html).
-
-- web/docs/assets/og-card.png, 1200 x 630, for large previews (Discord, X,
-  Facebook): the hero photo, full bleed, with the title and the raid's dates
-  centred at the bottom. Saved as PNG on purpose, well over 600 KB: WhatsApp
-  is said to take the first og:image under 600 KB (not documented), so it
-  skips this one and takes the square below.
-- web/docs/assets/og-card-square.jpg, 630 x 630, for small previews
-  (WhatsApp): the whole car above a dark panel with the title.
+"""Makes the share card (web/docs/assets/og-card.jpg), the image that Discord,
+social networks and messaging apps show under a link to the site (see
+overrides/main.html): 1200 x 630, the hero photo, full bleed, with the title
+and the raid's dates centred at the bottom. One image only: Discord shows
+every og:image it finds, as a gallery. Kept under 600 KB, WhatsApp's limit.
 
 Fonts: Cormorant Garamond and JetBrains Mono (SIL Open Font License),
 downloaded once from the Google Fonts repository into ~/.cache/crazy-403-fonts.
@@ -24,12 +19,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 WEB = Path(__file__).resolve().parent.parent
 PHOTO = WEB / "docs/assets/ia-concept-01.png"
-LARGE = WEB / "docs/assets/og-card.png"
-SQUARE = WEB / "docs/assets/og-card-square.jpg"
+CARD = WEB / "docs/assets/og-card.jpg"
 LARGE_SIZE = (1200, 630)
-SQUARE_SIZE = 630
 WHATSAPP_LIMIT = 600 * 1024
-CAR_CENTRE = 0.49  # horizontal centre of the car in the photo, 0 to 1
 
 FONT_CACHE = Path.home() / ".cache/crazy-403-fonts"
 FONTS = {
@@ -39,7 +31,6 @@ FONTS = {
 
 SAND = (243, 233, 210)
 SAND_DIM = (214, 196, 160)
-ORANGE = (201, 113, 68)
 ORANGE_LIGHT = (230, 150, 105)
 INK = (20, 14, 10)
 
@@ -105,34 +96,12 @@ def large_card(photo):
     return card
 
 
-def square_card(photo):
-    side = SQUARE_SIZE
-    card = Image.new("RGB", (side, side), INK)
-    car = photo.resize((side + 60, round(photo.height * (side + 60) / photo.width)), Image.LANCZOS)
-    card.paste(car, (round(side / 2 - car.width * CAR_CENTRE), -40))
-    fade = vertical_fade((side, side), 300, 130, 1.3)
-    card = Image.composite(Image.new("RGB", (side, side), INK), card, fade)
-
-    draw = ImageDraw.Draw(card)
-    x0 = 48
-    spaced(draw, (x0, 420), "CRAZY DUST · 2027", font("mono", 20, 600), ORANGE, 6)
-    draw.text((x0 - 3, 440), "Crazy 403", font=font("serif", 92, 600), fill=SAND,
-              features=["lnum"])
-    draw.line((x0, 560, x0 + 90, 560), fill=ORANGE, width=3)
-    spaced(draw, (x0, 578), "14 → 21 NOV. 2027 · MAROC", font("mono", 17, 500), SAND_DIM, 4)
-    return card
-
-
 def main():
-    photo = Image.open(PHOTO).convert("RGB")
-    large_card(photo).save(LARGE, "PNG")
-    square_card(photo).save(SQUARE, "JPEG", quality=88, optimize=True, progressive=True)
-    for path in (LARGE, SQUARE):
-        print(f"{path.relative_to(WEB.parent)}: {path.stat().st_size // 1024} KiB")
-    if LARGE.stat().st_size <= WHATSAPP_LIMIT:
-        raise SystemExit(f"{LARGE.name} must weigh more than 600 KB, or WhatsApp takes it")
-    if SQUARE.stat().st_size >= WHATSAPP_LIMIT:
-        raise SystemExit(f"{SQUARE.name} must weigh less than 600 KB, or WhatsApp skips it")
+    large_card(Image.open(PHOTO).convert("RGB")).save(
+        CARD, "JPEG", quality=86, optimize=True, progressive=True)
+    print(f"{CARD.relative_to(WEB.parent)}: {CARD.stat().st_size // 1024} KiB")
+    if CARD.stat().st_size >= WHATSAPP_LIMIT:
+        raise SystemExit(f"{CARD.name} must weigh less than 600 KB, or WhatsApp skips it")
 
 
 if __name__ == "__main__":
