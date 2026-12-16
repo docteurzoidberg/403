@@ -8,16 +8,16 @@ Le projet couvre deux axes parallèles :
 1. **Le véhicule** — achat, préparation export, restauration au Maroc, préparation raid
 2. **Le raid** — inscription, logistique, dossier de sponsoring éventuel
 
-Documentation bilingue : français (principal) + anglais (sections sponsoring notamment).
+Documentation en français. Une version anglaise est envisagée pour le sponsoring ; rien n'est rédigé en anglais pour l'instant.
 
 Surnom du projet : **la Crazy 403**.
 
 ## Statut actuel
 
-*Mis à jour le 2026-12-14.*
+*Mis à jour le 2026-12-16.*
 
 - Véhicule : récupéré, à la maison depuis le 2026-07-10 ; préparation export en cours (voir son `suivi.md`)
-- Raid : édition 2027 publiée (14 au 21 novembre 2027) ; inscription faite (2026-12-15)
+- Raid : édition 2027 publiée (14 au 21 novembre 2027) ; inscription faite (2026-12-15, acompte payé)
 - Sponsoring : dossiers rédigés (générique et Norauto), rien d'envoyé
 
 ## Agents du projet
@@ -29,25 +29,44 @@ Deux agents travaillent sur ce dépôt :
 | **Claude Code** | sur le PC de DrZoid, dans ce dépôt | travail de fond : site, structure, plans, skills, documents |
 | **Lucien** | agent du village my-ai-village (Hermes), bot Discord « Lucien » dans le salon #crazy-dust, où Zill suit aussi le projet | le quotidien demandé sur Discord : listes, journaux, budget, questions en suspens, schémas du faisceau (modifiés seulement à la demande de DrZoid) ; il commite dans son propre clone et publie par `publish-403` ; avec Zill, il ne traite que la Crazy 403 |
 
-- Lucien a remplacé Dusty (agent openclaw, arrêté le 2026-12-14) : voir `plans/history/plan-lucien-handover.md`.
+- Lucien a remplacé Dusty (agent openclaw, arrêté le 2026-12-14) : voir `plans/history/plan-lucien-handover.md` (local).
 - Le dépôt peut changer sans Claude Code : faire un `git fetch` et comparer à `origin/main` en début de séance.
 - Les skills `/todo`, `/journal`, `/budget` et `/faisceau` de ce dépôt ont leur copie chez Lucien : quand l'un d'eux change,
   toujours prévenir une séance du village (dépôt my-ai-village) : elle reporte le changement et le réinstalle (les skills
   de Lucien sont verrouillés dans son profil, seule une installation depuis le dépôt du village les change).
-- Le dépôt et le site sont publics : aucun identifiant Discord, adresse locale ni jeton dans un fichier versionné.
+- Le dépôt et le site sont publics : aucun identifiant Discord, adresse locale ni jeton dans un fichier versionné
+  (`web/scripts/check.py` le vérifie avant chaque publication).
+
+Skills du dépôt (`.claude/skills/`) :
+
+| Skill | Rôle | Copie chez Lucien |
+|---|---|---|
+| `/todo` | les 6 listes de travail | oui |
+| `/journal` | les 5 journaux `suivi.md` | oui |
+| `/budget` | `budget.md`, recalcul des sous-totaux et du récapitulatif | oui |
+| `/faisceau` | schémas WireViz du faisceau (`electricite/`) | oui |
+| `/fiche-fusion` | images des fiches consoles tirées des modèles Fusion 360 | non |
 
 ## Structure du dossier
 
 ```
-vehicule/
+README.md, CLAUDE.md
+budget.md                         → budget par phase (cf. « Édition du budget »)
+questions-en-suspens.md           → décisions et informations en attente (pas publié sur le site)
+
+vehicule/                         → chaque phase : suivi.md (journal), taches.md (liste), photos/
   01-achat/                       → suivi de l'achat + photos
   02-preparation-export/          → préparation pour transport vers le Maroc
     pieces-a-acheter.md           → pièces à acquérir avant départ (FR ou atelier Maroc)
     taches.md                     → tâches avant départ
+    fiche-interieur.md            → réfection intérieur / carrosserie (joints, sellerie, garnitures…)
   03-restauration-maroc/          → restauration sur place
     taches.md                     → tâches de restauration
+    peinture.md                   → choix de la couleur de peinture (à décider)
   04-preparation-raid/            → préparation raid côté véhicule
     taches.md                     → tâches prep raid (post-atelier)
+    deco-accessoires.md           → déco et gadgets
+    dji-power-1000-mini.md        → fiche technique de la batterie DJI Power 1000 Mini (publiée, hors menu)
     electricite/                  → GÉNÉRÉ par electricite/generate.sh : pages et schémas/ (PNG, SVG,
                                     nomenclatures) du faisceau — ne pas éditer à la main
   fiches/                         → fiches techniques par modification/transformation
@@ -56,26 +75,37 @@ vehicule/
       photos/                     → photos liées à cette modification
 
 raid/
+  crazy-dust-fiche.md             → tout sur le raid (cf. « Fiche raid Crazy Dust »)
   01-inscription/                 → démarches d'inscription au Crazy Dust
     taches.md                     → inscriptions / admin raid
-  02-sponsoring/                  → dossier sponsor (FR + EN)
+  02-sponsoring/                  → sponsoring
+    dossier-fr.md                 → dossier de sponsoring générique
+    sponsors/<nom>/               → un dossier par sponsor approché (dossier publié, notes.md exclues du site)
+    modele-orga/                  → modèle de dossier de l'organisateur (PDF, exclu du site)
     taches.md                     → démarches sponsoring (contacts, dossiers, relances)
-  03-photos-evenement/            → photos pendant le raid (futur)
+  tenue-pilote/                   → tenue pilote (tenue.md, notes.md, photos/)
+  03-photos-evenement/            → photos pendant le raid (futur ; dossier vide, pas versionné)
 
 electricite/                      → faisceau électrique : sources WireViz (capot, habitacle, cables, gadgets),
                                     img/, generate.sh ; archive/ locale non versionnée
 
 web/                              → sous-dossier du projet : site Zensical
-                                    (config, venv, build, scripts)
+                                    (config, venv, build, scripts, check.py)
                                     consomme vehicule/ et raid/ en lecture seule
+
+.github/workflows/deploy.yml      → à chaque push sur main : check.py, build, publication GitHub Pages
+.claude/skills/                   → skills du dépôt (cf. « Agents du projet »)
 
 plans/                            → LOCAL, non versionné : études et plans de travail (format commun du skill etude-plan),
                                     journal.md, plans finis dans history/
+prompts/                          → LOCAL, non versionné : anciens briefs
 ```
 
 ## Listes de travail
 
-6 fichiers de listes recensent les items ouverts par phase. Format checklist markdown (`- [ ] item` / `- [x] item`) sous un en-tête `## À faire`, avec sous-sections optionnelles `### <Catégorie>` (Sellerie, Mécanique, Carrosserie, etc.) quand une liste s'y prête. Un item terminé est coché et reste dans la liste — il n'est pas automatiquement déplacé.
+6 fichiers de listes recensent les items ouverts par phase. Format checklist markdown (`- [ ] item` / `- [x] item`) sous un en-tête `## À faire` (la liste `prep-raid` sépare
+`## Matériel à acheter` et `## Tâches`), avec sous-sections optionnelles `### <Catégorie>` (Sellerie, Mécanique, Carrosserie, etc.) quand une liste s'y prête. Un item terminé est coché et reste dans la liste — il n'est pas automatiquement déplacé. Un item abandonné ou
+résolu autrement est barré (`- ~~[ ] item~~ — raison`).
 
 | Code | Liste | Fichier |
 |---|---|---|
@@ -131,6 +161,8 @@ seule** — ne jamais déplacer ou réécrire ces fichiers pour les besoins du s
 - **Vérifier avant de pousser : `python3 web/scripts/check.py`** (secrets, liens et images des pages, budget,
   journaux, listes, menu). Il tourne aussi dans le hook `pre-push`, le déploiement GitHub et `publish-403` ; une
   erreur bloque la publication, un avertissement non. `--external` teste en plus les liens vers d'autres sites.
+- **Galeries** : `web/docs/galeries/<phase>.md` listent les photos à la main (image + légende en italique) ; une
+  nouvelle photo de phase à montrer s'y ajoute.
 - `web/docs/fiches-techniques.md` : page des cartes de fiches (liste de liens, le script ajoute image et résumé lus
   dans chaque fiche). Une nouvelle fiche s'ajoute à cette liste **et** au menu de `zensical.yml`.
 
@@ -181,8 +213,13 @@ Plan homepage hero page (implémenté) : [`prompts/1_MKDOCS_HOMEPAGE_PLAN.md`](p
 | Fiche | Fichier | État |
 |---|---|---|
 | Remplacement dynamo → alternateur | `vehicule/fiches/dynamo-alternateur/fiche.md` | Complète |
-| Aménagement galerie de toit | `vehicule/fiches/galerie-toit/fiche.md` | Vide — à compléter |
-| Faisceau accessoires / gadgets | `vehicule/fiches/faisceau-accessoires/fiche.md` | Vide — à compléter |
+| Aménagement galerie de toit | `vehicule/fiches/galerie-toit/fiche.md` | Commencée (dimensions, aménagement) |
+| Faisceau accessoires / gadgets | `vehicule/fiches/faisceau-accessoires/fiche.md` | Commencée (principe, circuits) |
+| Modification faisceau | `vehicule/fiches/faisceau-modification/fiche.md` | Rédigée (matériel, étapes) |
+| Support coupe-circuit batterie | `vehicule/fiches/coupe-circuit/fiche.md` | Rédigée |
+| Galerie de tableau de bord | `vehicule/fiches/galerie-tableau-de-bord/fiche.md` | Ébauche (principe, références) |
+| Compresseur 12V DIY | `vehicule/fiches/compresseur-12v/fiche.md` | Rédigée, à compléter au fil de la conception |
+| Éclairage — références ampoules | `vehicule/fiches/eclairage/fiche.md` | Références relevées |
 | Consoles (haute + centrale, assemblage) | `vehicule/fiches/consoles/fiche.md` | Rédigée le 2026-12-15 |
 | Console haute | `vehicule/fiches/console-haute/fiche.md` | Rédigée le 2026-12-15 |
 | Console centrale | `vehicule/fiches/console-centrale/fiche.md` | Rédigée le 2026-12-15 |
@@ -208,7 +245,8 @@ Les schémas WireViz du faisceau (repris de Volt, l'agent électricien d'opencla
 - Format montants : séparateur milliers = espace (`3 000`), décimales = point (`230.80`), inconnu = `-`
 - Statuts : ✅ Payé · ✅ Reçu <date> · ✅ Offert · 💭 À acheter · 💭 À renseigner — pas de statut « Commandé » : DrZoid paie toujours à la commande, une
   pièce commandée est donc ✅ Payé (décision du 2026-12-14)
-- Après édition : reconstruire le site (`bash web/scripts/site.sh build`) puis commit + push
+- Après édition : reconstruire le site (`bash web/scripts/site.sh build`) puis commit + push ; `check.py` (hook
+  `pre-push`) refuse le push si un sous-total ou le récapitulatif ne tombe pas juste
 
 Gestion via le skill `/budget` (cf. [`.claude/skills/budget/SKILL.md`](.claude/skills/budget/SKILL.md)) : ajouter un élément, mettre à jour, consulter — recalcul automatique des sous-totaux et du récap global.
 

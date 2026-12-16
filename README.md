@@ -9,6 +9,10 @@ Préparation à la participation au raid **Crazy Dust 2027** à bord d'une **Peu
 Ce dépôt documente l'ensemble du projet, de l'achat du véhicule jusqu'au départ en raid :
 la restauration au Maroc, les démarches d'inscription, et la recherche de sponsoring.
 
+- **Raid** : Crazy Dust 2027, du 14 au 21 novembre 2027, au Maroc
+- **Voiture** : Peugeot 403 break de 1961
+- **Site du projet** : <https://docteurzoidberg.github.io/403/>
+
 ---
 
 ## Avancement
@@ -19,8 +23,23 @@ la restauration au Maroc, les démarches d'inscription, et la recherche de spons
 | Préparation export | 🔧 En cours |
 | Restauration Maroc | ⏳ À venir |
 | Préparation raid | ⏳ À venir |
-| Inscription Crazy Dust | ⏳ À venir |
+| Inscription Crazy Dust | ✅ Faite le 2026-12-15 (acompte payé) |
 | Sponsoring | 🔄 Dossiers rédigés, rien d'envoyé |
+
+---
+
+## Où trouver quoi
+
+| Quoi | Où |
+|---|---|
+| Journaux de bord, par phase | `vehicule/<phase>/suivi.md`, `raid/01-inscription/suivi.md` |
+| Listes de travail | `vehicule/<phase>/taches.md`, `vehicule/02-preparation-export/pieces-a-acheter.md`, `raid/*/taches.md` |
+| Budget | [`budget.md`](budget.md) |
+| Fiches techniques | `vehicule/fiches/<nom>/fiche.md` |
+| Faisceau électrique | `electricite/` (sources WireViz), pages générées dans `vehicule/04-preparation-raid/electricite/` |
+| Le raid | [`raid/crazy-dust-fiche.md`](raid/crazy-dust-fiche.md) |
+| Sponsoring | `raid/02-sponsoring/` |
+| Site web | `web/` (Zensical), publié par GitHub Actions à chaque push sur `main` |
 
 ---
 
