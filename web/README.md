@@ -85,7 +85,7 @@ web/
 └── scripts/
     ├── site.sh         → build / serve
     ├── check.py        → vérification du contenu avant publication
-    ├── make-share-card.py → image d'aperçu des liens (assets/og-card.jpg)
+    ├── make-share-card.py → images d'aperçu des liens (assets/og-card.png et og-card-square.jpg)
     ├── setup-hooks.sh  → installe les hooks git (idempotent)
     └── hooks/
         └── pre-push    → build, bloque le push si KO
