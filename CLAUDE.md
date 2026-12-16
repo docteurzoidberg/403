@@ -97,6 +97,9 @@ web/                              → sous-dossier du projet : site Zensical
 .github/workflows/deploy.yml      → à chaque push sur main : check.py, build, publication GitHub Pages
 .claude/skills/                   → skills du dépôt (cf. « Agents du projet »)
 
+manuels/                          → LOCAL, non versionné, hors site : manuels et fiches constructeur en PDF, un
+                                    sous-dossier par marque (batteries nomades, étude du 2026-12-16)
+
 plans/                            → LOCAL, non versionné : études et plans de travail (format commun du skill etude-plan),
                                     journal.md, plans finis dans history/
 ```

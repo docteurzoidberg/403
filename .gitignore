@@ -33,3 +33,6 @@ web/.stage/
 # Briefs, studies and plans: local only, never on GitHub (decision of 2026-12-16)
 /plans/
 /prompts/
+
+# Manufacturer manuals (PDF): local only, not versioned (DrZoid, 2026-12-16)
+/manuels/
