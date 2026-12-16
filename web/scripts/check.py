@@ -223,7 +223,11 @@ def links_of(text):
 # ---------------------------------------------------------------- site map
 
 def read_config(files):
-    text = files.read_text(CONFIG)
+    # Commits from before the move to Zensical have web/mkdocs.yml instead
+    config = next((c for c in (CONFIG, "web/mkdocs.yml") if c in files.modes), None)
+    if config is None:
+        return [], []
+    text = files.read_text(config)
     excludes, nav, section = [], [], None
     for line in text.split("\n"):
         if re.match(r"^\S", line):
