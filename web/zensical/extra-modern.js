@@ -126,3 +126,306 @@
     }
   });
 })();
+
+// =====================================================================
+// Second pass: banners, status pills, journal timeline, task progress,
+// budget dashboard, fiche cards, footer.
+// =====================================================================
+(function () {
+  "use strict";
+
+  var article = document.querySelector(".md-content .md-typeset");
+  var path = window.location.pathname;
+
+  // Site root URL, from the logo (assets/logo.png sits at the root).
+  var logo = document.querySelector(".md-header__button.md-logo img");
+  var root = logo ? logo.src.replace(/assets\/logo\.png.*$/, "") : "/";
+
+  var MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.",
+                "août", "sept.", "oct.", "nov.", "déc."];
+  var DEPARTURE = new Date(2027, 10, 14);  // Crazy Dust 2027: 14 to 21 November
+  var RACE_END = new Date(2027, 10, 21);
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // Days left before the departure, or null once it has started.
+  function daysLeft() {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var days = Math.round((DEPARTURE - today) / 86400000);
+    return days >= 0 ? days : null;
+  }
+  window.crazy403DaysLeft = daysLeft;
+
+  // ---------- Status pills (G) ----------
+  // "**Statut** : <emoji> En cours" paragraphs become a colored pill.
+  function statusKind(text) {
+    if (/termin|complet|fait|reçu/i.test(text)) return "done";
+    if (/en cours/i.test(text)) return "progress";
+    if (/à venir|a venir|pas commenc|vide/i.test(text)) return "pending";
+    return "neutral";
+  }
+  var pill = null;
+  if (article) {
+    Array.prototype.some.call(article.querySelectorAll(":scope > p"), function (p) {
+      var strong = p.firstElementChild;
+      if (!strong || strong.tagName !== "STRONG" || !/^statut$/i.test(strong.textContent.trim())) return false;
+      var text = p.textContent.replace(/^\s*statut\s*:?\s*/i, "")
+        .replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu, "").trim();
+      pill = el("p", "status-pill status-pill--" + statusKind(text));
+      pill.appendChild(el("span", "status-pill__dot"));
+      pill.appendChild(el("span", "status-pill__text", text));
+      p.replaceWith(pill);
+      return true;
+    });
+  }
+
+  // ---------- Phase banners (C) ----------
+  var PHASES = [
+    { match: /\/vehicule\/01-achat\/|\/galeries\/01-/, label: "Phase 1 · Achat",
+      image: "vehicule/01-achat/photos/annonce-01.jpg" },
+    { match: /\/vehicule\/02-preparation-export\/|\/galeries\/02-/, label: "Phase 2 · Préparation export",
+      image: "vehicule/02-preparation-export/photos/pneus-at-grabber.jpg" },
+    { match: /\/vehicule\/03-restauration-maroc\/|\/galeries\/03-/, label: "Phase 3 · Restauration au Maroc",
+      image: "vehicule/03-restauration-maroc/photos/403-couleur-ref-01.png" },
+    { match: /\/vehicule\/04-preparation-raid\/|\/galeries\/04-/, label: "Phase 4 · Préparation raid",
+      image: "vehicule/04-preparation-raid/photos/ia-concept-01.png" },
+    { match: /\/raid\//, label: "Le raid · Crazy Dust 2027",
+      image: "raid/tenue-pilote/photos/ecusson-concept-ia-v1.png" },
+    { match: /\/fiches-techniques\//, label: "Le véhicule",
+      image: "vehicule/01-achat/photos/voiture-profil-gauche-jantes.jpg" }
+  ];
+  var phase = null;
+  PHASES.some(function (p) { return p.match.test(path) && (phase = p); });
+  var h1 = article && article.querySelector("h1");
+  if (phase && h1) {
+    var banner = el("header", "page-banner");
+    banner.style.setProperty("--page-banner-image", "url('" + root + phase.image + "')");
+    var inner = el("div", "page-banner__inner");
+    inner.appendChild(el("p", "page-banner__kicker", phase.label));
+    h1.parentNode.insertBefore(banner, h1);
+    inner.appendChild(h1);
+    if (pill) inner.appendChild(pill);
+    banner.appendChild(inner);
+    document.body.classList.add("has-page-banner");
+    // The rule that followed the status line is no longer needed
+    var after = banner.nextElementSibling;
+    if (after && after.tagName === "HR") after.remove();
+  }
+
+  // ---------- Journal timeline (A) ----------
+  var DATE = /^(\d{4})-(\d{2}|\?\?)(?:-(\d{2}|\?\?))?\s*(?:—|–|-)?\s*(.*)$/;
+  function formatDate(year, month, day) {
+    var m = /^\d+$/.test(month) ? MONTHS[parseInt(month, 10) - 1] : null;
+    var d = day && /^\d+$/.test(day) ? String(parseInt(day, 10)) : null;
+    return { main: [d, m].filter(Boolean).join(" ") || year, year: year };
+  }
+  if (article && /\/suivi\/?$/.test(path)) {
+    Array.prototype.slice.call(article.querySelectorAll(":scope > h3")).forEach(function (h3) {
+      var title = h3.firstChild && h3.firstChild.nodeType === Node.TEXT_NODE ? h3.firstChild : null;
+      var match = title && title.textContent.trim().match(DATE);
+      if (!match) return;
+      var entry = el("section", "journal-entry");
+      var date = formatDate(match[1], match[2], match[3]);
+      var when = el("div", "journal-entry__date");
+      when.title = match[0].split(/\s*(?:—|–)\s*/)[0];
+      when.appendChild(el("span", "journal-entry__day", date.main));
+      when.appendChild(el("span", "journal-entry__year", date.year));
+      var body = el("div", "journal-entry__body");
+      entry.appendChild(when);
+      entry.appendChild(body);
+      h3.parentNode.insertBefore(entry, h3);
+      title.textContent = match[4];
+      if (!match[4]) h3.classList.add("journal-entry__title--empty");
+      body.appendChild(h3);
+      var next = entry.nextElementSibling;
+      while (next && !/^H[1-3]$/.test(next.tagName)) {
+        var after = next.nextElementSibling;
+        if (next.tagName === "HR") next.remove();
+        else body.appendChild(next);
+        next = after;
+      }
+    });
+    var first = article.querySelector(".journal-entry");
+    if (first) first.parentNode.classList.add("has-journal-timeline");
+  }
+
+  // ---------- Task progress (B) ----------
+  function progressBar(done, total, className) {
+    var box = el("div", className);
+    var bar = el("div", className + "__bar");
+    var fill = el("div", className + "__fill");
+    fill.style.width = (total ? Math.round(100 * done / total) : 0) + "%";
+    bar.appendChild(fill);
+    box.appendChild(bar);
+    box.appendChild(el("span", className + "__label", done + " / " + total + " fait" + (done > 1 ? "s" : "")));
+    return box;
+  }
+  if (article && /\/(taches|pieces-a-acheter)\/?$/.test(path)) {
+    var boxes = article.querySelectorAll(".task-list-item input[type=checkbox]");
+    var checked = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+    if (boxes.length) {
+      var global = progressBar(checked, boxes.length, "task-progress");
+      var anchor = article.querySelector(".page-banner") || article.querySelector("h1");
+      if (anchor) anchor.parentNode.insertBefore(global, anchor.nextSibling);
+      // A small counter after each category title (h3)
+      Array.prototype.forEach.call(article.querySelectorAll("h3"), function (h3) {
+        var total = 0, done = 0, node = h3.nextElementSibling;
+        while (node && !/^H[1-3]$/.test(node.tagName)) {
+          Array.prototype.forEach.call(node.querySelectorAll ? node.querySelectorAll(".task-list-item input[type=checkbox]") : [], function (b) {
+            total++;
+            if (b.checked) done++;
+          });
+          node = node.nextElementSibling;
+        }
+        if (!total) return;
+        var count = el("span", "task-count" + (done === total ? " task-count--done" : ""), done + "/" + total);
+        var link = h3.querySelector(".headerlink");
+        h3.insertBefore(count, link);
+      });
+    }
+  }
+
+  // ---------- Budget dashboard (F) ----------
+  function amount(text) {
+    var clean = text.replace(/\*?\([^)]*\)\*?/g, "").replace(/[€+*\s  ]/g, "");
+    return /^\d+(\.\d+)?$/.test(clean) ? parseFloat(clean) : null;
+  }
+  function euros(value) {
+    var cents = Math.round(value * 100) % 100 !== 0;
+    return value.toLocaleString("fr-FR", { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 }) + " €";
+  }
+  if (article && /\/budget\/?$/.test(path)) {
+    var recap = Array.prototype.find.call(article.querySelectorAll("h2"), function (h) {
+      return /récapitulatif global/i.test(h.textContent);
+    });
+    var table = recap && recap.nextElementSibling && recap.nextElementSibling.querySelector
+      ? (recap.nextElementSibling.tagName === "TABLE" ? recap.nextElementSibling : recap.nextElementSibling.querySelector("table"))
+      : null;
+    if (table) {
+      var phases = [], total = null;
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        var cells = row.cells;
+        var name = cells[0].textContent.trim();
+        var paid = amount(cells[1].textContent);
+        var planned = amount(cells[2].textContent);
+        var partial = /partiel|compléter|renseigner/i.test(cells[2].textContent);
+        if (/total/i.test(name)) total = { paid: paid, planned: planned, more: /\+/.test(cells[2].textContent) };
+        else phases.push({ name: name.replace(/^\d+\s*-\s*/, ""), paid: paid, planned: planned, partial: partial });
+      });
+      var dash = el("section", "budget-dash");
+      var cards = el("div", "budget-dash__cards");
+      function card(label, value, note) {
+        var c = el("div", "budget-dash__card");
+        c.appendChild(el("span", "budget-dash__label", label));
+        c.appendChild(el("span", "budget-dash__value", value));
+        if (note) c.appendChild(el("span", "budget-dash__note", note));
+        cards.appendChild(c);
+      }
+      if (total && total.paid != null) card("Payé à ce jour", euros(total.paid));
+      if (total && total.planned != null) card("Reste prévu", euros(total.planned) + (total.more ? " +" : ""), "estimation partielle");
+      if (total && total.paid != null && total.planned != null) card("Total connu", euros(total.paid + total.planned) + (total.more ? " +" : ""));
+      dash.appendChild(cards);
+      var max = Math.max.apply(null, phases.map(function (p) { return (p.paid || 0) + (p.planned || 0); }).concat([1]));
+      var bars = el("div", "budget-dash__bars");
+      phases.forEach(function (p) {
+        var row = el("div", "budget-dash__row");
+        row.appendChild(el("span", "budget-dash__phase", p.name));
+        var track = el("div", "budget-dash__track");
+        var paid = el("div", "budget-dash__paid");
+        paid.style.width = (100 * (p.paid || 0) / max) + "%";
+        var planned = el("div", "budget-dash__planned");
+        planned.style.width = (100 * (p.planned || 0) / max) + "%";
+        track.appendChild(paid);
+        track.appendChild(planned);
+        row.appendChild(track);
+        var figures = p.paid != null ? euros(p.paid) : "–";
+        if (p.planned) figures += " + " + euros(p.planned);
+        if (p.partial) figures += " *";
+        row.appendChild(el("span", "budget-dash__figures", figures));
+        bars.appendChild(row);
+      });
+      dash.appendChild(bars);
+      var legend = el("p", "budget-dash__legend");
+      legend.innerHTML = '<span class="budget-dash__key budget-dash__key--paid"></span> payé ' +
+        '<span class="budget-dash__key budget-dash__key--planned"></span> prévu ' +
+        '<span class="budget-dash__star">* prévisionnel incomplet</span>';
+      dash.appendChild(legend);
+      var intro = article.querySelector(":scope > h2");
+      if (intro) intro.parentNode.insertBefore(dash, intro.previousElementSibling && intro.previousElementSibling.tagName === "HR" ? intro.previousElementSibling : intro);
+    }
+  }
+
+  // ---------- Fiche cards (H) ----------
+  var list = article && article.querySelector(".fiche-cards");
+  if (list) {
+    Array.prototype.forEach.call(list.querySelectorAll("a"), function (link) {
+      var card = el("a", "fiche-card");
+      card.href = link.href;
+      var thumb = el("div", "fiche-card__thumb");
+      var text = el("div", "fiche-card__text");
+      text.appendChild(el("span", "fiche-card__title", link.textContent));
+      var desc = el("span", "fiche-card__desc", "");
+      text.appendChild(desc);
+      card.appendChild(thumb);
+      card.appendChild(text);
+      var item = link.closest("li") || link;
+      item.replaceWith(card);
+      fetch(link.href).then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var page = doc.querySelector(".md-content .md-typeset");
+        if (!page) return;
+        var img = page.querySelector("img");
+        if (img) thumb.style.backgroundImage = "url('" + new URL(img.getAttribute("src"), link.href).href + "')";
+        else thumb.classList.add("fiche-card__thumb--empty");
+        var p = Array.prototype.find.call(page.querySelectorAll(":scope > p"), function (q) {
+          var t = q.textContent.trim();
+          return t.length > 30 && !/^(statut|source|auteur|date|réf)/i.test(t) && !q.querySelector("img");
+        });
+        if (p) desc.textContent = p.textContent.trim().replace(/\s+/g, " ").slice(0, 150) + (p.textContent.trim().length > 150 ? "…" : "");
+      }).catch(function () {});
+    });
+    var holder = list;
+    holder.classList.add("fiche-cards--ready");
+  }
+
+  // ---------- Footer (E) ----------
+  var footer = document.querySelector(".md-footer");
+  if (footer && !document.querySelector(".home-403")) {
+    var band = el("div", "site-footer");
+    var wrap = el("div", "site-footer__inner md-grid");
+    var brand = el("div", "site-footer__brand");
+    var mark = el("span", "site-footer__logo");
+    brand.appendChild(mark);
+    var names = el("div", "");
+    names.appendChild(el("strong", "site-footer__name", "Projet Crazy 403"));
+    names.appendChild(el("span", "site-footer__sub", "Crazy Dust · 14 → 21 novembre 2027"));
+    brand.appendChild(names);
+    wrap.appendChild(brand);
+    var days = daysLeft();
+    var countdown = el("div", "site-footer__countdown");
+    if (days !== null) {
+      countdown.appendChild(el("span", "site-footer__days", "J-" + days));
+      countdown.appendChild(el("span", "site-footer__days-label", "avant le départ"));
+    } else {
+      countdown.appendChild(el("span", "site-footer__days-label",
+        new Date() <= RACE_END ? "Le raid est en cours" : "Raid terminé"));
+    }
+    wrap.appendChild(countdown);
+    var nav = el("nav", "site-footer__links");
+    [["Accueil", ""], ["Budget", "budget/"], ["Fiches techniques", "fiches-techniques/"],
+     ["Sponsoring", "raid/02-sponsoring/dossier-fr/"]].forEach(function (l) {
+      var a = el("a", "", l[0]);
+      a.href = root + l[1];
+      nav.appendChild(a);
+    });
+    wrap.appendChild(nav);
+    band.appendChild(wrap);
+    footer.insertBefore(band, footer.firstChild);
+  }
+})();

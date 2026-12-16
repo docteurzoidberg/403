@@ -301,3 +301,416 @@
     font-size: 1.9rem;
   }
 }
+
+/* =====================================================================
+   Second pass (A to H)
+   ===================================================================== */
+
+/* ---------- D. Tabs in the style of the home header ---------- */
+.md-tabs__link {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-primary-fg-color);
+}
+
+/* ---------- C. Phase banners ---------- */
+.md-typeset .page-banner {
+  position: relative;
+  margin: 0 0 2rem;
+  min-height: 13rem;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: #2e221a var(--page-banner-image) center 55% / cover no-repeat;
+  box-shadow: 0 0.4rem 1.4rem rgba(46, 34, 26, 0.25);
+}
+.md-typeset .page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 20, 14, 0.88) 0%, rgba(28, 20, 14, 0.45) 55%, rgba(28, 20, 14, 0.1) 100%);
+}
+.md-typeset .page-banner__inner {
+  position: relative;
+  padding: 1.4rem 1.6rem 1.3rem;
+  width: 100%;
+}
+.md-typeset .page-banner__kicker {
+  margin: 0 0 0.3rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d9a06b;
+}
+.md-typeset .page-banner h1 {
+  margin: 0;
+  color: #f3e9d2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+.md-typeset .page-banner .status-pill {
+  margin: 0.8rem 0 0;
+}
+
+/* ---------- G. Status pills ---------- */
+.md-typeset .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.25em 0.85em;
+  border-radius: 2em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(243, 233, 210, 0.92);
+  color: #2e221a;
+}
+.md-typeset .status-pill__dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #8d7b5d;
+}
+.md-typeset .status-pill--progress .status-pill__dot { background: #c97144; box-shadow: 0 0 0 0.2em rgba(201, 113, 68, 0.25); }
+.md-typeset .status-pill--done .status-pill__dot { background: #5f8a4e; }
+.md-typeset .status-pill--pending .status-pill__dot { background: transparent; border: 1.5px solid #8d7b5d; }
+
+/* ---------- A. Journal timeline ---------- */
+.md-typeset .journal-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 0 1.6rem;
+  padding-bottom: 1.6rem;
+}
+.md-typeset .journal-entry::before {   /* the line */
+  content: "";
+  position: absolute;
+  left: 6.2rem;
+  margin-left: 0.8rem;
+  top: 0.9rem;
+  bottom: -0.9rem;
+  width: 2px;
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset .journal-entry:last-of-type::before {
+  bottom: 0;
+  background: linear-gradient(var(--md-default-fg-color--lightest), transparent);
+}
+.md-typeset .journal-entry::after {    /* the dot */
+  content: "";
+  position: absolute;
+  left: 6.2rem;
+  margin-left: calc(0.8rem - 0.4rem + 1px);
+  top: 0.55rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 0.25rem var(--md-default-bg-color);
+}
+.md-typeset .journal-entry__date {
+  text-align: right;
+  padding-top: 0.25rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
+}
+.md-typeset .journal-entry__day {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .journal-entry__year {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .journal-entry__body {
+  min-width: 0;
+  padding-left: 1rem;
+}
+.md-typeset .journal-entry__body > h3 {
+  margin-top: 0.2rem;
+}
+.md-typeset .journal-entry__title--empty {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .journal-entry {
+    grid-template-columns: 1fr;
+    padding-left: 1.4rem;
+  }
+  .md-typeset .journal-entry::before,
+  .md-typeset .journal-entry::after {
+    left: 0;
+    margin-left: 0.2rem;
+  }
+  .md-typeset .journal-entry::after {
+    margin-left: calc(0.2rem - 0.4rem + 1px);
+  }
+  .md-typeset .journal-entry__date {
+    text-align: left;
+    display: flex;
+    gap: 0.5em;
+    align-items: baseline;
+  }
+  .md-typeset .journal-entry__body {
+    padding-left: 0;
+  }
+}
+
+/* ---------- B. Task progress ---------- */
+.md-typeset .task-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+.md-typeset .task-progress__bar {
+  flex: 1;
+  height: 0.6rem;
+  border-radius: 1rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+.md-typeset .task-progress__fill {
+  height: 100%;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #8a4220, #c97144, #d9a06b);
+}
+.md-typeset .task-progress__label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .task-count {
+  margin-left: 0.6em;
+  padding: 0.1em 0.55em;
+  border-radius: 1em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.55em;
+  font-weight: 400;
+  vertical-align: middle;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .task-count--done {
+  background: rgba(95, 138, 78, 0.18);
+  color: #5f8a4e;
+}
+
+/* ---------- F. Budget dashboard ---------- */
+.md-typeset .budget-dash {
+  margin: 1.5rem 0 2rem;
+}
+.md-typeset .budget-dash__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+.md-typeset .budget-dash__card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem;
+  background: var(--md-default-bg-color--light);
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset .budget-dash__label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .budget-dash__value {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .budget-dash__note {
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .budget-dash__row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 9rem;
+  gap: 0.8rem;
+  align-items: center;
+  margin: 0.45rem 0;
+  font-size: 0.72rem;
+}
+.md-typeset .budget-dash__track {
+  display: flex;
+  height: 0.7rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset .budget-dash__paid { background: var(--md-primary-fg-color); }
+.md-typeset .budget-dash__planned {
+  background: repeating-linear-gradient(45deg, #d9a06b, #d9a06b 4px, rgba(217, 160, 107, 0.5) 4px, rgba(217, 160, 107, 0.5) 8px);
+}
+.md-typeset .budget-dash__figures {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .budget-dash__legend {
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset .budget-dash__key {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 0.2em;
+  vertical-align: -0.1em;
+  margin: 0 0.2em 0 0.8em;
+}
+.md-typeset .budget-dash__key--paid { background: var(--md-primary-fg-color); margin-left: 0; }
+.md-typeset .budget-dash__key--planned { background: #d9a06b; }
+.md-typeset .budget-dash__star { margin-left: 1em; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .budget-dash__row {
+    grid-template-columns: 1fr auto;
+  }
+  .md-typeset .budget-dash__track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+/* ---------- H. Fiche cards ---------- */
+.md-typeset .fiche-cards > ul {
+  display: contents;
+}
+.md-typeset .fiche-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.md-typeset .fiche-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color--light);
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.md-typeset .fiche-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.2rem rgba(46, 34, 26, 0.2);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .fiche-card__thumb {
+  aspect-ratio: 16 / 10;
+  background: #fff center / cover no-repeat;
+}
+.md-typeset .fiche-card__thumb--empty {
+  background: var(--md-default-fg-color--lightest) url("logo.png") center / 45% no-repeat;
+  opacity: 0.6;
+}
+.md-typeset .fiche-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem 1rem;
+}
+.md-typeset .fiche-card__title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.md-typeset .fiche-card__desc {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- E. Footer ---------- */
+.site-footer {
+  background: #2e221a;
+  color: #ece1c5;
+  border-top: 3px solid #b25a2c;
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+  padding: 1.6rem 1.2rem;
+}
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.site-footer__logo {
+  width: 3.6rem;
+  height: 2.4rem;
+  background-color: #ece1c5;
+  -webkit-mask: url("logo.png") center / contain no-repeat;
+  mask: url("logo.png") center / contain no-repeat;
+}
+.site-footer__name {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+}
+.site-footer__sub {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #d9a06b;
+}
+.site-footer__countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.site-footer__days {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  color: #d9a06b;
+}
+.site-footer__days-label {
+  font-size: 0.7rem;
+  color: #c8b994;
+}
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.7rem;
+}
+.site-footer__links a {
+  color: #ece1c5;
+}
+.site-footer__links a:hover {
+  color: #d9a06b;
+}
